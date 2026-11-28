@@ -29,7 +29,9 @@ root of the material left.
 And both levers' two discs under "center_shards" -> "both": recycling raised to 70% of treated
 waste, the tonnes it replaces taken out as for the reveal ("rec"); then what the EU still goes
 without to close the ring, the same share of every material left, taken out of the shards
-left after recycling ("shards"), so the second disc's shards are some of the first's.
+left after recycling ("shards"), so the second disc's shards are some of the first's. Both
+take their shards only from those use less's disc took out, so use less's shards are some of
+both levers' last disc's.
 
 How the shards are made: shard sizes for each material are drawn across a 14-fold range
 (so every material gets small and large shards) and scaled to its exact share. Shards are
@@ -342,24 +344,32 @@ def use_less(shards, state, less, seed, tries):
     return settle(shards, state, gone, less)
 
 
-def use_less_after(shards, state, gone1, less1, more, seed, tries):
+def use_less_after(shards, state, gone1, less1, more, pool, seed, tries):
     """Both levers' second disc: after the shards gone1 have gone (less1 of each material),
-    `more` of every material left taken out of the shards left, the most even of `tries`
-    picks, judged on the full disc against each material's share gone in all. Returns the gap,
-    the shards left and the share of each material gone in all."""
+    `more` of every material left taken out of the shards in `pool` not yet gone, the most even of
+    `tries` picks, judged on the full disc against each material's share gone in all. Returns the
+    gap, the shards left and the share of each material gone in all."""
     rng = np.random.default_rng(seed)
-    sizes0, mats = state["sizes"], state["mats"]
-    out = np.isin(np.arange(len(sizes0)), list(gone1))
-    sizes1, mats1 = sizes0.copy(), mats.copy()
-    for m in range(len(MATERIALS)):
-        mine, left = mats == m, (mats == m) & ~out
-        sizes1[left] *= (1 - less1[m]) * sizes0[mine].sum() / sizes0[left].sum()
-    mats1[out] = -1                                  # gone already: not picked again
     total = [1 - (1 - l) * (1 - more) for l in less1]
-    gone = min((set(gone1) | pick(rng, sizes1, mats1, more) for _ in range(tries)),
+    extra = [t - l for t, l in zip(total, less1)]    # of each material's full weight
+    gone = min((set(gone1) | pick_within(rng, state["sizes"], state["mats"], extra, pool - set(gone1))
+                for _ in range(tries)),
                key=lambda g: unevenness(shards, g, total))
     gap, left = settle(shards, state, gone, total)
     return gap, left, total
+
+
+def pick_within(rng, sizes, mats, less, pool):
+    """As pick, with `less` of each material's full weight taken only from the shards in `pool`."""
+    inside = np.isin(np.arange(len(sizes)), list(pool))
+    mats1 = np.where(inside, mats, -1)
+    share = []
+    for m in range(len(MATERIALS)):
+        have = sizes[mats1 == m].sum()
+        f = less[m] * sizes[mats == m].sum() / have if have > 0 else 0.0
+        assert f <= 1 + 1e-9, f"{MATERIALS[m][0]}: not enough shards to take from"
+        share.append(min(f, 1.0))
+    return pick(rng, sizes, mats1, share)
 
 
 def settle(shards, state, gone, less):
@@ -463,18 +473,19 @@ def main():
     x6 = eu["replaced_70pct_recycled"]["eu"] / 100
     g6 = eu["gone_without_70pct_recycled"]["eu"] / 100
     rec6 = [x6 * nrm[name] / s for (name, _), s in zip(MATERIALS, shares)]
+    pool = set(range(len(rounded))) - set(left)      # use less's shards taken out: both levers take theirs from these
     rng6 = np.random.default_rng(LESS_SETTINGS["seed"])
-    gone6 = min((pick(rng6, state["sizes"], state["mats"], rec6) for _ in range(LESS_SETTINGS["tries"])),
+    gone6 = min((pick_within(rng6, state["sizes"], state["mats"], rec6, pool) for _ in range(LESS_SETTINGS["tries"])),
                 key=lambda g: unevenness(rounded, g, rec6))
     bgap1, bleft1 = settle(rounded, state, gone6, rec6)
     bleft1 = {k: np.round(V, 5) for k, V in sorted(bleft1.items())}
     report([(int(state["mats"][k]), V) for k, V in bleft1.items()],
            [s * (1 - r) / (1 - x6) for s, r in zip(shares, rec6)], f"Both levers, {100 * x6:.1f}% replaced, rounded as stored")
-    bgap2, bleft2, tot6 = use_less_after(rounded, state, gone6, rec6, g6 / (1 - x6), **LESS_SETTINGS)
+    bgap2, bleft2, tot6 = use_less_after(rounded, state, gone6, rec6, g6 / (1 - x6), pool, **LESS_SETTINGS)
     bleft2 = {k: np.round(V, 5) for k, V in sorted(bleft2.items())}
     report([(int(state["mats"][k]), V) for k, V in bleft2.items()],
            [s * (1 - t) / (1 - x6 - g6) for s, t in zip(shares, tot6)], f"Both levers, {100 * (x6 + g6):.1f}% less, rounded as stored")
-    assert set(bleft2) <= set(bleft1)
+    assert set(bleft2) <= set(bleft1) and set(left) <= set(bleft2)
     data["center_shards"] = {
         "source": "game: Eurostat env_ac_mfa, DMC by material group, EU 2022",
         "materials": [name for name, _ in MATERIALS],

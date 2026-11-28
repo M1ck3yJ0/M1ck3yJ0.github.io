@@ -1481,15 +1481,17 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     }
   });
 
-  /* Panel 6's last disc: recycling raised to 70%, the shards it replaces taken out as in panel 4;
-     then what the EU still goes without, the same share of every material left, taken out of the
-     shards left (_tools/make_shards.py, "both"). Played as one beat: every shard either goes or
-     blends straight to its place in the last disc. */
+  /* Panel 6's disc: recycling raised to 70%, with the cut that still closes the ring. Its shards
+     include all of panel 5's (_tools/make_shards.py, "both"): panel 5's shards blend from their
+     places in panel 5's disc to their places in panel 6's, and the rest come back in. */
   const B6L = new Map(SH.both.shards.map(function (s) { return [s.k, toPts(s.p)]; }));
   SHARDS.forEach(function (s) {
     if (!B6L.has(s.k)) { s.out6 = true; return; }
-    const a = resample(s.pts, 40);
-    s.m6 = [a, matched(a, resample(B6L.get(s.k), 40))];
+    s.d6 = "M" + B6L.get(s.k).join("L") + "Z";
+    if (LEFT.has(s.k)) {
+      const a = resample(LEFT.get(s.k), 40);
+      s.m6 = [a, matched(a, resample(B6L.get(s.k), 40))];
+    } else s.in6 = true;
   });
   const morphD = function (m, w) {                 // a shard's outline, blended w of the way from m[0] to m[1]
     return "M" + m[0].map(function (a, i) {
@@ -1523,18 +1525,16 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   const T4_GAP = ((1 - K4F) * T4_OUT - T_FLY) / Math.max(1, OUT4.length - 1);
   const FLIGHT4 = T_FLY / ((1 - K4F) * T4_OUT);
   OUT4.forEach(function (s, i) { s.leaves4 = i * T4_GAP / ((1 - K4F) * T4_OUT); });
-  /* Panel 6's beat: panel 5's disc comes back to full, with recycling back at 2022's; then both
-     levers at once: recycling rises to 70%, striped, while every shard that goes, replaced or
-     gone without, flies off in one scattered run, from K6F of the way; then the disc closes up
-     until the arc's ends meet. P6 marks where each part ends, as a share of the beat. */
-  const T6 = [500, 1300, 900], K6F = 0.15;
-  const T6_ALL = d3.sum(T6);
-  const P6 = [T6[0] / T6_ALL, (T6[0] + T6[1]) / T6_ALL];
-  const OUT6 = SHARDS.filter(function (s) { return s.out6; }).sort(function (a, b) {
+  /* Panel 6's beat, from panel 5's closed ring: recycling rises to 70%, striped, the ring staying
+     closed, so the disc grows back to the material the target still allows, panel 5's shards
+     blending to their new places; from K6B of the way, the shards it gains fly back in, one
+     after another, as panel 5's flew off. */
+  const T6_ALL = 2600, K6A = 0.6, K6B = 0.3;
+  const IN6 = SHARDS.filter(function (s) { return s.in6; }).sort(function (a, b) {
     return (a.k * 0.6180339887) % 1 - (b.k * 0.6180339887) % 1;
   });
-  const WIN6 = (1 - K6F) * T6[1], FLIGHT6 = T_FLY / WIN6;
-  OUT6.forEach(function (s, i) { s.leaves6 = i * (WIN6 - T_FLY) / Math.max(1, OUT6.length - 1) / WIN6; });
+  const WIN6 = (1 - K6B) * T6_ALL, FLIGHT6 = T_FLY / WIN6;
+  IN6.forEach(function (s, i) { s.starts6 = i * (WIN6 - T_FLY) / Math.max(1, IN6.length - 1) / WIN6; });
   const RDUR = [0, 600, 800, T4, T_FADE + T_OUT, T_SETTLE, T6_ALL];
 
   const ringDisc = d3.select("#ring svg g.disc");
@@ -1746,44 +1746,33 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     });
   }
 
-  /* Panel 6, from j = 0 (panel 5's end) to 1: drawn as 20a draws a country's ring. */
+  /* Panel 6, from j = 0 (panel 5's end) to 1. Recycling's extra tons rise to 70%'s, and new
+     material sits where the ring just closes, so the ring stays closed: the arc of 2022's
+     recycling gives way to the stripes, and the disc grows. */
   function ringFrame6(j) {
     const g = d3.select("#ring svg g.ring");
     const fly = wideMQ.matches ? FLY_WIDE : FLY;
-    const back = d3.easeCubicInOut(clamp01(j / P6[0]));                          // panel 5's disc back to full
-    const k1 = clamp01((j - P6[0]) / (P6[1] - P6[0]));
-    const rho = d3.easeCubicInOut(k1);                                           // recycling raised to 70%
-    const u = clamp01((k1 - K6F) / (1 - K6F));                                   // the shards' flight
-    const w2 = d3.easeCubicInOut(clamp01((j - P6[1]) / (1 - P6[1])));           // the disc closing up
-    const first = j < P6[0];
-    const area = first ? (DMC_CLOSED + (DMC - DMC_CLOSED) * back) / DMC : 1 - w2 * (X6 + G6);
-    const size = RC0 * Math.sqrt(area);
+    const rho = d3.easeCubicInOut(clamp01(j / K6A));                             // recycling raised to 70%
+    const u = clamp01((j - K6B) / (1 - K6B));                                    // the shards' flight back
+    const c = U + E6 * rho;                                                      // circular use
+    const size = RC0 * Math.sqrt((c / TARGET - c) / DMC);
     const R = size + RING_GAP + 4.5;
-    const den = first ? area * DMC + U : DMC + U + (1 - K_REP) * E6 * rho - G6 * DMC * w2;   // new and recycled together
-    let total = (U + E6 * rho) / den / TARGET;
-    if (w2 >= 1 || Math.abs(total - 1) < 1e-4) total = 1;                         // closed: a full ring
-    const s0 = Math.min(1, U / den / TARGET), s1 = s0 > 0.9999 ? 1 : s0, t1 = Math.min(1, total);
+    const s1 = rho > 0 ? U / c : 1;
     placeTarget(g, R);
     g.select(".rope").attr("d", sector(R, 0, s1)).attr("opacity", null);
     stripesAt = "";                                                              // ringFrame redraws its own stripes
-    xrStripes(g.select(".stripes").attr("opacity", null), "#ring-stripe-clip", R, s1, t1, 4.5, true);
-    g.select(".dot").attr("r", RING_DOT).attr("cx", R * Math.sin(t1 * TAU)).attr("cy", -R * Math.cos(t1 * TAU)).attr("opacity", null);
-    placeRate(g, R, t1);
+    xrStripes(g.select(".stripes").attr("opacity", null), "#ring-stripe-clip", R, s1, 1, 4.5, true);
+    g.select(".dot").attr("r", RING_DOT).attr("cx", 0).attr("cy", -R).attr("opacity", null);
+    placeRate(g, R, 1);
     g.select(".disc").attr("transform", "scale(" + size + ")");
-    const flyAt = function (el, d, v) {
-      el.attr("d", d).attr("display", v > 0.9999 ? "none" : null)
-        .attr("transform", v > 0 ? "translate(" + (fly * d3.easeQuadIn(v)).toFixed(4) + ",0)" : null)
-        .attr("opacity", v > 0 ? 1 - v * v : null);
-    };
     ringShards.each(function (s) {
       const el = d3.select(this);
-      if (first) {                                 // panel 5's shards closing back out, those it took out fading back in
-        if (s.morph) el.attr("display", null).attr("transform", null).attr("opacity", null).attr("d", morphD(s.morph, 1 - back));
-        else el.attr("d", s.d0).attr("transform", null).attr("display", back > 0 ? null : "none").attr("opacity", back < 1 ? back : null);
-        return;
-      }
-      if (s.out6) return flyAt(el, s.d0, clamp01((u - s.leaves6) / FLIGHT6));
-      el.attr("display", null).attr("transform", null).attr("opacity", null).attr("d", w2 > 0 ? morphD(s.m6, w2) : s.d0);
+      if (s.m6) { el.attr("display", null).attr("transform", null).attr("opacity", null).attr("d", morphD(s.m6, rho)); return; }
+      if (!s.in6) { el.attr("display", "none"); return; }
+      const v = 1 - clamp01((u - s.starts6) / FLIGHT6);                          // 1 off to the right, 0 in place
+      el.attr("d", s.d6).attr("display", v > 0.9999 ? "none" : null)
+        .attr("transform", v > 0 ? "translate(" + (fly * d3.easeQuadIn(v)).toFixed(4) + ",0)" : null)
+        .attr("opacity", v > 0 ? 1 - v * v : null);
     });
   }
 
@@ -1801,10 +1790,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       label(L, CX, 24, [[Math.round(REC4) + "% of waste recycled", "lab-title"], ["each recycled ton replacing half a new one", "lab"]], "middle");
     }
     if (s.call === "both") {                // above the ring, through panel 6's beat and after
-      const cut = Math.round((X6 + G6) * 1000) / 10, rep = Math.round(X6 * 1000) / 10;
-      label(L, CX, 24, [[Math.round(cut) + "% less new material", "lab-title"],
-                        [fmt1(rep) + "% replaced by recycling 70%; " + fmt1(G6 * 100) + "% not replaced", "lab"],
-                        ["each recycled ton assumed to replace half a new one", "lab"]], "middle");
+      label(L, CX, 24, [[Math.round((X6 + G6) * 100) + "% less new material", "lab-title"], ["recycling raised to 70%", "lab"]], "middle");
     }
     if (s.call === "less") {                // above the ring, for both of panel 5's beats
       label(L, CX, 24, [[Math.round(LESS * 100) + "% less new material", "lab-title"], ["recycling held at its " + YR + " level", "lab"]], "middle");
