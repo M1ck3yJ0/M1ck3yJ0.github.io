@@ -253,9 +253,15 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .break-text p { margin: 0; }
 .break-text p + p { margin-top: .8em; }
 /* The questions: a screen of their own, held while each question comes in on scroll (questions()) */
-.break-q { height: calc(100svh + 4 * 30svh); padding: 0; }
+.break-q { height: calc(100svh + 4 * 30svh); padding: 0; background: transparent; }
 .break-q .break-text { position: sticky; top: 0; height: 100svh; box-sizing: border-box; padding: 0 20px;
-  display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.q-card { position: relative; background: #fff; padding: 24px 28px 28px; }
+.floor-tiles::after { content: ""; position: absolute; inset: 0;   /* the same chips, much darker toward the edges */
+  background-image: inherit; background-size: inherit; background-position: inherit; background-repeat: inherit;
+  filter: saturate(3.2) brightness(.72) contrast(1.15);
+  -webkit-mask: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 30%, #000 100%) 0 var(--vy, 0) / 100% 100svh no-repeat;
+          mask: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 30%, #000 100%) 0 var(--vy, 0) / 100% 100svh no-repeat; }
 .qs { list-style: none; margin: 1em 0 0; padding: 0; font-size: 1.15em; }
 .qs li + li { margin-top: .7em; }
 .qs.armed li { opacity: 0; transform: translateY(10px); transition: opacity .4s ease-out, transform .4s ease-out; }
@@ -312,7 +318,7 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   .break { padding: calc(40 * var(--t)) calc(40 * var(--t)) calc(48 * var(--t));
     min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
   .break .break-text { width: 100%; }
-  .break-q { padding: 0; }
+  .break-q { padding: 0; display: block; }
   .break-q .break-text { padding: 0 calc(40 * var(--t)); }
   .break .guess { grid-template-columns: repeat(4, 1fr); }
   #ring svg, #ring-less svg { overflow: visible; }
@@ -777,7 +783,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   </section>
 
   <section class="break break-q" id="sec-questions">
-    <div class="break-text">
+    <div class="floor-tiles" aria-hidden="true"></div>
+    <div class="break-text"><div class="q-card">
       <p>That leaves us with a few questions.</p>
       <ul class="qs">
         <li>Has the EU ever used this much less?</li>
@@ -785,7 +792,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <li>Will we have to reverse progress?</li>
         <li>Do we need to go without?</li>
       </ul>
-    </div>
+    </div></div>
   </section>
 
   <section class="burst" data-chart="waterfall" id="sec-waterfall">
@@ -4319,8 +4326,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600">' + list.join("") + "</svg>") + '")';
     };
     const light = url(parts), dark = url(darkParts);
-    const tiles = document.querySelector(".terrazzo-tiles"), floor = document.querySelector(".floor-tiles");
-    floor.style.backgroundImage = dark;
+    const tiles = document.querySelector(".terrazzo-tiles"), floors = Array.prototype.slice.call(document.querySelectorAll(".floor-tiles"));
+    floors.forEach(function (f) { f.style.backgroundImage = dark; });
     // Phone: the lighter chips behind the story; wide screens: the darker ones
     const pick = function () { tiles.style.backgroundImage = wideMQ.matches ? dark : light; };
     pick();
@@ -4330,11 +4337,14 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     function move() {
       queued = false;
       tiles.style.transform = "translate3d(0," + (-(scrollY % T)) + "px,0)";
+      floors.forEach(function (f) { f.style.setProperty("--vy", (-f.getBoundingClientRect().top) + "px"); });   // the vignette held to the screen
     }
     function size() {
       T = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tile")) || 900;
-      const r = floor.getBoundingClientRect();
-      floor.style.backgroundPosition = (-r.left) + "px " + (-(r.top + scrollY)) + "px";
+      floors.forEach(function (f) {
+        const r = f.getBoundingClientRect();
+        f.style.backgroundPosition = (-r.left) + "px " + (-(r.top + scrollY)) + "px";
+      });
       move();
     }
     window.addEventListener("scroll", function () {
