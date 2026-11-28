@@ -322,7 +322,7 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   .break { padding: calc(40 * var(--t)) calc(40 * var(--t)) calc(48 * var(--t));
     min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
   .break .break-text { width: 100%; }
-  .break:not(.break-q) { background: transparent; }   /* the page's own terrazzo in the margins, as beside the charts */
+  .break:not(.break-q), .closer { background: transparent; }   /* the page's own terrazzo in the margins, as beside the charts */
   .break-q { padding: 0; display: block; }
   .break-q .break-text { padding: 0 calc(40 * var(--t)); }
   .q-card { max-width: calc(720 * var(--t)); background: transparent; }
