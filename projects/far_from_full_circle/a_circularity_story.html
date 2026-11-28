@@ -322,9 +322,19 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   .break { padding: calc(40 * var(--t)) calc(40 * var(--t)) calc(48 * var(--t));
     min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
   .break .break-text { width: 100%; }
+  .break:not(.break-q) { background: transparent; }   /* the page's own terrazzo in the margins, as beside the charts */
   .break-q { padding: 0; display: block; }
   .break-q .break-text { padding: 0 calc(40 * var(--t)); }
-  .q-card { max-width: calc(720 * var(--t)); }
+  .q-card { max-width: calc(720 * var(--t)); background: transparent; }
+  .break-q .floor-tiles {   /* faded out around the questions, softened top and bottom */
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent, #000 10vh, #000 calc(100% - 10vh), transparent),
+      radial-gradient(ellipse min(40vw, calc(460 * var(--t))) min(36svh, calc(300 * var(--t))) at 50% 50%, transparent 55%, rgba(0,0,0,.25) 78%, #000 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+      linear-gradient(to bottom, transparent, #000 10vh, #000 calc(100% - 10vh), transparent),
+      radial-gradient(ellipse min(40vw, calc(460 * var(--t))) min(36svh, calc(300 * var(--t))) at 50% 50%, transparent 55%, rgba(0,0,0,.25) 78%, #000 100%);
+            mask-composite: intersect; }
   .break .guess { grid-template-columns: repeat(4, 1fr); }
   #ring svg, #ring-less svg { overflow: visible; }
 }
