@@ -1882,9 +1882,9 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
                (r[0] && !head ? '<i class="sw ' + r[0] + '"></i>' : "") + r[1] +
                '</span><span class="tip-v">' + cell(r[2]) + "</span></span>";
       }).join("") + (foot ? '<span class="tip-foot">' + foot + "</span>" : ""),
-      text: title + ". " + rows.map(function (r) {
+      text: title + (rows.length ? ". " + rows.map(function (r) {
         return r[0] === "head" ? r[1] : r[1] + ": " + (r[2] && r[2].cols ? r[2].text : r[2]);
-      }).join(". ") + "." + (foot ? " " + foot + "." : "")
+      }).join(". ") : "") + "." + (foot ? " " + foot + "." : "")
     };
   }
 
@@ -2187,7 +2187,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     });
   }
 
-  /* Tips: on the line card, each year's circularity rate, over a slot centered on its point; once
+  /* Tips: on the line card, each year's circularity rate (Eurostat's estimates in a foot line), over a slot centered on its point; once
      the bars come, each step's: the rate in each of its two years, the net change in points, then
      what each lever did to it, the blue bar's with how much more or less material was used. Shared with the waterfall explorer. */
   function stepTip(d, x0, sw, y, yrs, from, to, lessPct) {
@@ -2209,7 +2209,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   function wfTipItems(mode) {
     if (mode === "line") return LEVEL.map(function (v, i) {
       const x = WPTS[i][0];
-      const c = tipCard(YRS[i] + (i > WEST ? ", Eurostat's estimate" : ""), [["", "Circularity rate", fmt1(v) + "%"]]);
+      const c = tipCard(YRS[i] + ": " + fmt1(v) + "% circularity rate", [], i > WEST ? "Eurostat's estimate" : "");
       c.x = Math.max(40, x - SW / 2); c.w = Math.min(392, x + SW / 2) - c.x; c.y = 56; c.h = 286;
       c.ax = x; c.ay = [WPTS[i][1] - 4, WPTS[i][1] + 4];
       c.u = [x - SW / 2 + 2, x + SW / 2 - 2, 341];
