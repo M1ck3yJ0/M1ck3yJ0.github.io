@@ -4180,7 +4180,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         b.cards.forEach(function (c, k) {
           const next = b.cards[k + 1];
           c.style.marginTop = wide && !k ? Math.max(0, half - c.offsetHeight / 2) + "px" : "";
-          c.style.marginBottom = wide && next ? Math.max(48, half - next.offsetHeight / 2 + STRETCH - ALMOST) + "px" : "";
+          c.style.marginBottom = !wide ? "" : next ? Math.max(48, half - next.offsetHeight / 2 + STRETCH - ALMOST) + "px"
+            : Math.max(0, half - c.offsetHeight / 2) + "px";   // the last: the burst ends with it centered, so it and the chart leave together
         });
       });
       BURSTS.forEach(function (b) {
@@ -4188,7 +4189,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         const h = wide ? 0 : Math.min(view(), b.fig.offsetHeight + 24 + last.offsetHeight + GAP);
         pin.style.height = wide ? "" : h + "px";
         steps.style.marginTop = wide ? "" : -h + "px";
-        last.style.marginBottom = wide ? "" : GAP + "px";
+        if (!wide) last.style.marginBottom = GAP + "px";
         b.reach = wide ? 0 : b.fig.offsetHeight + 8 - (h - GAP - last.offsetHeight);
       });
     };
