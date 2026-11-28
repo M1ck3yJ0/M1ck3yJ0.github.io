@@ -252,6 +252,15 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .break-text { max-width: 720px; margin: 0 auto; font-size: 18px; }
 .break-text p { margin: 0; }
 .break-text p + p { margin-top: .8em; }
+/* The questions: a screen of their own, held while each question comes in on scroll (questions()) */
+.break-q { height: calc(100svh + 4 * 30svh); padding: 0; }
+.break-q .break-text { position: sticky; top: 0; height: 100svh; box-sizing: border-box; padding: 0 20px;
+  display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.qs { list-style: none; margin: 1em 0 0; padding: 0; font-size: 1.15em; }
+.qs li + li { margin-top: .7em; }
+.qs.armed li { opacity: 0; transform: translateY(10px); transition: opacity .4s ease-out, transform .4s ease-out; }
+.qs.armed li.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .qs.armed li { transform: none; transition: opacity .2s linear; } }
 /* The closer: paragraphs on a white band across the page, unpinned, with no chart */
 .closer { position: relative; z-index: 1; margin: 0 0 48px; padding: 20px 20px 24px; background: #fff; }
 .closer-text { max-width: 720px; margin: 0 auto; font-size: 18px; }
@@ -300,7 +309,11 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   }
   .closer { padding: calc(40 * var(--t)) calc(40 * var(--t)) calc(48 * var(--t)); }
   .burst[data-chart="ring"] .pin { z-index: 2; }  /* panel 5's shards fly over the cards */
-  .break { padding: calc(40 * var(--t)) calc(40 * var(--t)) calc(48 * var(--t)); }
+  .break { padding: calc(40 * var(--t)) calc(40 * var(--t)) calc(48 * var(--t));
+    min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  .break .break-text { width: 100%; }
+  .break-q { padding: 0; }
+  .break-q .break-text { padding: 0 calc(40 * var(--t)); }
   .break .guess { grid-template-columns: repeat(4, 1fr); }
   #ring svg, #ring-less svg { overflow: visible; }
 }
@@ -763,9 +776,15 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     </div>
   </section>
 
-  <section class="break" id="sec-questions">
+  <section class="break break-q" id="sec-questions">
     <div class="break-text">
-      <p>That leaves us with a few questions. Has the EU ever used this much less? What would that mean for everyday life? Will we have to reverse progress? Do we need to go without?</p>
+      <p>That leaves us with a few questions.</p>
+      <ul class="qs">
+        <li>Has the EU ever used this much less?</li>
+        <li>What would that mean for everyday life?</li>
+        <li>Will we have to reverse progress?</li>
+        <li>Do we need to go without?</li>
+      </ul>
     </div>
   </section>
 
@@ -4245,6 +4264,21 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     if (document.fonts) document.fonts.ready.then(function () { space(); pick(0); });
   }
 
+  /* ---------- The questions, one after another as the held screen scrolls ---------- */
+  function questions() {
+    const sec = document.getElementById("sec-questions"), list = sec.querySelector(".qs");
+    const qs = Array.prototype.slice.call(list.children);
+    list.classList.add("armed");
+    const step = function () {
+      const r = sec.getBoundingClientRect(), q = (r.height - window.innerHeight) / qs.length;
+      const n = Math.max(0, Math.floor(-r.top / q + 0.5));   // the first half a step after the screen fills
+      qs.forEach(function (li, k) { li.classList.toggle("on", k < n); });
+    };
+    window.addEventListener("scroll", step, { passive: true });
+    window.addEventListener("resize", step);
+    step();
+  }
+
   /* ---------- Terrazzo: offcuts set into something that lasts ---------- */
   function terrazzo() {
     let seed = 20221130;
@@ -4488,6 +4522,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   popups();
   terrazzo();
   heroRing();
+  questions();
   setupSteps();
   notes();
   if (document.fonts) document.fonts.ready.then(function () {   // the ring's key is laid out from measured text
