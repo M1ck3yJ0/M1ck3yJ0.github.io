@@ -188,11 +188,10 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 /* A pause: one line on its own card, set larger and centered */
 .card.pause { padding: 28px 24px 30px; }
 .card.pause p { font-size: 1.2em; text-align: center; }
-/* Popups: an underlined phrase opens a native popover filled from its note at load (popups()):
+/* Popups: an underlined phrase (a.pop, a link that wraps) opens a popover filled from its note at load (popups()):
    a bottom sheet on a phone, a small card by the phrase on wide screens. Image peeks add a camera
    icon after the phrase and a 3 by 2 frame at the top. Nothing expands inline. */
-.pop { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
-  text-align: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+.pop { color: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
   text-decoration-color: var(--ink-2); }
 .pop:focus-visible { outline: 2px solid var(--used); outline-offset: 2px; }
 .pop-img::after { content: ""; display: inline-block; width: .78em; height: .65em; margin-left: .24em; vertical-align: -.03em;
@@ -648,11 +647,11 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     </div>
     <div class="steps">
       <article class="card" data-state="hero">
-        <p>The circularity rate is in essence a recycling figure. It's a measure of how much of the total material consumption comes from recycled materials. The latest figure for the EU's circularity rate is <button type="button" class="pop" data-note="notes-ring-imputed" aria-label="an estimate: more detail">an estimate</button> of 12.2% for 2024. The target for 2030 is 24%, almost double that. In the fourteen years from 2010 to 2024, the rate only climbed 1.5 percentage points (10.7% to 12.2%). The target aims to climb by 2 percentage points every year.</p>
+        <p>The circularity rate is in essence a recycling figure. It's a measure of how much of the total material consumption comes from recycled materials. The latest figure for the EU's circularity rate is <a class="pop" href="#notes-ring-imputed" role="button" data-note="notes-ring-imputed" aria-label="an estimate: more detail">an estimate</a> of 12.2% for 2024. The target for 2030 is 24%, almost double that. In the fourteen years from 2010 to 2024, the rate only climbed 1.5 percentage points (10.7% to 12.2%). The target aims to climb by 2 percentage points every year.</p>
       </article>
       <article class="card" data-state="hero">
-        <p>The European Environment Agency <button type="button" class="pop" data-note="notes-ring-eea notes-ring-2" aria-label="has warned since 2023: what it said">has warned since 2023</button> that recycling more won't get there on its own. For one, not everything we use can come back. Fuel is burned (and its carbon goes into the air), food is eaten, and material is lost in fragments to wear and tear.</p>
-        <p>Yearly, the EU only treats waste weighing as much as <button type="button" class="pop" data-note="notes-ring-4" aria-label="31%: how it's counted">31%</button> of the material it consumes (and it isn't that year's material coming back). Over half of that is <button type="button" class="pop" data-note="notes-ring-waste-mix" aria-label="soil, and rock left over from mining: what the waste is made of">soil, and rock left over from mining</button>, most of which is never recycled. Much of that soil and rock <button type="button" class="pop" data-note="notes-ring-unused" aria-label="never counted as material used: why">never counted as material used</button> at all. Of the waste that isn't recycled, most <button type="button" class="pop" data-note="notes-ring-waste-fate notes-ring-6" aria-label="goes back into the ground: where the waste goes">goes back into the ground</button>, either buried in landfills or used to fill land that has been dug out. And the rate doesn't count filling land as recycling. Whether it should depends on what the fill does: restoring a quarry isn't the same as dumping soil in a hole, and a count of weight can't tell them apart.</p>
+        <p>The European Environment Agency <a class="pop" href="#notes-ring-eea" role="button" data-note="notes-ring-eea notes-ring-2" aria-label="has warned since 2023: what it said">has warned since 2023</a> that recycling more won't get there on its own. For one, not everything we use can come back. Fuel is burned (and its carbon goes into the air), food is eaten, and material is lost in fragments to wear and tear.</p>
+        <p>Yearly, the EU only treats waste weighing as much as <a class="pop" href="#notes-ring-4" role="button" data-note="notes-ring-4" aria-label="31%: how it's counted">31%</a> of the material it consumes (and it isn't that year's material coming back). Over half of that is <a class="pop" href="#notes-ring-waste-mix" role="button" data-note="notes-ring-waste-mix" aria-label="soil, and rock left over from mining: what the waste is made of">soil, and rock left over from mining</a>, most of which is never recycled. Much of that soil and rock <a class="pop" href="#notes-ring-unused" role="button" data-note="notes-ring-unused" aria-label="never counted as material used: why">never counted as material used</a> at all. Of the waste that isn't recycled, most <a class="pop" href="#notes-ring-waste-fate" role="button" data-note="notes-ring-waste-fate notes-ring-6" aria-label="goes back into the ground: where the waste goes">goes back into the ground</a>, either buried in landfills or used to fill land that has been dug out. And the rate doesn't count filling land as recycling. Whether it should depends on what the fill does: restoring a quarry isn't the same as dumping soil in a hole, and a count of weight can't tell them apart.</p>
       </article>
     </div>
   </section>
@@ -693,25 +692,25 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     <div class="steps">
       <article class="card" data-state="every">
         <p><span class="guess-said"></span>The answer is almost all of it.</p>
-        <p><button type="button" class="pop" data-note="notes-ring-read" aria-label="Watch the ring: how to read it">Watch the ring</button> as recycling climbs. As recycling rises, the arc grows and the disc shrinks a little, because I assume each recycled ton replaces <button type="button" class="pop" data-note="notes-method-midpoint notes-method-row-every notes-method-row-close notes-method-row-cut notes-method-never" aria-label="half a new one: what changes if it replaces none or a whole one">half a new one</button>. The ring closes only when the EU recycles about 93% of all its waste: soil, rubble, mine waste and ash included. Even recycling every last ton of waste would take the rate to only <button type="button" class="pop" data-note="notes-ring-every-year" aria-label="about 25.5%: every ton in other years">about 25.5%</button>, which is past the 2030 target but not quite enough for a circular future.</p>
+        <p><a class="pop" href="#notes-ring-read" role="button" data-note="notes-ring-read" aria-label="Watch the ring: how to read it">Watch the ring</a> as recycling climbs. As recycling rises, the arc grows and the disc shrinks a little, because I assume each recycled ton replaces <a class="pop" href="#notes-method-midpoint" role="button" data-note="notes-method-midpoint notes-method-row-every notes-method-row-close notes-method-row-cut notes-method-never" aria-label="half a new one: what changes if it replaces none or a whole one">half a new one</a>. The ring closes only when the EU recycles about 93% of all its waste: soil, rubble, mine waste and ash included. Even recycling every last ton of waste would take the rate to only <a class="pop" href="#notes-ring-every-year" role="button" data-note="notes-ring-every-year" aria-label="about 25.5%: every ton in other years">about 25.5%</a>, which is past the 2030 target but not quite enough for a circular future.</p>
       </article>
       <article class="card" data-state="every">
         <p>Closing it this way rests on two hopes. One is that recycling reaches nearly all of the EU's waste, the soil, rubble, mine waste and ash included, when even the European Environment Agency pictures recycling 90% only by 2050. The other is that each recycled ton really does take the place of half a new one, which happens only as far as markets let it.</p>
       </article>
       <article class="card" data-state="every">
-        <p>In practice, recycled material <button type="button" class="pop" data-note="notes-ring-limits" aria-label="doesn't fully replace new material: the evidence by material">doesn't fully replace</button> new material either. Concrete may take only part of its stone from rubble, and in practice takes almost none: rubble goes instead under roads and into fill. What recycling would replace is also mostly sand, gravel and stone, since that is most of the waste not yet recycled, so closing the ring this way removes 8.1% of the EU's new material by weight but only about 3.6% of the climate cost of producing it, burning fuels not counted: a rough estimate, and a generous one to recycling.</p>
+        <p>In practice, recycled material <a class="pop" href="#notes-ring-limits" role="button" data-note="notes-ring-limits" aria-label="doesn't fully replace new material: the evidence by material">doesn't fully replace</a> new material either. Concrete may take only part of its stone from rubble, and in practice takes almost none: rubble goes instead under roads and into fill. What recycling would replace is also mostly sand, gravel and stone, since that is most of the waste not yet recycled, so closing the ring this way removes 8.1% of the EU's new material by weight but only about 3.6% of the climate cost of producing it, burning fuels not counted: a rough estimate, and a generous one to recycling.</p>
       </article>
       <article class="card" data-state="gone">
-        <p>Recycling can only work with what has already been taken from the ground and the land, while the other lever, using less, asks how much of it we needed to take at all. If recycling stayed where it was in 2022, closing the ring would take <button type="button" class="pop" data-note="notes-ring-floor" aria-label="59.3% less new material: why it is a floor">59.3% less</button> new material than the EU used that year, about 8.5 of those 14 tons per person, which is a great deal to ask.</p>
+        <p>Recycling can only work with what has already been taken from the ground and the land, while the other lever, using less, asks how much of it we needed to take at all. If recycling stayed where it was in 2022, closing the ring would take <a class="pop" href="#notes-ring-floor" role="button" data-note="notes-ring-floor" aria-label="59.3% less new material: why it is a floor">59.3% less</a> new material than the EU used that year, about 8.5 of those 14 tons per person, which is a great deal to ask.</p>
       </article>
       <article class="card" data-state="less">
-        <p>As the disc shrinks, the ring tightens around it and the same recycling covers more of it, until the arc's two ends meet. This route also rests on a hope, that the EU keeps recycling as many tons as it did in 2022 while using far less. Using less can mean less waste to recycle, and if recycling fell in step with use, <button type="button" class="pop" data-note="notes-method-013" aria-label="cutting some materials would lower the rate: how">cutting some materials would lower the rate</button>. Wherever recycling slipped, the cut would have to be deeper than 59.3%.</p>
+        <p>As the disc shrinks, the ring tightens around it and the same recycling covers more of it, until the arc's two ends meet. This route also rests on a hope, that the EU keeps recycling as many tons as it did in 2022 while using far less. Using less can mean less waste to recycle, and if recycling fell in step with use, <a class="pop" href="#notes-method-013" role="button" data-note="notes-method-013" aria-label="cutting some materials would lower the rate: how">cutting some materials would lower the rate</a>. Wherever recycling slipped, the cut would have to be deeper than 59.3%.</p>
       </article>
       <article class="card" data-state="both">
         <p>So the target, which reads like a goal for recycling, is a goal for using less. One number holds whatever a recycled ton replaces: if the EU recycled 70% of its waste instead of 41%, it would still need 31% less new material to reach 24%. With each recycled ton replacing half a new one, recycling stands in for only about a seventh of that cut, and nothing stands in for the rest. Country by country, 19 of the EU's 27 would still have to use less.</p>
       </article>
       <article class="card" data-state="both">
-        <p>The European Environment Agency <button type="button" class="pop" data-note="notes-ring-etc" aria-label="came to the same conclusion: what its Topic Centre found in 2025">came to the same conclusion</button> when it modeled the EU recycling 70% of its waste, using 15% less material and a third less fossil fuel, all at once: the rate still reached only about 22% by 2030.</p>
+        <p>The European Environment Agency <a class="pop" href="#notes-ring-etc" role="button" data-note="notes-ring-etc" aria-label="came to the same conclusion: what its Topic Centre found in 2025">came to the same conclusion</a> when it modeled the EU recycling 70% of its waste, using 15% less material and a third less fossil fuel, all at once: the rate still reached only about 22% by 2030.</p>
         <p class="note-link"><a href="#notes-ring">Notes &#8595;</a></p>
       </article>
     </div>
@@ -729,7 +728,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
           <g class="wf"></g>
           <g class="labels"></g>
         </svg>
-        <button type="button" class="pop pop-chart" data-note="notes-waterfall-rounding" aria-label="How exact are the bars?">How exact?</button>
+        <a class="pop pop-chart" href="#notes-waterfall-rounding" role="button" data-note="notes-waterfall-rounding" aria-label="How exact are the bars?">How exact?</a>
       </figure>
     </div>
     <div class="steps">
@@ -738,13 +737,13 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <p>From 2004 to 2024, the EU's rate rose from 8.2% to an estimated 12.2%. The shaded years mark three shocks, the financial crisis, COVID and the energy crisis, and the rate rose fastest in the financial crisis, fell during COVID and rose again in the energy crisis.</p>
       </article>
       <article class="card" data-state="steps">
-        <p>To see what moved it, I split each two-year step in two: a blue bar for what using less, or more, did to the rate, and a gold bar for what recycling did. Over those twenty years, recycling lifted the rate by 2.4% of the material used and using less by <button type="button" class="pop" data-note="notes-waterfall-net" aria-label="1.6% of it: how that is made up">1.6% of it</button>. Around COVID the EU used less but also recycled less, so the rate fell.</p>
+        <p>To see what moved it, I split each two-year step in two: a blue bar for what using less, or more, did to the rate, and a gold bar for what recycling did. Over those twenty years, recycling lifted the rate by 2.4% of the material used and using less by <a class="pop" href="#notes-waterfall-net" role="button" data-note="notes-waterfall-net" aria-label="1.6% of it: how that is made up">1.6% of it</a>. Around COVID the EU used less but also recycled less, so the rate fell.</p>
       </article>
       <article class="card" data-state="biggest">
         <p>The biggest jump came between 2008 and 2010, the years of the financial crisis, when the rate rose from 9.1% to 10.7%. 84% of the rise came from the EU using 14% less material, most of it sand, gravel and stone, while recycling added only about a quarter of 1% of the material used. The crisis itself came at a cost: it left about 6 million fewer people in work across the EU by 2010, about 1.7 million of them in construction.</p>
       </article>
       <article class="card" data-state="latest">
-        <p>The latest jump came between 2022 and 2024, when the rate rose from 11.4% to an estimated 12.2%. 83% of it again came from using less: in the years of the energy crisis, the EU used 6.2% less material, mostly fossil fuels, though nobody planned that to raise the rate. Part of it has already been given back. By Eurostat's first estimate, <button type="button" class="pop" data-note="notes-waterfall-2025" aria-label="about half of the drop returned in 2025: by material">about half of the drop returned</button> in 2025.</p>
+        <p>The latest jump came between 2022 and 2024, when the rate rose from 11.4% to an estimated 12.2%. 83% of it again came from using less: in the years of the energy crisis, the EU used 6.2% less material, mostly fossil fuels, though nobody planned that to raise the rate. Part of it has already been given back. By Eurostat's first estimate, <a class="pop" href="#notes-waterfall-2025" role="button" data-note="notes-waterfall-2025" aria-label="about half of the drop returned in 2025: by material">about half of the drop returned</a> in 2025.</p>
       </article>
       <article class="card pause" data-state="latest">
         <p>That was using less by crisis. Can we use less by choice, and keep what makes life good?</p>
@@ -759,7 +758,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 
   <section class="break" id="sec-less">
     <div class="break-text">
-      <p>In the summer of 1999, the old center of <button type="button" class="pop pop-img" data-note="notes-less-pontevedra" data-img="img-pontevedra" aria-label="Pontevedra: a photo and the council's figures">Pontevedra</button><template id="img-pontevedra"><!-- IMAGE: present-day central Pontevedra, a pedestrian square in the old town (such as Praza da Leña or Praza da Ferrería) with people on foot and no cars; to show a center given back to walking; alt text draft: "A granite square in Pontevedra's old town, with people walking and sitting at café tables, and no cars"; candidates on Wikimedia Commons, Category:Pontevedra ("Pontevedra 13 Praza da leña.jpg"); credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">Pontevedra's old town today. <span class="ph">[Photo credit and license]</span></span></template>, a small city in Galicia, was choked with cars. Within weeks of taking office, its new mayor, Miguel Anxo Fernández Lores, closed it to through traffic, and over the following years the closures spread outward, past early protests and a case in the courts. Most of what came of it is a list of things that stopped happening. By the council's count, no one has been killed on the center's streets in well over a decade, the fumes have cleared from its squares, and most of its children walk to school, many of them without an adult. People moved in. A count of the material a city uses sees none of this, and the circularity rate is that kind of count.</p>
+      <p>In the summer of 1999, the old center of <a class="pop pop-img" href="#notes-less-pontevedra" role="button" data-note="notes-less-pontevedra" data-img="img-pontevedra" aria-label="Pontevedra: a photo and the council's figures">Pontevedra</a><template id="img-pontevedra"><!-- IMAGE: present-day central Pontevedra, a pedestrian square in the old town (such as Praza da Leña or Praza da Ferrería) with people on foot and no cars; to show a center given back to walking; alt text draft: "A granite square in Pontevedra's old town, with people walking and sitting at café tables, and no cars"; candidates on Wikimedia Commons, Category:Pontevedra ("Pontevedra 13 Praza da leña.jpg"); credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">Pontevedra's old town today. <span class="ph">[Photo credit and license]</span></span></template>, a small city in Galicia, was choked with cars. Within weeks of taking office, its new mayor, Miguel Anxo Fernández Lores, closed it to through traffic, and over the following years the closures spread outward, past early protests and a case in the courts. Most of what came of it is a list of things that stopped happening. By the council's count, no one has been killed on the center's streets in well over a decade, the fumes have cleared from its squares, and most of its children walk to school, many of them without an adult. People moved in. A count of the material a city uses sees none of this, and the circularity rate is that kind of count.</p>
       <p>What did happen can be counted. In the summer of 2026, an estimated 32,000 deaths in Europe's cities came from heat added by the warming we've caused.</p>
       <p class="note-link"><a href="#notes-less">Notes &#8595;</a></p>
     </div>
@@ -836,10 +835,10 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     <div class="steps">
       <article class="card" data-state="zin">
         <h2 class="sec-title sec-title-d">Keeping a building standing cut its upfront carbon by a third; tearing it down could have scored&nbsp;better</h2>
-        <p>Some are already choosing to use less, in ways that last. In Brussels, the owner of the old World Trade Center towers kept their cores and basements, about 85% of the structure by weight, or 171,000 tons, and built <button type="button" class="pop pop-img" data-note="notes-zin-kept" data-img="img-zin" aria-label="ZIN: before and after, and what was kept">ZIN</button><template id="img-zin"><!-- IMAGE: ZIN before and after, the World Trade Center towers 1 and 2 in Brussels and ZIN today, side by side; to show what was kept; alt text draft: "The two World Trade Center towers in Brussels before the work, and ZIN today, built around their kept cores"; credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">The World Trade Center towers before, and ZIN after. <span class="ph">[Photo credit and license]</span></span></template> around them. Compared with an efficient new building, that halved the structure's upfront carbon and cut the whole building's by a third: by the engineers' estimate, 21,400 tons of CO<sub>2</sub> that were never emitted. The 30,000 tons that did come down were crushed into aggregate, some of it for ZIN's own concrete. So for every ton that came down, almost six stayed where they were and didn't have to be made again.</p>
+        <p>Some are already choosing to use less, in ways that last. In Brussels, the owner of the old World Trade Center towers kept their cores and basements, about 85% of the structure by weight, or 171,000 tons, and built <a class="pop pop-img" href="#notes-zin-kept" role="button" data-note="notes-zin-kept" data-img="img-zin" aria-label="ZIN: before and after, and what was kept">ZIN</a><template id="img-zin"><!-- IMAGE: ZIN before and after, the World Trade Center towers 1 and 2 in Brussels and ZIN today, side by side; to show what was kept; alt text draft: "The two World Trade Center towers in Brussels before the work, and ZIN today, built around their kept cores"; credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">The World Trade Center towers before, and ZIN after. <span class="ph">[Photo credit and license]</span></span></template> around them. Compared with an efficient new building, that halved the structure's upfront carbon and cut the whole building's by a third: by the engineers' estimate, 21,400 tons of CO<sub>2</sub> that were never emitted. The 30,000 tons that did come down were crushed into aggregate, some of it for ZIN's own concrete. So for every ton that came down, almost six stayed where they were and didn't have to be made again.</p>
       </article>
       <article class="card" data-state="zin">
-        <p>What troubles me is that the 171,000 tons ZIN kept standing never count toward the rate, since they never became waste. Had the towers come down whole and been built again, both of the rate's counts would have grown: crushed rubble counts as recycled material, and new concrete and steel as material used. Crushing more than about <button type="button" class="pop" data-note="notes-zin-bar" aria-label="one ton in eight: the arithmetic, and whose reading this is">one ton in eight</button> of the extra rubble into aggregate would have lifted the rate, because that share would be above the 11.4% the rate already stood at. Keeping the building adds to neither count.</p>
+        <p>What troubles me is that the 171,000 tons ZIN kept standing never count toward the rate, since they never became waste. Had the towers come down whole and been built again, both of the rate's counts would have grown: crushed rubble counts as recycled material, and new concrete and steel as material used. Crushing more than about <a class="pop" href="#notes-zin-bar" role="button" data-note="notes-zin-bar" aria-label="one ton in eight: the arithmetic, and whose reading this is">one ton in eight</a> of the extra rubble into aggregate would have lifted the rate, because that share would be above the 11.4% the rate already stood at. Keeping the building adds to neither count.</p>
         <p class="note-link"><a href="#notes-zin">Notes &#8595;</a></p>
       </article>
     </div>
@@ -858,8 +857,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     <div class="steps">
       <article class="card" data-state="ikea">
         <h2 class="sec-title sec-title-d">By weighing it, IKEA's kitchens cut their food waste per meal by more than&nbsp;half</h2>
-        <p>In 2024, the EU threw away <button type="button" class="pop" data-note="notes-ikea-food" aria-label="about 129 kg of food per person: what it counts">about 129 kg of food</button> for every person, more than half of it in our homes. All the land, water and work that went into growing it cannot be recovered by putting it in the right bin.</p>
-        <p>Some kitchens are choosing to throw less of it away. In the restaurants of IKEA stores run by <button type="button" class="pop" data-note="notes-ikea-ingka" aria-label="Ingka: who it is, its years and its scales">Ingka</button>, kitchen teams began weighing their kitchen waste on smart scales. By 2022 they had cut the food their kitchens threw away per meal served by 57.8% from its 2017 level. That saved the equivalent of more than 20 million meals over four years, and 36,000 tons of CO<sub>2</sub>e. By 2024, the cut per meal had reached 60.5%.</p>
+        <p>In 2024, the EU threw away <a class="pop" href="#notes-ikea-food" role="button" data-note="notes-ikea-food" aria-label="about 129 kg of food per person: what it counts">about 129 kg of food</a> for every person, more than half of it in our homes. All the land, water and work that went into growing it cannot be recovered by putting it in the right bin.</p>
+        <p>Some kitchens are choosing to throw less of it away. In the restaurants of IKEA stores run by <a class="pop" href="#notes-ikea-ingka" role="button" data-note="notes-ikea-ingka" aria-label="Ingka: who it is, its years and its scales">Ingka</a>, kitchen teams began weighing their kitchen waste on smart scales. By 2022 they had cut the food their kitchens threw away per meal served by 57.8% from its 2017 level. That saved the equivalent of more than 20 million meals over four years, and 36,000 tons of CO<sub>2</sub>e. By 2024, the cut per meal had reached 60.5%.</p>
         <p class="note-link"><a href="#notes-ikea">Notes &#8595;</a></p>
       </article>
     </div>
@@ -884,12 +883,12 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       <article class="card" data-state="minerals">
         <p>Sand, gravel, stone and other minerals are more than half of the EU's material use by weight, 52.3%, but only 11.4% of the climate cost of producing materials, so the tons that dominate the rate do the least harm to the climate per ton. Europe also depends on others for very few of them: only about 3% come from outside the EU. By the rate's count, ZIN's concrete is this kind of ton, though the cement in it costs the climate far more than gravel does.</p>
         <!-- IMAGE (optional): a collapsing riverbank in Vietnam's Mekong Delta, to show what taking too much sand does; alt text draft: "A riverbank in the Mekong Delta where houses stand at the edge of a collapse"; credit and license to fill -->
-        <p>Costing the climate little does not mean costing the earth little. Sand in a riverbed helps hold its banks in place. In Vietnam's <button type="button" class="pop" data-note="notes-ribbon-sand" aria-label="Mekong Delta: the figures">Mekong Delta</button>, taking too much of it is helping to bring down riverbanks that people have built their homes on.</p>
+        <p>Costing the climate little does not mean costing the earth little. Sand in a riverbed helps hold its banks in place. In Vietnam's <a class="pop" href="#notes-ribbon-sand" role="button" data-note="notes-ribbon-sand" aria-label="Mekong Delta: the figures">Mekong Delta</a>, taking too much of it is helping to bring down riverbanks that people have built their homes on.</p>
       </article>
       <article class="card" data-state="biomass">
-        <p>Biomass, the crops, feed and wood we grow and harvest, is 22.7% of the weight but 45.7% of the climate cost, the largest share of the four. On average, ton for ton, producing it costs the climate <button type="button" class="pop" data-note="notes-ribbon-pertonne" aria-label="about nine times: each material per ton">about nine times</button> what minerals do. The food IKEA's kitchens stopped throwing away is biomass, yet the rate counts a ton of it the same as a ton of ZIN's concrete.</p>
+        <p>Biomass, the crops, feed and wood we grow and harvest, is 22.7% of the weight but 45.7% of the climate cost, the largest share of the four. On average, ton for ton, producing it costs the climate <a class="pop" href="#notes-ribbon-pertonne" role="button" data-note="notes-ribbon-pertonne" aria-label="about nine times: each material per ton">about nine times</a> what minerals do. The food IKEA's kitchens stopped throwing away is biomass, yet the rate counts a ton of it the same as a ton of ZIN's concrete.</p>
         <p>Most of the damage we do to the life on land comes from what we grow and harvest from it. Some of the land our coffee and chocolate grow on was forest not long ago.</p>
-        <p>Closer to home, one in three of Europe's bee, butterfly and hoverfly species is declining. Among them is Ireland's <button type="button" class="pop pop-img" data-note="notes-ribbon-bee" data-img="img-bee" aria-label="Great Yellow Bumblebee: a photo and the work to save it">Great Yellow Bumblebee</button><template id="img-bee"><!-- IMAGE: a Great Yellow Bumblebee (Bombus distinguendus) on knapweed or red clover on the Mullet Peninsula, Co. Mayo; to show the species; alt text draft: "A Great Yellow Bumblebee, its body a pale golden yellow with one dark band, feeding on a purple knapweed flower"; credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">A Great Yellow Bumblebee on the Mullet Peninsula. <span class="ph">[Photo credit and license]</span></span></template>, once found across the island and now holding on in a few places in north-west Mayo.</p>
+        <p>Closer to home, one in three of Europe's bee, butterfly and hoverfly species is declining. Among them is Ireland's <a class="pop pop-img" href="#notes-ribbon-bee" role="button" data-note="notes-ribbon-bee" data-img="img-bee" aria-label="Great Yellow Bumblebee: a photo and the work to save it">Great Yellow Bumblebee</a><template id="img-bee"><!-- IMAGE: a Great Yellow Bumblebee (Bombus distinguendus) on knapweed or red clover on the Mullet Peninsula, Co. Mayo; to show the species; alt text draft: "A Great Yellow Bumblebee, its body a pale golden yellow with one dark band, feeding on a purple knapweed flower"; credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">A Great Yellow Bumblebee on the Mullet Peninsula. <span class="ph">[Photo credit and license]</span></span></template>, once found across the island and now holding on in a few places in north-west Mayo.</p>
       </article>
       <article class="card" data-state="metals">
         <p>Metals cost us land too. In Sulawesi, forest cover fell nearly twice as much around nickel mines as in villages without them. Nickel goes into stainless steel and into some of the batteries we are counting on to leave fossil fuels behind. Changing what we use doesn't free us from asking how much we use.</p>
@@ -902,9 +901,9 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     <div class="closer-text">
       <h2 class="sec-title">A better target would count what materials cost, not what they&nbsp;weigh</h2>
       <p>What would help, first, is saying plainly what the target asks. Recycling could close the ring alone only by reaching almost all of our waste, and only if each recycled ton truly takes the place of new material, while using less alone would take a cut far deeper than any the EU has made. We will need both levers, and short of recycling almost all our waste, every route to 24% runs through using much less new material: about a third less even with 70% of our waste recycled, whatever each recycled ton replaces.</p>
-      <p>Each year, each of us in the EU buys about <button type="button" class="pop" data-note="notes-closer-suitcase" aria-label="a suitcase: the weight and the land behind it">a suitcase</button> of clothes, shoes and household textiles. Making them takes about half a ton of raw materials. We think about the space our clothes take up in our wardrobes, and seldom about the space they take up in the world.</p>
-      <p>That half ton is part of our material footprint, the raw material our consumption needs, wherever it is dug or grown. The rate was given its number, 24%, in 2025, but neither the material footprint nor the consumption footprint, the harm our consumption does to the climate and to nature, has one, though the EU <button type="button" class="pop" data-note="notes-closer-appropriate" aria-label="has said for years that both should fall: what it says">has said for years</button> that both should fall. The coming Circular Economy Act could give them one, as Austria has already done for the material it uses.</p>
-      <p>It would also help to count what materials cost as well as what they weigh. Parts of EU law already count the carbon in materials, as the Carbon Border Adjustment Mechanism (CBAM) does for imported cement and steel, but the targets for circularity count tons, as do the EU's recycling targets for waste. With 70% of waste recycled, the same 31% less new material would remove, by a rough estimate, about 8% of the climate cost of producing materials, burning fuels not counted, if the heaviest materials went first, and <button type="button" class="pop" data-note="notes-closer-blindspot" aria-label="about 60%: what that ordering takes, and imports">about 60%</button> if the ones that cost the climate most per ton went first. The rate would read 24% either way. Setting a number for the consumption footprint beside the rate would show what those tons cost.</p>
+      <p>Each year, each of us in the EU buys about <a class="pop" href="#notes-closer-suitcase" role="button" data-note="notes-closer-suitcase" aria-label="a suitcase: the weight and the land behind it">a suitcase</a> of clothes, shoes and household textiles. Making them takes about half a ton of raw materials. We think about the space our clothes take up in our wardrobes, and seldom about the space they take up in the world.</p>
+      <p>That half ton is part of our material footprint, the raw material our consumption needs, wherever it is dug or grown. The rate was given its number, 24%, in 2025, but neither the material footprint nor the consumption footprint, the harm our consumption does to the climate and to nature, has one, though the EU <a class="pop" href="#notes-closer-appropriate" role="button" data-note="notes-closer-appropriate" aria-label="has said for years that both should fall: what it says">has said for years</a> that both should fall. The coming Circular Economy Act could give them one, as Austria has already done for the material it uses.</p>
+      <p>It would also help to count what materials cost as well as what they weigh. Parts of EU law already count the carbon in materials, as the Carbon Border Adjustment Mechanism (CBAM) does for imported cement and steel, but the targets for circularity count tons, as do the EU's recycling targets for waste. With 70% of waste recycled, the same 31% less new material would remove, by a rough estimate, about 8% of the climate cost of producing materials, burning fuels not counted, if the heaviest materials went first, and <a class="pop" href="#notes-closer-blindspot" role="button" data-note="notes-closer-blindspot" aria-label="about 60%: what that ordering takes, and imports">about 60%</a> if the ones that cost the climate most per ton went first. The rate would read 24% either way. Setting a number for the consumption footprint beside the rate would show what those tons cost.</p>
       <p>Some of us are already keeping what we have: ZIN's owner kept its towers standing, and IKEA's kitchens learned to throw less food away.</p>
       <p>Most of all, it would help to make what we have last and to design what we make next to need less material: using things for longer, wasting less of what we grow, and designing products and buildings to last, to be repaired and to use less from the start. Why should the life of a phone be set by the life of its battery? For homes, the International Resource Panel found that using them more intensively could cut the emissions of their materials by up to 70% by 2050 in the G7, against 14 to 18% from better recycling and 8 to 10% from designs that use less material.</p>
       <div class="ie">
@@ -915,7 +914,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
           </svg>
           <figcaption>Ireland in 2022: 2.1%, against the EU's 24% target</figcaption>
         </figure>
-        <p class="ie-p1">I began with Ireland's number, so I'll end there. In February 2026, Ireland set its own goal, a rate of 12% by 2030, half the EU's. Held to the EU's 24%, as every country is in this story, it is much further away. Even if Ireland recycled every ton of its waste, the same model takes its rate only to <button type="button" class="pop" data-note="notes-closer-ie-every" aria-label="about 11%: at each replacement">about 11%</button>, less than halfway, whatever each recycled ton replaces, because most of the waste it treats is soil and rock, and most of that goes back into the ground as fill.</p>
+        <p class="ie-p1">I began with Ireland's number, so I'll end there. In February 2026, Ireland set its own goal, a rate of 12% by 2030, half the EU's. Held to the EU's 24%, as every country is in this story, it is much further away. Even if Ireland recycled every ton of its waste, the same model takes its rate only to <a class="pop" href="#notes-closer-ie-every" role="button" data-note="notes-closer-ie-every" aria-label="about 11%: at each replacement">about 11%</a>, less than halfway, whatever each recycled ton replaces, because most of the waste it treats is soil and rock, and most of that goes back into the ground as fill.</p>
         <figure class="ie-ring ie-b">
           <svg viewBox="-126 -126 252 252" role="img" aria-label="Ireland's ring closed at the EU's 24% target: with 70% of its waste recycled, the gold arc runs on in stripes for the recycling added, and its disc of new material is 73% smaller, with the same four blues.">
             <defs><clipPath id="ie-clip-b"><path></path></clipPath></defs>
@@ -924,7 +923,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
           <figcaption>With 70% recycled and 73% less new material: 24%</figcaption>
         </figure>
         <p class="ie-p2">Recycling 70% of its waste, Ireland would still need almost three quarters less new material to reach 24%, and more than a third less even for its own 12%.</p>
-        <p class="ie-p3">Ireland is short of homes, and asking it to use so much less new material can sound like asking it to build fewer of them. Yet <button type="button" class="pop" data-note="notes-closer-census" aria-label="over 20,000 homes: the census counts">over 20,000 homes</button> were empty on the night of each of the last three censuses. Some of what Ireland needs is already standing, though empty homes can't meet the whole need: many need major repair or are in the wrong places. Some of us still need more of what materials give us, which is all the more reason not to waste what we have. <button type="button" class="pop pop-img" data-note="notes-closer-bordeaux" data-img="img-bordeaux" aria-label="In Bordeaux: before and after, and who did it">In Bordeaux</button><template id="img-bordeaux"><!-- IMAGE: Grand Parc, Bordeaux, before and after, one of the G, H and I blocks with its new winter gardens; to show a home improved without demolition; alt text draft: "A 1960s social housing block in Bordeaux before, and after, with a new outer layer of glazed winter gardens and balconies"; credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">The Grand Parc estate's G, H and I blocks, before and after. <span class="ph">[Photo credit and license]</span></span></template>, 530 homes were given more light, more space and winter gardens without being torn down, while the people living in them stayed.</p>
+        <p class="ie-p3">Ireland is short of homes, and asking it to use so much less new material can sound like asking it to build fewer of them. Yet <a class="pop" href="#notes-closer-census" role="button" data-note="notes-closer-census" aria-label="over 20,000 homes: the census counts">over 20,000 homes</a> were empty on the night of each of the last three censuses. Some of what Ireland needs is already standing, though empty homes can't meet the whole need: many need major repair or are in the wrong places. Some of us still need more of what materials give us, which is all the more reason not to waste what we have. <a class="pop pop-img" href="#notes-closer-bordeaux" role="button" data-note="notes-closer-bordeaux" data-img="img-bordeaux" aria-label="In Bordeaux: before and after, and who did it">In Bordeaux</a><template id="img-bordeaux"><!-- IMAGE: Grand Parc, Bordeaux, before and after, one of the G, H and I blocks with its new winter gardens; to show a home improved without demolition; alt text draft: "A 1960s social housing block in Bordeaux before, and after, with a new outer layer of glazed winter gardens and balconies"; credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">The Grand Parc estate's G, H and I blocks, before and after. <span class="ph">[Photo credit and license]</span></span></template>, 530 homes were given more light, more space and winter gardens without being torn down, while the people living in them stayed.</p>
         <p class="ie-p4">I rebuilt the EU's rate from Eurostat's own tables to find that out, so that I could move each lever myself, and every figure here comes from that model or from a source I checked; the notes at the end say which.</p>
       </div>
       <p>The drawings in this story are terrazzo, and just below is the floor itself, made from what was left over and set to last. That, too, is progress, even if the rate cannot see it.</p>
@@ -3833,7 +3832,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     };
     const boxOf = function (el) { return boxes.filter(function (b) { return b.contains(el); })[0]; };
     const go = function (el) { boxOf(el).open = true; el.scrollIntoView(); };
-    document.querySelectorAll('a[href^="#notes-"]').forEach(function (a) {
+    document.querySelectorAll('a[href^="#notes-"]:not(.pop)').forEach(function (a) {
       a.addEventListener("click", function (ev) {
         const el = inside(a.getAttribute("href"));
         if (!el) return;
@@ -3864,12 +3863,14 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     if (inside(location.hash)) go(inside(location.hash));
   }
 
-  /* Popups: each button.pop names its note (data-note, ids separated by spaces; table rows are
-     gathered into one table under their thead) and, for an image peek, a template (data-img). At load
-     each gets a native popover holding a copy of its note, so the note stays the one home of the fact.
-     Light dismiss and Escape come with the popover; focus moves into it and returns to the phrase.
-     On wide screens with a mouse, hovering the phrase also opens it, without moving focus, and it
-     closes once the pointer leaves both; a click, or a click inside it, keeps it open. */
+  /* Popups: each a.pop (a link to its first note, role="button", so its phrase wraps with the line)
+     names its note (data-note, ids separated by spaces; table rows are gathered into one table under
+     their thead) and, for an image peek, a template (data-img). At load each gets a manual popover
+     holding a copy of its note, so the note stays the one home of the fact. Click, Enter or Space on
+     the phrase opens it and again closes it; a tap outside both (not a scroll) or Escape closes it;
+     opening one closes any other. Focus moves into it and returns to the phrase. On wide screens with
+     a mouse, hovering the phrase also opens it, without moving focus, and it closes once the pointer
+     leaves both; a click, or a click inside it, keeps it open. */
   function popups() {
     const wide = window.matchMedia("(min-width: 800px)");
     const hoverable = window.matchMedia("(min-width: 800px) and (hover: hover) and (pointer: fine)");
@@ -3880,19 +3881,32 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     };
     function place(b, pop) {
       if (!wide.matches) { pop.style.left = pop.style.top = ""; return; }
-      const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, m = 16;
-      let top = r.bottom + 8;
-      if (top + h > innerHeight - m) top = Math.max(m, r.top - h - 8);
-      pop.style.left = Math.round(Math.min(Math.max(m, r.left), innerWidth - w - m)) + "px";
+      const lines = b.getClientRects(), w = pop.offsetWidth, h = pop.offsetHeight, m = 16;
+      const first = lines[0] || b.getBoundingClientRect(), last = lines[lines.length - 1] || first;
+      let at = last, top = last.bottom + 8;                 // under the phrase's last line, or above its first
+      if (top + h > innerHeight - m) { at = first; top = Math.max(m, first.top - h - 8); }
+      pop.style.left = Math.round(Math.min(Math.max(m, at.left), innerWidth - w - m)) + "px";
       pop.style.top = Math.round(top) + "px";
     }
-    document.querySelectorAll("button.pop").forEach(function (b, k) {
+    let current = null;                        // the open popup's { b, pop, hide }
+    let downOut = false;                        // the last pointerdown fell outside the open popup and its phrase
+    const outside = function (t) { return current && !current.pop.contains(t) && !current.b.contains(t); };
+    document.addEventListener("pointerdown", function (e) { downOut = outside(e.target); }, true);
+    document.addEventListener("pointercancel", function () { downOut = false; }, true);
+    document.addEventListener("pointerup", function (e) {
+      if (downOut && outside(e.target)) current.hide();
+      downOut = false;
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && current) { e.preventDefault(); current.hide(); }
+    });
+    document.querySelectorAll("a.pop").forEach(function (b, k) {
       const ids = (b.getAttribute("data-note") || "").split(/\s+/).filter(Boolean);
       if (!ids.length || !document.getElementById(ids[0])) return;
       const pop = document.createElement("div");
       pop.className = "popup";
       pop.id = "pop-" + k;
-      pop.setAttribute("popover", "auto");
+      pop.setAttribute("popover", "manual");
       pop.setAttribute("role", "dialog");
       pop.setAttribute("aria-label", b.getAttribute("aria-label") || b.textContent.trim());
       const tpl = b.getAttribute("data-img") && document.getElementById(b.getAttribute("data-img"));
@@ -3917,40 +3931,58 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       foot.innerHTML = '<a href="#' + ids[0] + '">All notes &#8595;</a><button type="button" class="pop-close">Close</button>';
       pop.appendChild(foot);
       document.body.appendChild(pop);
-      b.setAttribute("popovertarget", pop.id);
+      b.setAttribute("aria-controls", pop.id);
       b.setAttribute("aria-haspopup", "dialog");
       b.setAttribute("aria-expanded", "false");
       let viaHover = false, pinned = false, tOpen = 0, tClose = 0;
       const isOpen = function () { return pop.matches(":popover-open"); };
+      const self = { b: b, pop: pop, hide: function () {
+        if (current === self) current = null;
+        if (isOpen()) pop.hidePopover();
+      } };
+      const show = function () {
+        if (isOpen()) return;
+        if (current && current !== self) current.hide();
+        pop.showPopover();
+        current = self;
+      };
       const later = function () { clearTimeout(tOpen); clearTimeout(tClose);
-        tClose = setTimeout(function () { if (viaHover && !pinned && isOpen()) pop.hidePopover(); }, 250); };
+        tClose = setTimeout(function () { if (viaHover && !pinned && isOpen()) self.hide(); }, 250); };
       b.addEventListener("mouseenter", function () {
         if (!hoverable.matches) return;
         clearTimeout(tClose);
         if (isOpen()) return;
-        tOpen = setTimeout(function () { if (!isOpen()) { viaHover = true; pinned = false; pop.showPopover(); } }, 120);
+        tOpen = setTimeout(function () { if (!isOpen()) { viaHover = true; pinned = false; show(); } }, 120);
       });
       b.addEventListener("mouseleave", later);
       pop.addEventListener("mouseenter", function () { clearTimeout(tClose); });
       pop.addEventListener("mouseleave", later);
       pop.addEventListener("pointerdown", function () { pinned = true; });
-      b.addEventListener("click", function (e) {
+      const activate = function () {
         clearTimeout(tOpen);
         if (viaHover && !pinned && isOpen()) {
-          e.preventDefault();
           pinned = true;
           foot.querySelector(".pop-close").focus({ preventScroll: true });
-        } else viaHover = false;
+        } else if (isOpen()) self.hide();
+        else { viaHover = false; show(); }
+      };
+      b.addEventListener("click", function (e) { e.preventDefault(); activate(); });   // Enter clicks a link too
+      b.addEventListener("keydown", function (e) {
+        if (e.key !== " " && e.key !== "Spacebar") return;
+        e.preventDefault();
+        if (!e.repeat) activate();
       });
-      foot.querySelector(".pop-close").addEventListener("click", function () { pop.hidePopover(); });
-      pop.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { pop.hidePopover(); }); });
+      foot.querySelector(".pop-close").addEventListener("click", function () { self.hide(); });
+      pop.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { self.hide(); }); });
       pop.addEventListener("toggle", function (e) {
         const open = e.newState === "open";
         b.setAttribute("aria-expanded", open ? "true" : "false");
         if (open) {
+          current = self;
           place(b, pop);
           if (!viaHover) foot.querySelector(".pop-close").focus({ preventScroll: true });
         } else {
+          if (current === self) current = null;
           const hovered = viaHover && !pinned;
           viaHover = pinned = false;
           clearTimeout(tClose);

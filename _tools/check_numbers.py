@@ -126,8 +126,8 @@ STATIC_JS = r"""() => {
   };
   document.querySelectorAll(BLOCK).forEach(el => {
     if (el.closest('svg, script, style, select, template, .game-end, .explore-text, .popup')) return;
-    if (el.matches('button.pop')) return;                                   // a popup's phrase is read with its paragraph
-    if ([...el.querySelectorAll(BLOCK)].some(c => !c.matches('button.pop'))) return;
+    if (el.matches('.pop')) return;                                   // a popup's phrase is read with its paragraph
+    if ([...el.querySelectorAll(BLOCK)].some(c => !c.matches('.pop'))) return;
     let ctx = '';
     if (el.tagName === 'TR') {
       const t = el.closest('table');
@@ -140,7 +140,7 @@ STATIC_JS = r"""() => {
     .forEach(m => out.push({ section: 'head', where: 'head ' + (m.getAttribute('name') || m.getAttribute('property')), text: m.content, ctx: '' }));
   document.querySelectorAll('[aria-label]').forEach(el => {
     if (el.closest('svg') && el.tagName !== 'svg') return;
-    if (el.closest('.popup, template') || el.matches('button.pop')) return;   // read with its note or paragraph
+    if (el.closest('.popup, template') || el.matches('.pop')) return;   // read with its note or paragraph
     if (el.closest('#explore-ring, #explore-waterfall, .burst')) return;   // read with their charts
     push(el, el.getAttribute('aria-label'), 'aria-label (' + (el.id || el.className.baseVal || el.className || el.tagName) + ')');
   });
