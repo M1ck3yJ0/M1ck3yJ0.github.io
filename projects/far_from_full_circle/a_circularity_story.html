@@ -236,6 +236,10 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .tip .sw { display: inline-block; width: 9px; height: 9px; margin-right: 6px; }
 .tip .sw.used { background: var(--wf-used); }
 .tip .sw.back { background: var(--back); }
+.tip .sw.target { background: none; box-shadow: inset 0 0 0 1.6px var(--target); border-radius: 50%; }
+.tip-v > span + span { display: inline-block; min-width: 2.4em; margin-left: 10px; text-align: right; }
+.tip-row.tip-head { margin-top: 5px; color: var(--ink-2); font-size: .86em; }
+.tip-foot { display: block; margin-top: 4px; color: var(--ink-2); font-size: .86em; }
 @media (min-width: 800px) { .tip { font-size: calc(15 * var(--t)); max-width: calc(270 * var(--t)); } }
 @media (prefers-reduced-motion: reduce) { .tip, .tip.on { transition: none; } }
 .ph { color: var(--ink-2); }
@@ -1816,9 +1820,12 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 
   function drawRing(name, dir) {
     const s = RING[name] || RING.hero, to = s.at;
+    const tip2022 = RING_TIP_AT.indexOf(name) > -1;
+    const tips = function () { ringTips.set(tip2022 ? "2022" : "", ringTipItems); };
     ringName = name;
     if (ringTimer) { ringTimer.stop(); ringTimer = null; }
-    if (!dir || to === ringR) { ringR = to; ringFrame(to); ringLabels(s, 0); return; }
+    if (!tip2022) tips();                          // gone as soon as the ring leaves 2022's state
+    if (!dir || to === ringR) { ringR = to; ringFrame(to); ringLabels(s, 0); tips(); return; }
     const from = ringR;
     let dur = 0;
     for (let k = Math.floor(Math.min(from, to)) + 1; k <= Math.ceil(Math.max(from, to)); k++) dur = Math.max(dur, RDUR[k]);
@@ -1830,6 +1837,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       if (t >= dur) {
         ringTimer.stop(); ringTimer = null;
         if (s.pre) ringLabels(s, beatDur(400, 1));
+        tips();                                    // back at 2022's state: its tip returns
       }
     });
   }
@@ -1858,14 +1866,23 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     const s = fmt1(Math.abs(v));
     return s === "0.0" ? "0.0" : (v > 0 ? "+" : "−") + s;
   };
-  // A tip's card: a title, then rows of [swatch class or "", label, value]; and the same as text
-  function tipCard(title, rows) {
+  // A tip's card: a title, then rows of [swatch class or "", label, value], and an optional foot
+  // line; and the same as text. A value can be columns, { cols: [...], text }; a row whose swatch
+  // is "head" heads the columns below it, in small type.
+  function tipCard(title, rows, foot) {
+    const cell = function (v) {
+      return v && v.cols ? v.cols.map(function (c) { return "<span>" + c + "</span>"; }).join("") : "<span>" + v + "</span>";
+    };
     return {
       html: "<b>" + title + "</b>" + rows.map(function (r) {
-        return '<span class="tip-row"><span>' + (r[0] ? '<i class="sw ' + r[0] + '"></i>' : "") + r[1] +
-               "</span><span>" + r[2] + "</span></span>";
-      }).join(""),
-      text: title + ". " + rows.map(function (r) { return r[1] + ": " + r[2]; }).join(". ") + "."
+        const head = r[0] === "head";
+        return '<span class="tip-row' + (head ? " tip-head" : "") + '"><span>' +
+               (r[0] && !head ? '<i class="sw ' + r[0] + '"></i>' : "") + r[1] +
+               '</span><span class="tip-v">' + cell(r[2]) + "</span></span>";
+      }).join("") + (foot ? '<span class="tip-foot">' + foot + "</span>" : ""),
+      text: title + ". " + rows.map(function (r) {
+        return r[0] === "head" ? r[1] : r[1] + ": " + (r[2] && r[2].cols ? r[2].text : r[2]);
+      }).join(". ") + "." + (foot ? " " + foot + "." : "")
     };
   }
 
@@ -1877,7 +1894,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     box.setAttribute("aria-label", name);
     fig.appendChild(box);
     const under = d3.select(svg).append("line").attr("class", "tip-mark").attr("display", "none");
-    let items = [], btns = [], key = null, on = -1, cur = 0, tLeave = 0;
+    let items = [], btns = [], extra = [], key = null, on = -1, cur = 0, tLeave = 0;
     const self = { box: box };
     self.hide = function () {
       clearTimeout(tLeave);
@@ -1914,12 +1931,15 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       items = k ? build() : [];
       btns.forEach(function (b) { b.remove(); });
       cur = 0;
-      btns = items.map(function (it, i) {
-        const b = document.createElement("button");
+      extra.forEach(function (b) { b.remove(); });
+      extra = [];
+      const place = function (b, r, round) {
         b.type = "button";
-        b.setAttribute("aria-label", it.text);
-        b.style.left = it.x / 4 + "%"; b.style.top = it.y / 4 + "%";
-        b.style.width = it.w / 4 + "%"; b.style.height = it.h / 4 + "%";
+        b.style.left = r[0] / 4 + "%"; b.style.top = r[1] / 4 + "%";
+        b.style.width = r[2] / 4 + "%"; b.style.height = r[3] / 4 + "%";
+        if (round) b.style.borderRadius = "50%";
+      };
+      const pointer = function (b, i) {
         let ptr = "";
         const mouse = function (e) { return e.pointerType === "mouse" && tipMouse.matches; };
         b.addEventListener("pointerenter", function (e) { if (mouse(e)) showAt(i); });
@@ -1933,6 +1953,21 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
           ptr = "";
           if (was === "mouse") return;
           if (on === i) self.hide(); else showAt(i);
+        });
+      };
+      btns = items.map(function (it, i) {
+        const b = document.createElement("button");
+        place(b, [it.x, it.y, it.w, it.h], it.round);
+        b.setAttribute("aria-label", it.text);
+        pointer(b, i);
+        (it.more || []).forEach(function (r) {        // the same item's other areas, for pointers only
+          const e = document.createElement("button");
+          place(e, r, it.round);
+          e.tabIndex = -1;
+          e.setAttribute("aria-hidden", "true");
+          pointer(e, i);
+          box.appendChild(e);
+          extra.push(e);
         });
         b.addEventListener("focus", function () {
           cur = i; roving();
@@ -1951,6 +1986,30 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     };
     return self;
   }
+
+  /* The ring's tip, at 2022's state only: one round button over the whole ring, on the intro's
+     still copy and on the live ring while it waits at the hero's state (hero, its pre state).
+     The rate against the target, then each material's share of what the EU consumed (the
+     disc's Eurostat shares) and its tons (env_ac_mfa, DMC). Never on a modeled beat. */
+  const RING_TIP_AT = ["pre", "hero", "intro"];
+  function ringTipItems() {
+    const R = R0 + 6, t = DATA.game.dmc_by_group_kt;
+    const c = tipCard("EU, " + YR, [
+      ["back", "Circularity rate", fmt1(EU.rate) + "%"],
+      ["target", "Target for 2030", "24%"],
+      ["head", "Material consumed", { cols: ["Share", "Billion tons"] }]
+    ].concat(SH.materials.map(function (m) {
+      const share = fmt1(SH.shares_pct[m]) + "%", tons = fmt1(t[m] / 1e6);
+      return [m, MAT_NAME[m], { cols: [share, tons], text: share + ", " + tons + " billion tons" }];
+    })));
+    c.x = CX - R; c.y = CY - R; c.w = c.h = 2 * R; c.round = true;
+    c.ax = CX; c.ay = [CY - R, CY + R];
+    return [c];
+  }
+  const MAT_NAME = { minerals: "Minerals", biomass: "Biomass", fossil: "Fossil fuels", metals: "Metal ores" };
+  const ringTips = chartTips(document.querySelector("#ring"), "The ring's figures for " + YR);
+  const introTips = chartTips(document.querySelector("#ring-intro"), "The ring's figures for " + YR);
+  introTips.set("2022", ringTipItems);
 
   /* ---------- Waterfall: what each lever did to the rate, EU, two-year steps ----------
      The rate itself, step by step from 2004's, on an axis fitted to its range rather than
@@ -2465,6 +2524,49 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     return out;
   }
 
+  /* The ribbon's tips, one per material: its share of the weight alone while only the weight
+     column shows, then its share of the climate cost of producing materials and, against
+     minerals, its climate cost per ton, from the data file's weight_vs_climate. Each material's
+     buttons cover its weight bar and labels, its ribbon in slices that follow the curve, and its
+     climate bar and label. */
+  const ribTips = chartTips(document.querySelector("#ribbon"), "The ribbon's materials, one at a time");
+  function ribBandAt(l, r, x) {                    // the ribbon's top and bottom at x (ribbonPath's curve)
+    const xa = RX1 + RGAP, xb = RX2 - RGAP;
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 30; k++) {                 // x(t) rises with t, so t is found by halving
+      const t = (lo + hi) / 2, u = 1 - t;
+      const xt = xa * u * u * u + 3 * ((xa + xb) / 2) * u * t + xb * t * t * t;
+      if (xt < x) lo = t; else hi = t;
+    }
+    const t = (lo + hi) / 2, e = 3 * t * t - 2 * t * t * t;
+    return [l[0] + (r[0] - l[0]) * e, l[1] + (r[1] - l[1]) * e];
+  }
+  function ribTipItems(mode) {
+    const full = mode === "full", xa = RX1 + RGAP, xb = RX2 - RGAP, N = 12, sw = (xb - xa) / N;
+    return MAT.map(function (m, i) {
+      const row = DATA.weight_vs_climate.find(function (r) { return r.material_group === m.group; });
+      const rows = [[m.key, "Share of weight", fmt1(m.weight) + "%"]];
+      if (full) {
+        rows.push(["", "Share of climate cost", fmt1(m.climate) + "%"]);
+        if (m.key !== "minerals") rows.push(["", "Per ton, against minerals", fmt1(row.impact_per_tonne_vs_minerals) + " times"]);
+      }
+      const c = tipCard(m.name, rows, full ? "Climate cost of producing materials, burning fuels not counted" : "");
+      const w = WSTK[i], k = CSTK[i];
+      c.x = 16; c.y = w[0] - RPAD / 2; c.w = RX1 + RGAP - 16; c.h = w[1] - w[0] + RPAD;
+      c.more = [];
+      if (full) {
+        for (let j = 0; j < N; j++) {
+          const b = ribBandAt(w, k, xa + (j + 0.5) * sw);
+          c.more.push([xa + j * sw, b[0] - RPAD / 2, sw, b[1] - b[0] + RPAD]);
+        }
+        c.more.push([xb, k[0] - RPAD / 2, 390 - xb, k[1] - k[0] + RPAD]);
+      }
+      c.ax = full ? (RX0 + RX3) / 2 : (RX0 + RX1) / 2;
+      c.ay = full ? [Math.min(w[0], k[0]), Math.max(w[1], k[1])] : [w[0], w[1]];
+      return c;
+    });
+  }
+
   /* Each card's state, drawn from its unfolding (0, the weight column alone, to 1, the
      ribbons run across to the climate column, left to right) and each material's dimming.
      Unfolding takes T_RUNFOLD; a change of highlight T_RFOCUS. The marks are drawn once. */
@@ -2506,6 +2608,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     const labelsFor = function (n) { return n === "pre" ? "weight" : n; };
     if (labelsFor(name) !== labelsFor(ribName) || !dir) ribLabels(labelsFor(name), dur);
     ribName = name;
+    const tipMode = name === "pre" ? "" : (RIB[name] || RIB.weight).climate ? "full" : "weight";
+    ribTips.set(tipMode, function () { return ribTipItems(tipMode); });
     if (!dur) { RIBS = to; ribFrame(RIBS); return; }
     ribTimer = d3.timer(function (t) {
       const k = Math.min(1, t / dur);
