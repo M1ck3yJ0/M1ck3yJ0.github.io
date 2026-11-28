@@ -463,7 +463,10 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 .note h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.2; font-weight: 700; }
 .note p { margin: 0; }
 .note p + p { margin-top: .5em; }
-.note ul, .popup ul { margin: .5em 0; padding-left: 1.2em; }
+.note .nb + p, .note p + .nb, .note .nb + .nb, .note .nb > * + * { margin-top: .5em; }
+.nsrc { color: var(--ink-2); font-size: .88em; }
+.note tr.ngroup th, .popup tr.ngroup th { font-weight: 700; }
+.note ul, .popup ul, .note ol, .popup ol { margin: .4em 0; padding-left: 1.3em; }
 .note li + li, .popup li + li { margin-top: .3em; }
 .note-src { color: var(--ink-2); }
 .note-back { font-size: 15px; }
@@ -994,7 +997,11 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   <details class="notes notes-one" id="method">
     <summary><h2>Method</h2><span class="notes-teaser">Each recycled ton here replaces half a new one. That is an assumption, and this is what changes if it replaces none or a whole one.</span><span class="notes-toggle"></span></summary>
     <section class="note" id="notes-method">
-      <p id="notes-method-midpoint">When recycling rises, I assume each extra recycled ton replaces half a new ton of the same material. This is an assumed midpoint, not an estimate: how much new material a recycled ton displaces is set by markets, and it can be close to none (Zink, Geyer and Startz 2018).</p>
+      <div id="notes-method-midpoint" class="nb">
+        <p class="nlead">When recycling rises, I assume each extra recycled ton replaces half a new ton of the same material.</p>
+        <p>This is an assumed midpoint, not an estimate: how much new material a recycled ton displaces is set by markets, and it can be close to none.</p>
+        <p class="nsrc">Sources: Zink, Geyer and Startz 2018.</p>
+      </div>
       <p id="notes-method-1">The two ends are recycled tons simply adding to new ones, as in the European Environment Agency's 2030 scenarios (ETC CE Report 2023/6), and each replacing a whole new ton, which ETC CE Report 2025/3 calls an upper limit. How much new material has to go to reach 24% at a given level of recycling is the same under all three, so the 59.3% and 31.0% hold either way. What changes is how far recycling alone gets, and how much of a cut recycling stands in for.</p>
       <figure class="mchart" id="method-curve">
         <svg viewBox="0 0 400 330" role="img" aria-label="A line chart for the EU in 2022. Across the share of waste recycled, from 2022's 41% to every ton, a blue line shows the new material that has to go for 24%: 59% at 2022's recycling, 31% at 70%, falling toward nothing only near every ton. It is the same whatever a recycled ton replaces. Two gold lines rise from nothing: the part recycling stands in for, at half a ton each and, dashed, at a whole ton each. They meet the blue line where recycling alone closes the ring, at about 93% and 87% of waste recycled."><g class="plot"></g><g class="labels"></g></svg>
@@ -1019,7 +1026,12 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       <p id="notes-method-4">When the EU uses less new material, I hold its waste and recycling at 2022's tons. The European Environment Agency's own scenarios for the doubling do the same, cutting material use while keeping recycled material constant (ETC CE Report 2023/6). The record supports it over a few years. In the five two-year steps since 2004 when the EU used less material, recycled material held or rose in three. From 2008 to 2010, material use fell 14.0% while recycled material rose 3.0%. In the other two it fell, by 0.6% from 2012 to 2014 and by 7.6% from 2018 to 2020 (my calculation from Eurostat). Most of the waste that comes back, rubble above all, comes from buildings and goods put in place years or decades earlier, so it doesn't fall with this year's use (ETC CE Report 2023/6).</p>
       <p id="notes-method-5">Over longer spans, what comes back follows what goes in more closely. Growing stocks are what keep the loop open, and stocks that stopped growing would make closed loops more possible (Krausmann et al. 2017). In the United States, stocks held near today's level would give a steady flow of waste back after 2050 (Streeck et al. 2021). Once stocks stop growing, a lasting cut in use would in time bring less waste back too. Neither paper models that, so it is my reading. Some cuts shorten the arc sooner: burning less fuel and biomass for energy, or wasting less food, leaves less to recycle (ETC CE Report 2023/6).</p>
       <p id="notes-method-6">This has limits: the largest falls on record are 14.0% in two years, from 2008 to 2010, and 6.2%, from 2022 to 2024 (estimated), far from 59.3%. A cut of 59.3% with all of 2022's waste still coming back would have to come wholly from material that doesn't come back as waste, such as fuel burned, food eaten and what is added to buildings and infrastructure, and it would take 85.7% of it. So 59.3% is a floor: if recycling slipped as use fell, the cut needed would go deeper. The model also assumes nothing else replaces the material that is cut, and it treats all minerals alike.</p>
-      <p id="notes-method-013">The rate is recycled material over all material used. In 2022 the EU used 0.13 t of recycled material per ton of new material, so a ton not used lifts the rate only if it takes less than that with it. If recycling followed use down, a ton of fossil fuels would take about 0.03 t with it and of biomass about 0.10 t, still lifting the rate, while a ton of minerals would take about 0.15 t and of metal ores about 0.25 t, lowering it (env_wassd).</p>
+      <div id="notes-method-013" class="nb">
+        <p class="nlead">A ton not used lifts the rate only if it takes less than 0.13 t of recycled material with it.</p>
+        <p>The rate is recycled material over all material used, and in 2022 the EU used 0.13 t of recycled material per ton of new material. If recycling followed use down:</p>
+        <table><thead><tr><th scope="col">A ton not used of</th><th scope="col">Takes with it</th><th scope="col">So the rate</th></tr></thead><tbody><tr><td>Fossil fuels</td><td>about 0.03 t</td><td>rises</td></tr><tr><td>Biomass</td><td>about 0.10 t</td><td>rises</td></tr><tr><td>Minerals</td><td>about 0.15 t</td><td>falls</td></tr><tr><td>Metal ores</td><td>about 0.25 t</td><td>falls</td></tr></tbody></table>
+        <p class="nsrc">Sources: env_wassd.</p>
+      </div>
       <p id="notes-method-7">Doubling the rate has three figures. The European Environment Agency doubles 2020's rate: 11.7% to 23.4% in 2023 (EEA 2023), and 22.4% on its indicator page, from 2020's rate as since revised to 11.2%. The Clean Industrial Deal aims for 24%, "from 11.8% today", which the Commission calls doubling a rate of about 12% and the EEA a slight increase on the doubling. 24% is the figure used here.</p>
       <p id="notes-method-8">By new material I mean what Eurostat calls domestic material consumption: the material extracted in the EU, plus imports, less exports, by weight (env_ac_mfa). Imports and exports count at the weight of the goods themselves, not of all the raw material used to make them abroad, so it isn't a footprint. Tons here are metric tons, 1,000 kg each. Recycled material comes on top of it: the rate is recycled material over the two together.</p>
       <p id="notes-method-9">Eurostat counts as recycled only waste recycled into materials (operations R2 to R11), not waste burned for energy or used as backfill, from its waste treatment statistics (env_wastrt), net of waste traded across borders for recycling (env_ac_cur metadata, sections 3.1, 3.4 and 18.1). Rebuilt from those tons, before trade, 2022's rate comes to 11.2%, against 11.4% published, possibly because the two downloads come from different releases; with backfilling counted, it would be 14.6%. To split by material I use env_wassd, which counts less waste (1,675 Mt treated and 741 Mt recycled, against env_wastrt's 1,971 Mt and 809 Mt), so its material shares are scaled to the rate's totals. Other products and waste for final treatment, 0.5% of EU material use in 2022, are left out of the shards.</p>
@@ -1031,21 +1043,68 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     <section class="note" id="notes-ring">
       <h3>The EU's target of doubling circularity, to 24% by 2030, is a target to use less</h3>
       <p class="note-src">Sources: Eurostat; EEA 2023; ETC CE Report 2023/6; the 26% cut and climate shares, ETC CE Report 2025/3; recycled aggregate and concrete, JRC 2023; recycling's practical limits, Antonopoulos, Faraca and Tonini 2021, Cepi, Daehn, Cabrera Serrenho and Allwood 2017, and UBA 2025. EU, 2022, unless a year is named.</p>
-      <p id="notes-ring-imputed">The newest rate, 12.2% for 2024, is Eurostat's estimate: it marks the 2024 rate as imputed for the EU and for every country but Luxembourg, and 2024's waste figures were first published in October 2026, after it (env_ac_cur, env_wastrt). So the ring and the figures after the opening use 2022, the latest year with every input reported.</p>
+      <div id="notes-ring-imputed" class="nb">
+        <p class="nlead">The 12.2% for 2024 is Eurostat's estimate, so the ring and the figures after the opening use 2022.</p>
+        <ul><li>Eurostat marks the 2024 rate as imputed for the EU and for every country but Luxembourg.</li><li>2024's waste figures were first published in October 2026, after the rate.</li><li>2022 is the latest year with every input reported.</li></ul>
+        <p class="nsrc">Sources: env_ac_cur, env_wastrt.</p>
+      </div>
       <p id="notes-ring-1">From 2024's rate, 24% by 2030 takes a rise of about 2% of material used a year, against a rise from 10.7% in 2010 to 12.2% in 2024 (my calculation from Eurostat).</p>
-      <p id="notes-ring-eea">The European Environment Agency's warning is in its 2023 briefing: "Enhanced waste recycling alone will not be sufficient for the EU to achieve the target" (EEA 2023).</p>
-      <p id="notes-ring-2">Neither that briefing nor the report behind it works out how far either lever alone would have to go: both test set levels of each lever and combine them (EEA 2023; ETC CE Report 2023/6, sections 4.3.1 and 4.4). In the briefing's combined scenario, recycling 70% of treated waste, using 15% less material than in 2020 and a third less fossil fuel lift the rate to about 22% by 2030, short of the 23.4% it aims for. Recycling 90% of all waste would bring the EU close to the target only by 2050 (EEA 2023).</p>
-      <p id="notes-ring-etc">In 2025 the agency's European Topic Centre worked out what doubling would take, from 2020's 11.6% to the 23.2% it takes as the target. Even with fossil fuels cut by 34%, recycling at what it calls a theoretical maximum of about 69% of all waste, and each recycled ton replacing a whole new one, which it calls likely an overestimation, the EU would have to consume 26% less material than in 2020 (ETC CE Report 2025/3, key messages and sections 3.1 and 4.1 to 4.4).</p>
+      <div id="notes-ring-eea" class="nb">
+        <p class="nlead">The European Environment Agency's warning is in its 2023 briefing: "Enhanced waste recycling alone will not be sufficient for the EU to achieve the target."</p>
+        <p class="nsrc">Sources: EEA 2023.</p>
+      </div>
+      <div id="notes-ring-2" class="nb">
+        <p class="nlead">Neither that briefing nor the report behind it works out how far either lever alone would have to go: both test set levels of each lever and combine them.</p>
+        <table><thead><tr><th scope="col">The EEA's scenarios</th><th scope="col">Rate reached</th></tr></thead><tbody><tr><td>Recycling 70% of treated waste, using 15% less material than in 2020 and a third less fossil fuel</td><td>about 22% by 2030, short of the 23.4% it aims for</td></tr><tr><td>Recycling 90% of all waste</td><td>close to the target only by 2050</td></tr></tbody></table>
+        <p class="nsrc">Sources: EEA 2023; ETC CE Report 2023/6, sections 4.3.1 and 4.4.</p>
+      </div>
+      <div id="notes-ring-etc" class="nb">
+        <p class="nlead">In 2025 the agency's European Topic Centre worked out what doubling would take, from 2020's 11.6% to the 23.2% it takes as the target. Even with:</p>
+        <ul><li>fossil fuels cut by 34%</li><li>recycling at about 69% of all waste, what it calls a theoretical maximum</li><li>each recycled ton replacing a whole new one, which it calls likely an overestimation</li></ul>
+        <p>the EU would have to consume 26% less material than in 2020.</p>
+        <p class="nsrc">Sources: ETC CE Report 2025/3, key messages and sections 3.1 and 4.1 to 4.4.</p>
+      </div>
       <p id="notes-ring-3">That is one route, from another base year and for another target, and it sits close to the 31.0% less here with 70% of waste recycled. It doesn't work out how far either lever alone would have to go, or what any country would need.</p>
-      <p id="notes-ring-4">The waste that comes back is the waste the EU treats, which weighed as much as 30.9% of its material consumption in 2022 (env_wastrt, env_ac_mfa).</p>
+      <div id="notes-ring-4" class="nb">
+        <p class="nlead">The waste that comes back is the waste the EU treats, which weighed as much as 30.9% of its material consumption in 2022.</p>
+        <p class="nsrc">Sources: env_wastrt, env_ac_mfa.</p>
+      </div>
       <p id="notes-ring-5">Ireland's rate was the second lowest of the EU's 27 in 2022 and 2023, after Romania's, and joint second lowest with Finland's in Eurostat's estimate for 2024 (env_ac_cur).</p>
-      <p id="notes-ring-waste-mix">The EU treated 1,971 million tons of waste in 2022. 68.2% of it was soil, rock and rubble: other mineral waste, 27.4%, most of it rock from mines and quarries; soils, 23.5%; mineral waste from construction and demolition, 14.3%; and dredged spoil, 2.9%. Ash from burning and mineral residues from treating waste were another 6.9%. The rest is what most of us picture as waste: mixed household waste and sorting residues, 8.8%; wood, paper, glass and plastic, 5.1%; metal, 3.9%; food, plant waste and manure, 3.6%; and other kinds, 3.6%. Rubble is mostly recycled already, 79.7% of it, against 35.4% of the soil, 12.5% of the other mineral waste and 11.9% of the dredged spoil (env_wastrt; my calculation). Mining and quarrying produced 87.6% of the other mineral waste generated in the EU (env_wasgen).</p>
-      <p id="notes-ring-unused">Material consumption leaves out what Eurostat calls unused extraction: material dug up or moved but not used, such as soil and rock excavated for construction, dredged sediment, and rock from mines and quarries that isn't reused (Eurostat, material flow accounts handbook, 2018). The rate still counts such waste as recycled material when it is recycled, so recycling it lifts the rate though it was never counted as used (env_ac_cur metadata; my reading).</p>
-      <p id="notes-ring-waste-fate">Of all the waste the EU treated in 2022, 41.1% was recycled. Of the rest, 50.4% went to landfill and 24.4% was backfilled, so about three quarters went back into the ground. Another 13.7% went to other kinds of disposal, such as being spread on land, injected underground, held in surface ponds or released into water, 10.8% was burned for energy and 0.7% was burned without recovering energy. Soil, rock and rubble made up 83.0% of what went back into the ground (env_wastrt; my calculation).</p>
-      <p id="notes-ring-6">Backfilling, using waste to fill land that has been dug out, doesn't count as recycling in the rate (env_ac_cur metadata).</p>
-      <p id="notes-ring-read">The thick gold arc is the share of the EU's material that comes from recycling, and the thin gold circle is the 24% target. The disc in the middle is the material the EU consumes, what it extracts plus what it imports minus what it exports: 6.4 billion tons in 2022, about 14 tons for every person. We'll call it new material for short, though some imported goods already contain recycled material.</p>
-      <p id="notes-ring-every-year">Recycling every ton has never been enough to go far past a quarter. In every reporting year from 2010 to 2022, recycling all of the EU's treated waste would have lifted the rate to between 25.5% and 28.1%, with each extra recycled ton replacing half a new one. If recycled tons replaced none, it would have been 23.7% to 25.8%; if each replaced a whole new ton, 27.5% to 30.9% (my calculation from Eurostat).</p>
-      <p id="notes-ring-floor">The 59.3% less new material that closes the ring by using less alone is my arithmetic, not a published figure, and a floor: if recycling slipped as use fell, the cut would go deeper. With all of 2022's waste still coming back, it would have to come wholly from material that never comes back as waste, such as fuel burned and food eaten, and take about 86% of it. In three of the five two-year falls in use since 2004, recycled material held or rose (<a href="#notes-method">Method</a>).</p>
+      <div id="notes-ring-waste-mix" class="nb">
+        <p class="nlead">The EU treated 1,971 million tons of waste in 2022. Over two thirds was soil, rock and rubble, and only the rubble is mostly recycled.</p>
+        <table><thead><tr><th scope="col">Kind of waste</th><th scope="col">Share of waste</th><th scope="col">Recycled</th></tr></thead><tbody><tr class="ngroup"><th scope="row">Soil, rock and rubble</th><td>68.2%</td><td></td></tr><tr><td>Other mineral waste, most of it rock from mines and quarries</td><td>27.4%</td><td>12.5%</td></tr><tr><td>Soils</td><td>23.5%</td><td>35.4%</td></tr><tr><td>Mineral waste from construction and demolition (rubble)</td><td>14.3%</td><td>79.7%</td></tr><tr><td>Dredged spoil</td><td>2.9%</td><td>11.9%</td></tr><tr class="ngroup"><th scope="row">Ash from burning and mineral residues from treating waste</th><td>6.9%</td><td></td></tr><tr class="ngroup"><th scope="row">What most of us picture as waste</th><td></td><td></td></tr><tr><td>Mixed household waste and sorting residues</td><td>8.8%</td><td></td></tr><tr><td>Wood, paper, glass and plastic</td><td>5.1%</td><td></td></tr><tr><td>Metal</td><td>3.9%</td><td></td></tr><tr><td>Food, plant waste and manure</td><td>3.6%</td><td></td></tr><tr><td>Other kinds</td><td>3.6%</td><td></td></tr></tbody></table>
+        <p>Mining and quarrying produced 87.6% of the other mineral waste generated in the EU.</p>
+        <p class="nsrc">Sources: env_wastrt, env_wasgen; my calculation.</p>
+      </div>
+      <div id="notes-ring-unused" class="nb">
+        <p class="nlead">Material consumption leaves out what Eurostat calls unused extraction: material dug up or moved but not used, such as:</p>
+        <ul><li>soil and rock excavated for construction</li><li>dredged sediment</li><li>rock from mines and quarries that isn't reused</li></ul>
+        <p>The rate still counts such waste as recycled material when it is recycled, so recycling it lifts the rate though it was never counted as used (my reading).</p>
+        <p class="nsrc">Sources: Eurostat, material flow accounts handbook, 2018; env_ac_cur metadata.</p>
+      </div>
+      <div id="notes-ring-waste-fate" class="nb">
+        <p class="nlead">Of all the waste the EU treated in 2022, 41.1% was recycled. About three quarters of the rest went back into the ground.</p>
+        <table><thead><tr><th scope="col">Where the rest went</th><th scope="col">Share of the rest</th></tr></thead><tbody><tr><td>Landfill</td><td>50.4%</td></tr><tr><td>Backfilled</td><td>24.4%</td></tr><tr><td>Other disposal: spread on land, injected underground, held in surface ponds or released into water</td><td>13.7%</td></tr><tr><td>Burned for energy</td><td>10.8%</td></tr><tr><td>Burned without recovering energy</td><td>0.7%</td></tr></tbody></table>
+        <p>Soil, rock and rubble made up 83.0% of what went back into the ground.</p>
+        <p class="nsrc">Sources: env_wastrt; my calculation.</p>
+      </div>
+      <div id="notes-ring-6" class="nb">
+        <p class="nlead">Backfilling, using waste to fill land that has been dug out, doesn't count as recycling in the rate.</p>
+        <p class="nsrc">Sources: env_ac_cur metadata.</p>
+      </div>
+      <div id="notes-ring-read" class="nb">
+        <ul><li><b>Thick gold arc:</b> the share of the EU's material that comes from recycling.</li><li><b>Thin gold circle:</b> the 24% target.</li><li><b>Disc in the middle:</b> the material the EU consumes, what it extracts plus what it imports minus what it exports: 6.4 billion tons in 2022, about 14 tons for every person.</li></ul>
+        <p>We'll call it new material for short, though some imported goods already contain recycled material.</p>
+      </div>
+      <div id="notes-ring-every-year" class="nb">
+        <p class="nlead">Recycling every ton has never been enough to go far past a quarter.</p>
+        <table><thead><tr><th scope="col">If each recycled ton replaced</th><th scope="col">Rate with all treated waste recycled, any year from 2010 to 2022</th></tr></thead><tbody><tr><td>no new material</td><td>23.7% to 25.8%</td></tr><tr><td>half a new ton (assumed here)</td><td>25.5% to 28.1%</td></tr><tr><td>a whole new ton</td><td>27.5% to 30.9%</td></tr></tbody></table>
+        <p class="nsrc">Sources: my calculation from Eurostat.</p>
+      </div>
+      <div id="notes-ring-floor" class="nb">
+        <p class="nlead">The 59.3% less new material that closes the ring by using less alone is my arithmetic, not a published figure, and a floor: if recycling slipped as use fell, the cut would go deeper.</p>
+        <ul><li>With all of 2022's waste still coming back, the cut would have to come wholly from material that never comes back as waste, such as fuel burned and food eaten, and take about 86% of it.</li><li>In three of the five two-year falls in use since 2004, recycled material held or rose (<a href="#notes-method">Method</a>).</li></ul>
+      </div>
       <p id="notes-ring-7">The 19 of 27 countries that would still have to use less come from each country's own ring, set out in the note on every EU country's ring.</p>
       <p id="notes-ring-8">When recycling rises in the ring, the new tons it replaces are split across materials by the waste not yet recycled: 86.5% minerals, 9.5% biomass, 3.2% fossil fuels and 0.9% metal ores (env_wassd). Sorted by Eurostat's waste categories instead, 75.8% of it is major mineral waste, about 82% with ash and mineral residues (env_wastrt). Those tons leave a disc whose shards cover each group's share of the EU's material consumption: 52.0% minerals, 23.3% biomass, 19.3% fossil fuels and 5.5% metal ores (env_ac_mfa).</p>
       <ul id="notes-ring-limits">
@@ -1055,7 +1114,14 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <li>The aggregate producers the JRC surveyed sold 0 to 3% of their recycled aggregate for concrete (JRC 2023).</li>
       </ul>
       <p id="notes-ring-9">These limits come from studies of particular materials, not from an EU total. Only new iron or cleaner scrap brings copper in steel down (Daehn, Cabrera Serrenho and Allwood 2017), and the UBA's finding is for the EU's flat steel (AutoRess Factsheet 10, 2025). Concrete's European standard, EN 206, recommends limits on recycled aggregate by use, and national rules set the binding ones, but those limits aren't what keeps rubble out of concrete (JRC 2023).</p>
-      <p id="notes-ring-10">The climate cost removed is each group's share of its own consumption removed, times its share of the climate impact of making the EU's materials (ETC CE Report 2025/3, Figure 3-4). For the tons recycling replaces, that uses each group's average impact per ton, which flatters recycling: recycled aggregate stands in for natural sand, gravel and crushed stone, not for cement, and concrete made with it often needs more cement (JRC 2023). Nor does it count the energy recycling itself uses. So the 3.6% of climate cost removed when recycling alone closes the ring is generous. Every climate figure here is a rough estimate, not a modeled saving in emissions: each assumes a material's climate cost falls in proportion to its use, at its average per ton, and applies shares from the ETC's footprint models, which follow materials back through their supply chains, to Eurostat's tons of material consumed.</p>
+      <div id="notes-ring-10" class="nb">
+        <p class="nlead">Every climate figure here is a rough estimate, not a modeled saving in emissions, and the 3.6% is generous to recycling.</p>
+        <p>How it is worked out:</p>
+        <ol><li>For each material group, take the share of its own consumption removed.</li><li>Multiply it by that group's share of the climate impact of making the EU's materials, from the ETC's footprint models, which follow materials back through their supply chains.</li><li>Add the groups together, which assumes a material's climate cost falls in proportion to its use, at its average per ton, applied to Eurostat's tons of material consumed.</li></ol>
+        <p>Why it is generous:</p>
+        <ul><li>It uses each group's average impact per ton, but recycled aggregate stands in for natural sand, gravel and crushed stone, not for cement, and concrete made with it often needs more cement.</li><li>It doesn't count the energy recycling itself uses.</li></ul>
+        <p class="nsrc">Sources: ETC CE Report 2025/3, Figure 3-4; JRC 2023.</p>
+      </div>
       <p id="notes-ring-11">Imports are each group's imports from outside the EU in 2022 (env_ac_mfa). They were 70.9% of the fossil fuels and 50.3% of the metal ores entering the EU's economy, against 12.2% of its biomass and 3.2% of its minerals. Any route's cut in imports assumes each group's imports fall in proportion to its use.</p>
       <p id="notes-ring-12">Following Eurostat's method, waste the EU exports for recycling counts as circular and waste it imports for recycling is deducted. In 2022, across the four groups, it exported 36.4 Mt and imported 40.7 million (env_ac_sd), so trade lowered its circular use slightly. Metals ran the other way: 19.5 Mt went out against 5.6 million in, and exports were 19.5% of metals' circular use. Because env_wassd's tons are scaled to the rate's totals (<a href="#notes-method">Method</a>), these splits by material are approximate.</p>
       <p class="note-back"><a href="#sec-ring">Back to the chart &#8593;</a></p>
