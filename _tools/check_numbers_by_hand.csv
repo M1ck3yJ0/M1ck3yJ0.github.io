@@ -174,3 +174,27 @@ notes-zin,0.129 times,,,F67,"My calculation: 11.4/88.6, the bar for extra recycl
 notes-zin,"22,000 tons",,,F67,"My calculation: 0.129 times 171,000 tonnes (examples.zin.structure_kept)"
 sec-closer,"20,000",homes,,F122,"Census: 23,072 homes vacant in all three censuses, 2011, 2016 and 2022"
 notes-closer,92%,biomass,,F132,"Share of biomass the costliest-per-tonne route takes at 70% recycled, half-tonne replacement (two_levers logic)"
+notes-ring,"1,971 million tons",,,F74,"EU waste treated, 2022 (env_wastrt TRT, TOTAL)"
+notes-ring,68.2%,,headline.treated_soil_rubble_rock_share,,"Soil, rock, rubble and dredged spoil in treated waste"
+notes-ring,27.4%,mineral,,F74,"Other mineral waste (W12B) in treated waste (env_wastrt; my calculation)"
+notes-ring,23.5%,soils,,F74,Soils (W126) in treated waste (env_wastrt; my calculation)
+notes-ring,14.3%,demolition,,F74,Construction and demolition mineral waste (W121) in treated waste (env_wastrt; my calculation)
+notes-ring,2.9%,dredged,,F74,Dredging spoils (W127) in treated waste (env_wastrt; my calculation)
+notes-ring,6.9%,ash,,F74,"Combustion wastes (W124) and mineral waste from waste treatment (W128_13) in treated waste"
+notes-ring,8.8%,household,,F74,"Household and similar (W101) and sorting residues (W103) in treated waste"
+notes-ring,5.1%,wood,,F74,"Wood, paper, glass and plastic (W075, W072, W071, W074) in treated waste"
+notes-ring,3.9%,metal,,F74,"Metal wastes (W061, W062, W063) in treated waste"
+notes-ring,3.6%,food,,F74,"Food, plant waste and manure (W091, W092, W093) in treated waste"
+notes-ring,3.6%,other kinds,,F74,Remaining waste categories in treated waste
+notes-ring,79.7%,rubble,,F74,Share of W121 recycled
+notes-ring,35.4%,soil,,F74,Share of W126 recycled
+notes-ring,12.5%,other mineral,,F74,Share of W12B recycled
+notes-ring,11.9%,dredged,,F74,Share of W127 recycled
+notes-ring,87.6%,mining,,F74,Mining and quarrying's share of W12B generated (env_wasgen)
+notes-ring,41.1%,,,F57,Share of treated waste recycled (env_wastrt)
+notes-ring,50.4%,landfill,,F74,"Landfilled (D1, D5, D12) over treated less recycled"
+notes-ring,24.4%,backfilled,headline.not_recycled_backfilled_share,,Backfilled over treated less recycled
+notes-ring,13.7%,disposal,,F74,"Other disposal (D2 to D4, D6, D7) over treated less recycled"
+notes-ring,10.8%,energy,,F74,Energy recovery over treated less recycled
+notes-ring,0.7%,burned,,F74,Incineration without energy recovery over treated less recycled
+notes-ring,83.0%,rubble,,F74,"Soil, rock, rubble and dredged spoil's share of landfilled plus backfilled"
