@@ -256,12 +256,16 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .break-q { height: calc(100svh + 4 * 30svh); padding: 0; background: transparent; }
 .break-q .break-text { position: sticky; top: 0; height: 100svh; box-sizing: border-box; padding: 0 20px;
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-.q-card { position: relative; background: #fff; padding: 24px 28px 28px; }
+.break-q .break-text { max-width: none; }
+.q-card { position: relative; max-width: 720px; background: #fff; padding: 24px 28px 28px; }
 .floor-tiles::after { content: ""; position: absolute; inset: 0;   /* the same chips, much darker toward the edges */
   background-image: inherit; background-size: inherit; background-position: inherit; background-repeat: inherit;
   filter: saturate(3.2) brightness(.72) contrast(1.15);
-  -webkit-mask: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 30%, #000 100%) 0 var(--vy, 0) / 100% 100svh no-repeat;
-          mask: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 30%, #000 100%) 0 var(--vy, 0) / 100% 100svh no-repeat; }
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 30%, #000 100%);
+          mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 30%, #000 100%); }
+.break-q .floor-tiles {   /* held with the questions, the whole screen, softened top and bottom */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10vh, #000 calc(100% - 10vh), transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 10vh, #000 calc(100% - 10vh), transparent); }
 .qs { list-style: none; margin: 1em 0 0; padding: 0; font-size: 1.15em; }
 .qs li + li { margin-top: .7em; }
 .qs.armed li { opacity: 0; transform: translateY(10px); transition: opacity .4s ease-out, transform .4s ease-out; }
@@ -320,6 +324,7 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   .break .break-text { width: 100%; }
   .break-q { padding: 0; display: block; }
   .break-q .break-text { padding: 0 calc(40 * var(--t)); }
+  .q-card { max-width: calc(720 * var(--t)); }
   .break .guess { grid-template-columns: repeat(4, 1fr); }
   #ring svg, #ring-less svg { overflow: visible; }
 }
@@ -783,8 +788,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   </section>
 
   <section class="break break-q" id="sec-questions">
-    <div class="floor-tiles" aria-hidden="true"></div>
-    <div class="break-text"><div class="q-card">
+    <div class="break-text"><div class="floor-tiles" aria-hidden="true"></div><div class="q-card">
       <p>That leaves us with a few questions.</p>
       <ul class="qs">
         <li>Has the EU ever used this much less?</li>
@@ -4337,7 +4341,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     function move() {
       queued = false;
       tiles.style.transform = "translate3d(0," + (-(scrollY % T)) + "px,0)";
-      floors.forEach(function (f) { f.style.setProperty("--vy", (-f.getBoundingClientRect().top) + "px"); });   // the vignette held to the screen
     }
     function size() {
       T = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tile")) || 900;
