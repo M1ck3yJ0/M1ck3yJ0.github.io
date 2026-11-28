@@ -252,6 +252,8 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .break-text { max-width: 720px; margin: 0 auto; font-size: 18px; }
 .break-text p { margin: 0; }
 .break-text p + p { margin-top: .8em; }
+/* A band inside a burst: the same white band, over the pinned chart, the full width of main */
+.steps > .break-in { z-index: 3; margin: 0 -8px calc(var(--chart) + 162px); }
 /* The closer: paragraphs on a white band across the page, unpinned, with no chart */
 .closer { position: relative; z-index: 1; margin: 0 0 48px; padding: 20px 20px 24px; background: #fff; }
 .closer-text { max-width: 720px; margin: 0 auto; font-size: 18px; }
@@ -300,8 +302,12 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   }
   .closer { padding: calc(40 * var(--t)) calc(40 * var(--t)) calc(48 * var(--t)); }
   .burst[data-chart="ring"] .pin { z-index: 2; }  /* panel 5's shards fly over the cards */
+  .burst[data-chart="ring"] .steps { z-index: auto; }   /* so its band can pass over the pin */
   .break { padding: calc(40 * var(--t)) calc(40 * var(--t)) calc(48 * var(--t)); }
   .break .guess { grid-template-columns: repeat(4, 1fr); }
+  .steps > .break-in { width: 100vw; width: 100cqw; margin: 0 0 50vh;
+    margin-left: calc(-1 * ((100vw - var(--chart) - var(--col-gap) - var(--cards)) / 2 + var(--chart) + var(--col-gap)));
+    margin-left: calc(-1 * ((100cqw - var(--chart) - var(--col-gap) - var(--cards)) / 2 + var(--chart) + var(--col-gap))); }
   #ring svg { overflow: visible; }
 }
 .card, .explore-text { font-size: 18px; }
@@ -736,11 +742,14 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <p>Closing the ring only by recycling more rests on two hopes. First, that recycling reaches nearly all of the EU's waste (soil, rubble, mine waste and ash included), when even the European Environment Agency envisions a 90% recycling rate only by 2050. Second, that each recycled ton actually replaces new material, which happens only as far as markets let it.</p>
         <p>In practice, recycled material <a class="pop" href="#notes-ring-limits" role="button" data-note="notes-ring-limits" aria-label="doesn't fully replace new material: the evidence by material">doesn't fully replace</a> new material. There are rules in place to protect the quality and safety of produced materials. With concrete, for instance, only a portion of the stone is allowed to come from rubble. But that hardly matters, because in practice concrete uses almost none. So we're limited not just by what can be recycled and how much can reasonably be used in new products, but also by the economic realities of cost and efficiency in recycling and the use of recycled materials.</p>
       </article>
-      <article class="card" data-state="gone">
-        <p>Recycling can only work with what has already been taken from the ground and the land, while the other lever, using less, asks how much of it we needed to take at all. If recycling stayed where it was in 2022, closing the ring would take <a class="pop" href="#notes-ring-floor" role="button" data-note="notes-ring-floor" aria-label="59.3% less new material: why it is a floor">59.3% less</a> new material than the EU used that year, about 8.5 of those 14 tons per person, which is a great deal to ask.</p>
-      </article>
+      <div class="break break-in">
+        <div class="break-text">
+          <p>The rate rewards the amount of recycled material used. But responsible living and circular consumption don't end with using recycled material. It requires mindfulness, both in our use and the extent of our use.</p>
+          <p>Recycling works with what has already been taken from the ground and the land. The other lever, using less, asks how much of it we need to take at all.</p>
+        </div>
+      </div>
       <article class="card" data-state="less">
-        <p>As the disc shrinks, the ring tightens around it and the same recycling covers more of it, until the arc's two ends meet. This route also rests on a hope, that the EU keeps recycling as many tons as it did in 2022 while using far less. Using less can mean less waste to recycle, and if recycling fell in step with use, <a class="pop" href="#notes-method-013" role="button" data-note="notes-method-013" aria-label="cutting some materials would lower the rate: how">cutting some materials would lower the rate</a>. Wherever recycling slipped, the cut would have to be deeper than 59.3%.</p>
+        <p>So if recycling stayed where it was in 2022, closing the ring would take <a class="pop" href="#notes-ring-floor" role="button" data-note="notes-ring-floor" aria-label="59.3% less new material: why it is a floor">59.3% less</a> new material than the EU used that year, which is a great deal to ask. As the disc shrinks, the ring tightens around it and the same recycling covers more of it, until the arc's two ends meet. This route also rests on a hope, that the EU keeps recycling as many tons as it did in 2022 while using far less. Using less can mean less waste to recycle, and if recycling fell in step with use, <a class="pop" href="#notes-method-013" role="button" data-note="notes-method-013" aria-label="cutting some materials would lower the rate: how">cutting some materials would lower the rate</a>. Wherever recycling slips, the cut would have to be deeper than 59.3%.</p>
       </article>
       <article class="card" data-state="both">
         <p>So the target, which reads like a goal for recycling, is a goal for using less. One number holds whatever a recycled ton replaces: if the EU recycled 70% of its waste instead of 41%, it would still need 31% less new material to reach 24%. With each recycled ton replacing half a new one, recycling stands in for only about a seventh of that cut, and nothing stands in for the rest. Country by country, 19 of the EU's 27 would still have to use less.</p>
@@ -1402,7 +1411,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     hero:   { at: 2, dmc: DMC,        disc: true,  key: [],                        hint: true },
     every:  { at: 3, dmc: DMC * (1 - X4), disc: true, key: ["mats", "rate"], call: "recycle", pre: "recycling" },
     gone:   { at: 4, dmc: DMC,        disc: true,  key: ["mats"],                  call: "less", dim: true },
-    less:   { at: 5, dmc: DMC_CLOSED, disc: true,  key: ["mats"],                  call: "less", pre: "gone" },
+    less:   { at: 5, dmc: DMC_CLOSED, disc: true,  key: ["mats"],                  call: "less", pre: "gone", slow: 1.5, hold: 500 },
     both:   { at: 6, dmc: DMC * (1 - X6 - G6), disc: true, key: ["mats", "rate70"], call: "both", pre: "both_rec" }
   };
   RING.both_rec = Object.assign({}, RING.both, { dmc: DMC, pre: null });   // panel 6's labels while its ring closes
@@ -1830,9 +1839,17 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     let dur = 0;
     for (let k = Math.floor(Math.min(from, to)) + 1; k <= Math.ceil(Math.max(from, to)); k++) dur = Math.max(dur, RDUR[k]);
     dur = beatDur(dur * Math.min(1, Math.abs(to - from)), dir);
+    // Use less's one card plays both its beats forward, each in its own time slowed, with a pause between
+    let at = function (t) { return from + (to - from) * t / dur; };
+    if (s.slow && !STILL && dir > 0 && from < to - 1) {
+      const k = beatDur(1, dir), mid = to - 1;
+      const t1 = RDUR[mid] * s.slow * (mid - from) * k, t2 = t1 + s.hold * k;
+      dur = t2 + RDUR[to] * s.slow * k;
+      at = function (t) { return t < t1 ? from + (mid - from) * t / t1 : t < t2 ? mid : mid + (t - t2) / (dur - t2); };
+    }
     ringLabels(s.pre ? RING[s.pre] : s, dur);
     ringTimer = d3.timer(function (t) {
-      ringR = t >= dur ? to : from + (to - from) * t / dur;
+      ringR = t >= dur ? to : at(t);
       ringFrame(ringR);
       if (t >= dur) {
         ringTimer.stop(); ringTimer = null;
@@ -4156,7 +4173,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         return f.top + CHART_WIDE * f.height <= bottom;
       }
       if (b) { const r = b.fig.getBoundingClientRect(); return r.top + CHART_IN * r.height <= bottom; }
-      return !i || CARDS[i - 1].getBoundingClientRect().bottom <= top + ALMOST;
+      const before = CARDS[i].previousElementSibling;   // a band between two cards counts as the card before
+      return !i || (before && before.classList.contains("break") ? before : CARDS[i - 1]).getBoundingClientRect().bottom <= top + ALMOST;
     };
     const fade = function () {
       BURSTS.forEach(function (b) {
