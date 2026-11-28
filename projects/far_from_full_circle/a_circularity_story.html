@@ -198,8 +198,6 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   background: var(--ink-2);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill-rule='evenodd' d='M8 0 6 3H2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4l-2-3zm4 6.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") no-repeat center / contain;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill-rule='evenodd' d='M8 0 6 3H2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4l-2-3zm4 6.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") no-repeat center / contain; }
-.pop-chart { position: absolute; left: 0; bottom: 0; z-index: 2; pointer-events: auto; font-family: "Fira Sans", sans-serif; font-size: 13px;
-  color: var(--ink-2); background: rgba(255,255,255,.85); padding: 2px 4px; }
 .popup { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 72svh; overflow: auto; margin: 0;
   border: 0; border-top: 1px solid var(--hairline); padding: 16px 20px 14px; background: #fff; color: var(--ink);
   font-family: Cambria, "Caladea", Georgia, serif; font-size: 16px; line-height: 1.45; text-align: left; }
@@ -728,7 +726,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
           <g class="wf"></g>
           <g class="labels"></g>
         </svg>
-        <a class="pop pop-chart" href="#notes-waterfall-rounding" role="button" data-note="notes-waterfall-rounding" aria-label="How exact are the bars?">How exact?</a>
       </figure>
     </div>
     <div class="steps">
@@ -737,7 +734,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <p>From 2004 to 2024, the EU's rate rose from 8.2% to an estimated 12.2%. The shaded years mark three shocks, the financial crisis, COVID and the energy crisis, and the rate rose fastest in the financial crisis, fell during COVID and rose again in the energy crisis.</p>
       </article>
       <article class="card" data-state="steps">
-        <p>To see what moved it, I split each two-year step in two: a blue bar for what using less, or more, did to the rate, and a gold bar for what recycling did. Over those twenty years, recycling lifted the rate by 2.4% of the material used and using less by <a class="pop" href="#notes-waterfall-net" role="button" data-note="notes-waterfall-net" aria-label="1.6% of it: how that is made up">1.6% of it</a>. Around COVID the EU used less but also recycled less, so the rate fell.</p>
+        <p>To see what moved it, I <a class="pop" href="#notes-waterfall-rounding" role="button" data-note="notes-waterfall-rounding" aria-label="split: how exact the bars are">split</a> each two-year step in two: a blue bar for what using less, or more, did to the rate, and a gold bar for what recycling did. Over those twenty years, recycling lifted the rate by 2.4% of the material used and using less by <a class="pop" href="#notes-waterfall-net" role="button" data-note="notes-waterfall-net" aria-label="1.6% of it: how that is made up">1.6% of it</a>. Around COVID the EU used less but also recycled less, so the rate fell.</p>
       </article>
       <article class="card" data-state="biggest">
         <p>The biggest jump came between 2008 and 2010, the years of the financial crisis, when the rate rose from 9.1% to 10.7%. 84% of the rise came from the EU using 14% less material, most of it sand, gravel and stone, while recycling added only about a quarter of 1% of the material used. The crisis itself came at a cost: it left about 6 million fewer people in work across the EU by 2010, about 1.7 million of them in construction.</p>
