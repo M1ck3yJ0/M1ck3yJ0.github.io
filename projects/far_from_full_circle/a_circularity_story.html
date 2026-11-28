@@ -1867,14 +1867,16 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     return s === "0.0" ? "0.0" : (v > 0 ? "+" : "−") + s;
   };
   // A tip's card: a title, then rows of [swatch class or "", label, value], and an optional foot
-  // line; and the same as text. A value can be columns, { cols: [...], text }; a row whose swatch
+  // line; and the same as text. The title can be [swatch class, text], for a card about one mark. A value can be columns, { cols: [...], text }; a row whose swatch
   // is "head" heads the columns below it, in small type.
   function tipCard(title, rows, foot) {
+    const sw = Array.isArray(title) ? '<i class="sw ' + title[0] + '"></i>' : "";
+    if (sw) title = title[1];
     const cell = function (v) {
       return v && v.cols ? v.cols.map(function (c) { return "<span>" + c + "</span>"; }).join("") : "<span>" + v + "</span>";
     };
     return {
-      html: "<b>" + title + "</b>" + rows.map(function (r) {
+      html: "<b>" + sw + title + "</b>" + rows.map(function (r) {
         const head = r[0] === "head";
         return '<span class="tip-row' + (head ? " tip-head" : "") + '"><span>' +
                (r[0] && !head ? '<i class="sw ' + r[0] + '"></i>' : "") + r[1] +
@@ -2545,12 +2547,12 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     const full = mode === "full", xa = RX1 + RGAP, xb = RX2 - RGAP, N = 12, sw = (xb - xa) / N;
     return MAT.map(function (m, i) {
       const row = DATA.weight_vs_climate.find(function (r) { return r.material_group === m.group; });
-      const rows = [[m.key, "Share of weight", fmt1(m.weight) + "%"]];
+      const rows = [["", "Share of weight", fmt1(m.weight) + "%"]];
       if (full) {
         rows.push(["", "Share of climate cost", fmt1(m.climate) + "%"]);
         if (m.key !== "minerals") rows.push(["", "Per ton, against minerals", fmt1(row.impact_per_tonne_vs_minerals) + " times"]);
       }
-      const c = tipCard(m.name, rows, full ? "Climate cost of producing materials, burning fuels not counted" : "");
+      const c = tipCard([m.key, m.name], rows, full ? "Climate cost of producing materials, burning fuels not counted" : "");
       const w = WSTK[i], k = CSTK[i];
       c.x = 16; c.y = w[0] - RPAD / 2; c.w = RX1 + RGAP - 16; c.h = w[1] - w[0] + RPAD;
       c.more = [];
