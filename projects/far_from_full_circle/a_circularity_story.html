@@ -215,6 +215,29 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   .popup { inset: auto; width: calc(340 * var(--t)); max-height: 70svh; border: 1px solid var(--hairline);
     font-size: calc(16 * var(--t)); }
 }
+/* Chart tips (chartTips()): transparent buttons over a chart's marks, a small card of figures
+   beside the one hovered, tapped or focused, and an ink line under its slot */
+.chart { position: relative; }
+.hits { position: absolute; inset: 0; pointer-events: none; }
+.hits button { position: absolute; margin: 0; padding: 0; border: 0; background: transparent; pointer-events: auto;
+  cursor: default; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hits button:focus-visible { outline: 2px solid var(--used); outline-offset: -2px; }
+.tip-mark { stroke: var(--ink); stroke-width: 2; }
+.steps { pointer-events: none; }                    /* the pinned chart's tips show through the gaps between cards */
+.steps > * { pointer-events: auto; }
+.tip { position: fixed; left: 0; top: 0; z-index: 20; min-width: 150px; max-width: 250px; padding: 8px 10px 7px;
+  background: #fff; border: 1px solid var(--hairline); color: var(--ink); pointer-events: none;
+  font-family: "Fira Sans", Arial, sans-serif; font-size: 14px; line-height: 1.35;
+  opacity: 0; visibility: hidden; transition: opacity .12s linear, visibility 0s linear .12s; }
+.tip.on { opacity: 1; visibility: visible; transition: opacity .12s linear; }
+.tip b { display: block; margin-bottom: 3px; }
+.tip-row { display: flex; justify-content: space-between; gap: 14px; }
+.tip-row > span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tip .sw { display: inline-block; width: 9px; height: 9px; margin-right: 6px; }
+.tip .sw.used { background: var(--wf-used); }
+.tip .sw.back { background: var(--back); }
+@media (min-width: 800px) { .tip { font-size: calc(15 * var(--t)); max-width: calc(270 * var(--t)); } }
+@media (prefers-reduced-motion: reduce) { .tip, .tip.on { transition: none; } }
 .ph { color: var(--ink-2); }
 .card .bridge { margin-bottom: 1.1em; font-size: 1.1em; }
 .steps > .card:last-child { margin-bottom: 60vh; }
@@ -1811,6 +1834,124 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     });
   }
 
+  /* ---------- Chart tips: a chart's figures on hover, tap or focus ----------
+     Each chart lays transparent buttons over its marks (chartTips(fig, name).set(key, build)), one
+     per step or point, in viewBox units; build() runs only when key changes, and an empty key
+     clears them. A mouse over one, a tap on one, or keyboard focus (one tab stop per chart, arrow
+     keys between items) shows a small card of its figures beside it, and an ink line under the
+     item's slot (u: [x0, x1, y]). One is open at a time; a tap elsewhere, Escape, scrolling,
+     resizing or the chart's key changing closes it. Figures come from the data file, one decimal. */
+  const TIP = document.createElement("div");
+  TIP.className = "tip";
+  TIP.setAttribute("aria-hidden", "true");          // each button's label carries the same text
+  document.body.appendChild(TIP);
+  const tipMouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let tipOwner = null;                             // the chart whose tip is open
+  const tipHide = function () { if (tipOwner) tipOwner.hide(); };
+  window.addEventListener("scroll", tipHide, { passive: true });
+  window.addEventListener("resize", tipHide);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") tipHide(); });
+  document.addEventListener("pointerdown", function (e) {
+    if (tipOwner && !tipOwner.box.contains(e.target)) tipHide();
+  }, true);
+  const sgn1 = function (v) {                      // a change in points, signed, one decimal
+    const s = fmt1(Math.abs(v));
+    return s === "0.0" ? "0.0" : (v > 0 ? "+" : "−") + s;
+  };
+  // A tip's card: a title, then rows of [swatch class or "", label, value]; and the same as text
+  function tipCard(title, rows) {
+    return {
+      html: "<b>" + title + "</b>" + rows.map(function (r) {
+        return '<span class="tip-row"><span>' + (r[0] ? '<i class="sw ' + r[0] + '"></i>' : "") + r[1] +
+               "</span><span>" + r[2] + "</span></span>";
+      }).join(""),
+      text: title + ". " + rows.map(function (r) { return r[1] + ": " + r[2]; }).join(". ") + "."
+    };
+  }
+
+  function chartTips(fig, name) {
+    const svg = fig.querySelector("svg");
+    const box = document.createElement("div");
+    box.className = "hits";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", name);
+    fig.appendChild(box);
+    const under = d3.select(svg).append("line").attr("class", "tip-mark").attr("display", "none");
+    let items = [], btns = [], key = null, on = -1, cur = 0, tLeave = 0;
+    const self = { box: box };
+    self.hide = function () {
+      clearTimeout(tLeave);
+      if (tipOwner === self) tipOwner = null;
+      if (on < 0) return;
+      on = -1;
+      TIP.classList.remove("on");
+      under.attr("display", "none");
+    };
+    function showAt(i) {
+      clearTimeout(tLeave);
+      const it = items[i];
+      if (!it) return;
+      if (tipOwner && tipOwner !== self) tipOwner.hide();
+      on = i;
+      tipOwner = self;
+      if (it.u) under.attr("display", null).attr("x1", it.u[0]).attr("x2", it.u[1]).attr("y1", it.u[2]).attr("y2", it.u[2]);
+      TIP.innerHTML = it.html;
+      TIP.classList.add("on");
+      const r = svg.getBoundingClientRect(), k = r.width / 400, m = 8;
+      const w = TIP.offsetWidth, h = TIP.offsetHeight;
+      const x = r.left + it.ax * k, y0 = r.top + it.ay[0] * k, y1 = r.top + it.ay[1] * k;
+      let top = y0 - h - 10;                         // above the marks, or below them if there's no room
+      if (top < m) top = Math.min(innerHeight - h - m, y1 + 10);
+      TIP.style.left = Math.round(Math.max(m, Math.min(innerWidth - w - m, x - w / 2))) + "px";
+      TIP.style.top = Math.round(top) + "px";
+    }
+    const roving = function () { btns.forEach(function (b, j) { b.tabIndex = j === cur ? 0 : -1; }); };
+    box.addEventListener("focusout", function (e) { if (!box.contains(e.relatedTarget)) self.hide(); });
+    self.set = function (k, build) {
+      if (k === key) return;
+      key = k;
+      self.hide();
+      items = k ? build() : [];
+      btns.forEach(function (b) { b.remove(); });
+      cur = 0;
+      btns = items.map(function (it, i) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", it.text);
+        b.style.left = it.x / 4 + "%"; b.style.top = it.y / 4 + "%";
+        b.style.width = it.w / 4 + "%"; b.style.height = it.h / 4 + "%";
+        let ptr = "";
+        const mouse = function (e) { return e.pointerType === "mouse" && tipMouse.matches; };
+        b.addEventListener("pointerenter", function (e) { if (mouse(e)) showAt(i); });
+        b.addEventListener("pointermove", function (e) { if (mouse(e) && on !== i) showAt(i); });   // again after a scroll
+        b.addEventListener("pointerleave", function (e) {
+          if (mouse(e)) { clearTimeout(tLeave); tLeave = setTimeout(self.hide, 80); }
+        });
+        b.addEventListener("pointerdown", function (e) { ptr = mouse(e) ? "mouse" : e.pointerType; });
+        b.addEventListener("click", function () {      // a tap, Enter or Space; a mouse shows it on hover
+          const was = ptr;
+          ptr = "";
+          if (was === "mouse") return;
+          if (on === i) self.hide(); else showAt(i);
+        });
+        b.addEventListener("focus", function () {
+          cur = i; roving();
+          if (b.matches(":focus-visible")) showAt(i);
+        });
+        b.addEventListener("keydown", function (e) {
+          const n = btns.length, j = e.key === "ArrowRight" || e.key === "ArrowDown" ? (i + 1) % n
+            : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (i + n - 1) % n
+            : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
+          if (j > -1) { e.preventDefault(); btns[j].focus(); }
+        });
+        box.appendChild(b);
+        return b;
+      });
+      roving();
+    };
+    return self;
+  }
+
   /* ---------- Waterfall: what each lever did to the rate, EU, two-year steps ----------
      The rate itself, step by step from 2004's, on an axis fitted to its range rather than
      starting at 0% (from 0%, the bars were slivers). Blue: the effect of the change in material
@@ -1985,6 +2126,37 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     });
   }
 
+  /* Tips: on the line card, each year's rate, over a slot centered on its point; once the bars
+     come, each step's: the rate's two ends, then what each lever did to it, in points, the blue
+     bar's with how much more or less material was used. Shared with the waterfall explorer. */
+  function stepTip(d, x0, sw, y, yrs, from, to, lessPct) {
+    const used = lessPct == null || isNaN(lessPct) ? (d.c >= 0 ? "Used less" : "Used more")
+      : "Used " + fmt1(Math.abs(lessPct)) + "% " + (lessPct >= 0 ? "less" : "more");
+    const c = tipCard(yrs[0] + " to " + yrs[1] + (d.est ? ", Eurostat's estimate" : ""), [
+      ["", "Rate", fmt1(from) + "% to " + fmt1(to) + "%"],
+      ["used", used, sgn1(d.c) + " points"],
+      ["back", d.r >= 0 ? "Recycled more" : "Recycled less", sgn1(d.r) + " points"]]);
+    c.x = x0; c.w = sw; c.y = 56; c.h = 286;
+    c.ax = x0 + sw / 2;
+    c.ay = [y(Math.max(d.start, d.mid, d.end)), y(Math.min(d.start, d.mid, d.end))];
+    c.u = [x0 + 2, x0 + sw - 2, 341];
+    return c;
+  }
+  const wfTips = chartTips(document.querySelector("#waterfall"), "The chart's years, one at a time");
+  function wfTipItems(mode) {
+    if (mode === "line") return LEVEL.map(function (v, i) {
+      const x = WPTS[i][0];
+      const c = tipCard(YRS[i] + (i > WEST ? ", Eurostat's estimate" : ""), [["", "Rate", fmt1(v) + "%"]]);
+      c.x = Math.max(40, x - SW / 2); c.w = Math.min(392, x + SW / 2) - c.x; c.y = 56; c.h = 286;
+      c.ax = x; c.ay = [WPTS[i][1] - 4, WPTS[i][1] + 4];
+      c.u = [x - SW / 2 + 2, x + SW / 2 - 2, 341];
+      return c;
+    });
+    return WSTEP.map(function (d, i) {
+      return stepTip(d, WX0 + i * SW, SW, wy, [YRS[i], YRS[i + 1]], LEVEL[i], LEVEL[i + 1], d.less);
+    });
+  }
+
   /* Each card's state plays from where the waterfall stands: the line, then the build, each at
      its own pace (on the way back, the build undone first), a change of highlight in
      T_WFOCUS, dimming over its first half, an arrow leaving over its first 40% and one
@@ -2014,6 +2186,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     const dur = beatDur(building ? run : T_WFOCUS, dir);
     if (relabeled || !dir) wfLabels(labelsFor(name), dur);
     wfName = name;
+    const tipMode = name === "pre" ? "" : name === "line" ? "line" : "steps";
+    wfTips.set(tipMode, function () { return wfTipItems(tipMode); });
     if (!dur) { WFS = to; wfFrame(WFS); return; }
     const mix = function (a, b, k) { return a + (b - a) * clamp01(k); };
     wfTimer = d3.timer(function (t) {
@@ -2904,6 +3078,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   const T_XBUILD = XNS * T_WSTEP;
   const XFIG = document.querySelector("#explore-waterfall");
   let xCode = "NL", xP = 0, xTimer = null, xSteps = [], xBars = [], xy = wy, xHl = [], xHlG = null;
+  const xTips = chartTips(XFIG.querySelector(".chart"), "The chart's steps, one at a time");
 
   /* Highlights: each country's chosen steps (the data file's highlights, set in build_data.py),
      at most two. Each gets a label block in a band above the bars: the rate's two ends, then the
@@ -3032,6 +3207,15 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       label(xHlG, b.x, top + 12, [[b.lines[0], "lab-strong"], [b.lines[1], "lab", "1.25em"]], b.side ? "start" : "end");
       const y1 = top + 1, y2 = xy(b.top) - 4;
       if (y2 > y1 + 4) xHlG.append("line").attr("class", "leader").attr("x1", b.lx).attr("x2", b.lx).attr("y1", y1).attr("y2", y2);
+    });
+    const cons = c.steps.consumption_change_pct;   // each step's own tips, the highlight band included
+    xTips.set(xCode, function () {
+      return xSteps.map(function (d, i) {
+        const p = cons[XK + i];
+        const t = stepTip(d, WX0 + i * XSW, XSW, xy, [XYRS[i], XYRS[i + 1]], rate[i], rate[i + 1], p == null ? null : -p);
+        t.y = XBAND; t.h = 342 - XBAND;
+        return t;
+      });
     });
   }
 
