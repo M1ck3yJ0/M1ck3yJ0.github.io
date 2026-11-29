@@ -6,7 +6,8 @@ Usage:
 Opens the page in headless Chromium, with reduced motion, and reads every figure a reader can
 see: cards, section titles, the closer, every note (the collapsed notes included), table cells
 (each cell apart), the head's descriptions, aria-labels and chart labels in every card's state,
-the ring and waterfall explorers' text and charts for every country, popup phrases (read with their
+the ring and waterfall explorers' text and charts for every country, every chart tip (each
+.hits button opened in each card's state and for each explorer country), popup phrases (read with their
 paragraph; a popup's text is its note's, read in the notes),
 and the game's text, and its numbers and
 ending at the end of two routes, each taking the heaviest material first (recycling held at
@@ -141,7 +142,7 @@ STATIC_JS = r"""() => {
   document.querySelectorAll('[aria-label]').forEach(el => {
     if (el.closest('svg') && el.tagName !== 'svg') return;
     if (el.closest('.popup, template') || el.matches('.pop')) return;   // read with its note or paragraph
-    if (el.closest('#explore-ring, #explore-waterfall, .burst')) return;   // read with their charts
+    if (el.closest('#explore-ring, #explore-waterfall, .burst, .hits')) return;   // read with their charts and tips
     push(el, el.getAttribute('aria-label'), 'aria-label (' + (el.id || el.className.baseVal || el.className || el.tagName) + ')');
   });
   return out;
@@ -169,6 +170,34 @@ CHART_JS = r"""(sel) => {
   const svg = fig.querySelector('svg');
   if (svg && svg.getAttribute('aria-label')) texts.push(svg.getAttribute('aria-label'));
   return texts.filter(t => /\d/.test(t));
+}"""
+
+TIPS_JS = r"""async (sel) => {
+  // Opens each of a chart's tips in turn (one per .hits button a keyboard reaches) and reads the
+  // card it shows: the title, each row as "label: value" with columns joined, and the foot. Its
+  // figures are checked from the button's aria-label, which carries their units; a card whose
+  // numbers differ from its label's is reported apart.
+  const fig = sel ? document.querySelector(sel) : null, tip = document.querySelector('.tip');
+  if (!fig || !tip) return [];
+  const digits = t => (t.match(/\d+(?:[.,]\d+)*/g) || []).join(' ');
+  const out = [];
+  for (const b of fig.querySelectorAll('.hits button:not([aria-hidden])')) {
+    b.click();
+    await new Promise(r => setTimeout(r, 20));
+    if (!tip.classList.contains('on')) { out.push({ text: '', label: b.getAttribute('aria-label'), shut: true }); continue; }
+    const head = tip.querySelector('b'), parts = [head ? head.textContent.trim() : ''];
+    tip.querySelectorAll('.tip-row').forEach(r => {
+      const [l, v] = r.children;
+      const cols = v ? [...v.children].map(c => c.textContent.trim()).filter(Boolean).join(', ') : '';
+      parts.push(r.classList.contains('tip-head') ? l.textContent.trim() + ' (' + cols + ')' : l.textContent.trim() + ': ' + cols);
+    });
+    const foot = tip.querySelector('.tip-foot');
+    if (foot) parts.push(foot.textContent.trim());
+    const text = parts.filter(Boolean).join('. '), label = b.getAttribute('aria-label') || '';
+    out.push({ text, label, differs: digits(text) !== digits(label), d: [digits(text), digits(label)] });
+    b.click();                                       // closes it again
+  }
+  return out;
 }"""
 
 CARDS_JS = r"""() => [...document.querySelectorAll('.card[data-state]')].map(c => {
@@ -239,6 +268,21 @@ async def read_page():
         await ctx.route("**/*", route)
         page = await ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
+        tips_seen = set()
+
+        async def read_tips(page, fig, sec, where, code):
+            for k, t in enumerate(await page.evaluate(TIPS_JS, fig)):
+                if t.get("shut"):
+                    errors.append(f"{where} {k + 1}: tip didn't open ({t['label'][:60]})")
+                    continue
+                if (fig, code, t["label"]) in tips_seen:
+                    continue
+                tips_seen.add((fig, code, t["label"]))
+                if t["differs"]:
+                    errors.append(f"{where} {k + 1}: the tip shows {t['d'][0]!r}, its label {t['d'][1]!r}")
+                text = t["label"].replace(": ", " ")       # each row's label stays in its value's clause
+                places.append((sec, f"{where} {k + 1}", text, text, code))
+
         await page.goto(url)
         await page.wait_for_timeout(800)
         for s in await page.evaluate(STATIC_JS):
@@ -255,6 +299,7 @@ async def read_page():
                 if (c["fig"], t) not in seen:
                     seen.add((c["fig"], t))
                     places.append((c["section"], f"{c['section']} chart ({c['state']})", t, " ".join(texts), None))
+            await read_tips(page, c["fig"], c["section"], f"{c['section']} tip ({c['state']})", None)
 
         # The explorers, country by country
         for sec, fig in [("explore-ring", "#explore-ring-chart"), ("explore-waterfall", "#explore-waterfall-chart")]:
@@ -267,6 +312,7 @@ async def read_page():
                 texts = await page.evaluate(CHART_JS, fig)
                 for t in texts:
                     places.append((sec, f"{sec} {code} chart", t, " ".join(texts), code))
+                await read_tips(page, fig, sec, f"{sec} {code} tip", code)
 
         # The game, at the end of two routes
         await page.evaluate("() => document.getElementById('game').scrollIntoView()")
@@ -297,7 +343,9 @@ def read(name):
 def unit_of(name, unit=""):
     """A row's unit class and its factor to tonnes, from its unit or its column name."""
     u = (unit or "").strip()
-    if u.startswith("%") or u.startswith("change in rate") or (not u and name.endswith(("_pct", "_pts"))):
+    if u.startswith("change in rate") or (not u and name.endswith("_pts")):
+        return "pts", 1
+    if u.startswith("%") or (not u and name.endswith("_pct")):
         return "pct", 1
     if u in ("times",) or (not u and ("multiple" in name or name.endswith("_times"))):
         return "times", 1
@@ -472,7 +520,7 @@ def load_rows():
 
 FIG = re.compile(r"(?<![\w.\-/])(?<!\w\()(?<!\d,)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(s?)(?![\w/]|\(\d|-\d|\.\d)")
 UNIT = re.compile(
-    r"\s?(?P<u>%|percent\b|×|x\b|\s?times\b|(?:\s?(?P<mul>thousand|million|billion))?\s?(?P<w>tonnes?|tons?\b|t\b|Mt\b|Gt\b|kt\b|"
+    r"\s?(?P<u>%|percent\b|\s?(?:percentage\s)?points?\b|×|x\b|\s?times\b|(?:\s?(?P<mul>thousand|million|billion))?\s?(?P<w>tonnes?|tons?\b|t\b|Mt\b|Gt\b|kt\b|"
     r"kilograms?|kilometers?|kilos?|kg\b|square meters|m²|m2\b|km\b)|\s?(?P<mul2>million|billion)\b)")
 MULT = {"thousand": 1e3, "million": 1e6, "billion": 1e9}
 WEIGHT = {"tonne": 1, "tonnes": 1, "ton": 1, "tons": 1, "t": 1, "mt": 1e6, "gt": 1e9, "kt": 1e3, "kilogram": 1e-3, "kilograms": 1e-3,
@@ -522,6 +570,8 @@ def figures(text):
             g = u.group("u").strip().lower()
             if g in ("%", "percent"):
                 f.cls = "pct"
+            elif g.endswith(("point", "points")):
+                f.cls = "pts"
             elif g in ("×", "x", "times"):
                 f.cls = "times"
             elif u.group("w"):
@@ -617,6 +667,8 @@ def classes(f):
         return ("count", "mass", "area", "km", "times")
     if f.cls == "year":
         return ("year",)
+    if f.cls == "pct":                              # a change in the rate may be given in %
+        return ("pct", "pts")
     return (f.cls,)
 
 
