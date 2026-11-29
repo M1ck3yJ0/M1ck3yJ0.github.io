@@ -3848,8 +3848,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     L.selectAll("*").remove();
     const w = Math.round(q.weight * 10) / 10, r = 100 * q.rate;
     label(L, CX, 24, [[w > 0 ? fmt1(w) + "% less new material" : "How much less new material?", "lab-title"]], "middle");
-    const rows = [[[KEY.target, "Target for 2030"], [KEY.rate, "Circularity rate"]]];
-    const extra = [];
+    const rows = [], extra = [];                     // the ring's own labels name the target and the rate
     if (q.s > GM_S0) extra.push([KEY.band("hatch-rate"), "Added by recycling more"]);
     if (q.rate > TARGET + 1e-6) extra.push([KEY.lap, "Past the target"]);
     if (extra.length) rows.push(extra);
