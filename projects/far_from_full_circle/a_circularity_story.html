@@ -133,7 +133,9 @@ body {
 }
 .terrazzo-tiles, .floor-tiles { background-repeat: repeat; background-size: var(--tile) var(--tile); }
 .terrazzo-tiles { position: absolute; left: 0; right: 0; top: 0; height: calc(100% + var(--tile)); will-change: transform; }
-.floor { position: relative; z-index: 1; padding: 30vh 8px; }
+.floor { position: relative; z-index: 1; padding: 30vh 8px 0; }
+.floor-rule { position: relative; margin: 88px 12px 0; border-top: 1px solid var(--hairline); }
+.credit-band { position: relative; z-index: 1; padding: 16px 8px 0; margin: 0 0 40vh; }
 .floor-tiles {
   position: absolute; inset: 0; pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22vh, #000 calc(100% - 22vh), transparent);
@@ -143,7 +145,6 @@ body {
 .floor-card .note-src { margin-top: .5em; font-size: 16px; }
 .floor-card .note h3 { font-size: 1em; }
 .floor-card .note h3 { margin-top: 0; }
-.floor-card .credit { margin-top: 16px; }
 .credit .ai { margin-top: .8em; text-align: left; font-size: 16px; }
 .closer-rule { margin: 2.4em 0 0; border-top: 1px solid var(--hairline); }
 .floor-card a { color: var(--ink-2); }
@@ -292,7 +293,7 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   .ie-ring figcaption { font-size: calc(14 * var(--t)); }
   .closer-text .ie-p2 { margin-top: 1.2em; }
 }
-.credit { margin: 2.4em 0 0; padding-top: 16px; border-top: 1px solid var(--hairline); text-align: center; font-size: inherit; line-height: 1.5; color: var(--ink-2); }
+.credit { max-width: 640px; margin: 0 auto; padding: 20px; background: #fff; text-align: center; font-size: 18px; line-height: 1.5; color: var(--ink-2); }
 .credit p { margin: 0; }
 .credit .by { font-weight: 800; }
 .credit a { color: var(--ink-2); }
@@ -337,12 +338,12 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   .floor-card { background: transparent; }
   .floor .floor-tiles {   /* faded out around the card, as around the questions */
     -webkit-mask-image:
-      linear-gradient(to bottom, transparent, #000 4vh, #000 calc(100% - 22vh), transparent),
+      linear-gradient(to bottom, transparent, #000 4vh, #000 calc(100% - 4vh), transparent),
       radial-gradient(ellipse min(50vw, calc(515 * var(--t))) 37% at 50% 50%, transparent 70%, rgba(0,0,0,.25) 86%, #000 100%),
       radial-gradient(ellipse min(50vw, calc(515 * var(--t))) calc(85 * var(--t)) at 50% calc(30vh + 24px + 29 * var(--t)), transparent 60%, rgba(0,0,0,.25) 82%, #000 100%);
     -webkit-mask-composite: source-in, source-in;
             mask-image:
-      linear-gradient(to bottom, transparent, #000 4vh, #000 calc(100% - 22vh), transparent),
+      linear-gradient(to bottom, transparent, #000 4vh, #000 calc(100% - 4vh), transparent),
       radial-gradient(ellipse min(50vw, calc(515 * var(--t))) 37% at 50% 50%, transparent 70%, rgba(0,0,0,.25) 86%, #000 100%),
       radial-gradient(ellipse min(50vw, calc(515 * var(--t))) calc(85 * var(--t)) at 50% calc(30vh + 24px + 29 * var(--t)), transparent 60%, rgba(0,0,0,.25) 82%, #000 100%);
             mask-composite: intersect; }
@@ -710,8 +711,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   .game { margin-bottom: 0; }
   .floor { padding-top: 0; }
   .floor-tiles {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 22vh), transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 22vh), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   }
 }
 /* Wide screens: sizes scaled by --t, after the rules they override */
@@ -724,6 +725,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   .floor-card { max-width: calc(720 * var(--t) + 40px); font-size: calc(20 * var(--t)); }
   .floor-card .note-src { font-size: calc(16 * var(--t)); }
   .credit .ai { font-size: calc(16 * var(--t)); }
+  .floor-rule { max-width: calc(720 * var(--t)); margin: calc(30vh + 36px) auto 0; }
+  .credit { max-width: calc(640 * var(--t)); font-size: calc(20 * var(--t)); }
   .floor-card .note h3 { font-size: 1em; }
   .explore-teaser { font-size: calc(25 * var(--t)); }
   .notes h2 { font-size: calc(25 * var(--t)); }
@@ -1088,14 +1091,15 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <p>The disc here is new material, drawn as the floor it could one day become if we learn to keep what we already have.</p>
         <p class="note-src">Sources: Pliny the Elder, Natural History, Book 35; National Terrazzo and Mosaic Association.</p>
       </section>
-      <footer class="credit">
-        <p class="by">Created by Milcah M.&nbsp;Joseph</p>
-        <p><a href="https://milcahjoseph.com">Portfolio</a> &nbsp;&middot;&nbsp; <a href="https://github.com/M1ck3yJ0" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/milcah-mary-joseph/" target="_blank" rel="noopener">LinkedIn</a></p>
-        <p class="ai">The data, code and research register behind every figure are on <a href="https://github.com/M1ck3yJ0/far-from-full-circle" target="_blank" rel="noopener">GitHub</a>.</p>
-        <p class="ai">Made with Claude (AI). The questions, analysis, chart designs and text are mine. Claude coded the page to my instructions, helped brainstorm and work through the mountain of research, and drafted an early version from my notes (AI moodboarding), which I revised, redesigned and rewrote over many rounds of obsession. Every figure comes from my model or a source I checked.</p>
-      </footer>
     </div>
+    <div class="floor-rule" aria-hidden="true"></div>
   </section>
+  <footer class="credit-band"><div class="credit">
+      <p class="by">Created by Milcah M.&nbsp;Joseph</p>
+      <p><a href="https://milcahjoseph.com">Portfolio</a> &nbsp;&middot;&nbsp; <a href="https://github.com/M1ck3yJ0" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/milcah-mary-joseph/" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p class="ai">The data, code and research register behind every figure are on <a href="https://github.com/M1ck3yJ0/far-from-full-circle" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p class="ai">Made with Claude (AI). The questions, analysis, chart designs and text are mine. Claude coded the page to my instructions, helped brainstorm and work through the mountain of research, and drafted an early version from my notes (AI moodboarding), which I revised, redesigned and rewrote over many rounds of obsession. Every figure comes from my model or a source I checked.</p>
+    </div></footer>
   <section class="explorer" id="explore-ring">
     <details>
       <summary><span class="explore-label">Every EU country's ring</span><h2 class="explore-teaser" id="sec-explore">19 of 27 EU countries would still have to use less, even recycling 70% of their waste. Explore&nbsp;them.</h2><span class="explore-toggle"></span></summary>
