@@ -150,7 +150,7 @@ STATIC_JS = r"""() => {
 CHART_JS = r"""(sel) => {
   // A chart's labels and aria-label. Axis ticks, three or more bare numbers at one x and anchor,
   // evenly spaced, are left out: they are a scale, not figures.
-  const fig = document.querySelector(sel);
+  const fig = sel ? document.querySelector(sel) : null;
   if (!fig) return [];
   const all = [...fig.querySelectorAll('svg text')].map(t => ({
     text: [...t.childNodes].map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim(),
@@ -172,8 +172,8 @@ CHART_JS = r"""(sel) => {
 }"""
 
 CARDS_JS = r"""() => [...document.querySelectorAll('.card[data-state]')].map(c => {
-  const b = c.closest('.burst');
-  return { state: c.dataset.state, section: b ? b.id : '', fig: b && b.querySelector('figure') ? '#' + b.querySelector('figure').id : '' };
+  const b = c.closest('section[id]'), f = b && b.querySelector('figure.chart[id]');
+  return { state: c.dataset.state, section: b ? b.id : '', fig: f ? '#' + f.id : '' };
 })"""
 
 EXPLORER_JS = r"""async ([sec, code]) => {
