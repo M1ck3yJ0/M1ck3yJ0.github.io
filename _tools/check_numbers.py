@@ -616,7 +616,7 @@ def sentence(text, f, before=0):
     """The sentence a figure sits in, and before= sentences ahead of it."""
     a = f.start
     for _ in range(before + 1):
-        a = max([text.rfind(s, 0, a) for s in (". ", "; ", ": ")] + [-2])
+        a = max([i for i in (text.rfind(s, 0, a) for s in (". ", "; ", ": ")) if i >= 0] + [-2])
     a += 2
     b = min([x for x in (text.find(s, f.end) for s in (". ", "; ", ": ")) if x >= 0] or [len(text)])
     return text[a:b + 1]
