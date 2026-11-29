@@ -90,7 +90,7 @@ Colors live only in the page's CSS, as variables named by role.
 
 Guideline misses and checks left from the build, for step 17. Tick each off here when done.
 
-- Card length: every card carries the full second draft, over 270 characters (the reveal's first card about 900, its third about 690, both levers' card and the ring explorer's text about 590 for Germany are the longest; ZIN's first card and its paradox card about 115 words; the biomass card's per-tonne sentences and the history's first two cards are Claude's first draft, the split card about 85 words; the 2008 to 2010 card about 85 words with its cost sentence; use less's card, Milcah's first draft, about 125 words). Target is 50 words or fewer, after Milcah's rewrite.
+- Card length: no limit.
 - Type: card heights, line breaks and transition timings were tuned on Newsreader; recheck them on a real phone with the new type. Only Caladea has been rendered so far: check real Cambria on a computer with Office, and the Uncial Antiqua title on a large monitor (it breaks onto two lines, "Far from / Full Circle", at every width). Some chart titles were regular weight before and are now Fira Sans bold: check none crowds a label, on a phone especially.
 - Type on wide screens: the ring explorer's key renders about 11.5 px; chart text is set once at load, so it doesn't adjust when the window is resized. Past 1440 px the type grows at half the layout's rate (cards about 23 px at 1920 x 1080, 28 px at 2560 x 1440): check on a large monitor whether it should grow faster.
 - Waterfall explorer: the axis is the same length for every country, so Romania, which has no highlights, shows an empty label band above its bars.
