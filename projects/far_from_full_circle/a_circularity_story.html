@@ -607,7 +607,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 .game:not(.is-fresh) .game-intro, .game:not(.is-fresh) #game-chart .hints { display: none; }
 #game-chart .hints path { fill: none; stroke: var(--ink-2); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 #game-chart .hints text { fill: var(--ink-2); font-size: calc(13px * var(--cf, 1)); font-style: italic; }
-.game-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 16px 0; }
+.game-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px; margin-top: calc(var(--chart) * -15 / 400); position: relative; }   /* just under the hint's arrowhead */
 .mkey {
   display: grid; grid-template-columns: 12px 1fr; column-gap: 8px; align-items: center; align-content: center;
   min-height: 52px; padding: 7px 10px; font: inherit; font-size: 16px; line-height: 1.2; text-align: left;
@@ -3915,6 +3915,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
      move hides them and the intro, and shows the numbers, keeping the chart where it was on screen. */
   function gmHints() {
     const H = d3.select(GM_FIG).select("svg g.hints");
+    H.selectAll("*").remove();
     const a = RATE / TARGET * TAU, kx = CX + R0 * Math.sin(a), ky = CY - R0 * Math.cos(a);
     const head = function (x, y, dx, dy) {          // an open arrowhead at (x, y), pointing along (dx, dy)
       const n = Math.hypot(dx, dy), ux = dx / n, uy = dy / n, L = 6.5, W = 4;
@@ -3931,7 +3932,10 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     curl([[kx + 100, ky - 6], [kx + 98, ky + 10, kx + 78, ky + 16, kx + 66, ky + 8], [kx + 54, ky + 1, kx + 62, ky - 10, kx + 70, ky - 3],
           [kx + 78, ky + 4, kx + 52, ky + 14, tx, ty]], tx, ty);
     label(H, 14, 348, [["Tap a material", "hint"], ["to use less", "hint"]]);
-    curl([[104, 343], [124, 335, 138, 347, 130, 356], [122, 364, 110, 353, 121, 348], [134, 343, 142, 360, 140, 379]], 140, 379);
+    const tb = H.selectAll("text").filter(function () { return this.textContent.indexOf("Tap") === 0; }).node().getBBox();
+    const sx = tb.x + tb.width + 6 - 104;          // the curl starts just after its words
+    const sh = function (c) { return c.map(function (v, i) { return i % 2 ? v : v + sx; }); };
+    curl([[104, 343], [124, 335, 138, 347, 130, 356], [122, 364, 110, 353, 121, 348], [134, 343, 142, 360, 140, 379]].map(sh), 140 + sx, 379);
   }
   function gmStart() {
     if (!GM_FIG.classList.contains("is-fresh")) return;
@@ -4031,6 +4035,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     gmSet("move");
   });
   gmHints();
+  if (document.fonts) document.fonts.ready.then(gmHints);
   gmSet("init");
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (es, ob) {   // solved before it's reached
