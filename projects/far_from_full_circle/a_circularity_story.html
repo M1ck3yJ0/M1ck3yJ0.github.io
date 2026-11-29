@@ -350,7 +350,7 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
       radial-gradient(ellipse min(50vw, calc(515 * var(--t))) 37% at 50% 50%, transparent 70%, rgba(0,0,0,.25) 86%, #000 100%),
       radial-gradient(ellipse min(50vw, calc(515 * var(--t))) calc(70 * var(--t)) at 50% calc(30vh + 24px + 14 * var(--t)), transparent 60%, rgba(0,0,0,.25) 82%, #000 100%);
             mask-composite: intersect; }
-  .break .guess { grid-template-columns: repeat(4, 1fr); }
+  .break .guess { grid-template-columns: repeat(2, calc(210 * var(--t))); gap: calc(16 * var(--t)); }
   #ring svg, #ring-less svg { overflow: visible; }
 }
 .card, .explore-text { font-size: 18px; }
@@ -371,17 +371,26 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .card h1 .ring-c { color: var(--target); }   /* the C in the target circle's gold */
 /* The guess: one question, four answers, before the reveal */
 .guess { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 0; }
-.guess button {
-  min-height: 44px; padding: 8px 12px; font: inherit; font-size: 17px; font-weight: 700;
-  color: var(--ink); background: var(--control); border: 0; border-radius: 0; cursor: pointer;
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+.guess { gap: 12px; }
+.guess button {   /* four shards in the page's warm colors, about the same area, different shapes */
+  position: relative; isolation: isolate; min-height: 88px; padding: 10px 16px; font: inherit; font-size: 17px; font-weight: 700;
+  color: var(--ink); background: none; border: 0; border-radius: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform .15s ease-out;
 }
-.guess button:hover { background: var(--control-hover); }
-.guess button:active { background: var(--control-press); }
+.guess button span { position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); transform: translate(-50%, -50%); white-space: nowrap; }   /* the label at the shard's center */
+.guess button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shard); clip-path: var(--clip); transition: filter .15s linear; }
+.guess button:nth-child(1) { --shard: #D98B73; --clip: polygon(0 14%, 100% 0, 70% 100%); --cx: 57%; --cy: 38%; }
+.guess button:nth-child(2) { --shard: #E8C25A; --clip: polygon(22% 4%, 100% 36%, 70% 96%, 0 58%); --cx: 49%; --cy: 49%; }
+.guess button:nth-child(3) { --shard: #A9BE8C; --clip: polygon(0 0, 100% 26%, 26% 100%); --cx: 42%; --cy: 42%; }
+.guess button:nth-child(4) { --shard: #E09A5B; --clip: polygon(0 44%, 54% 2%, 100% 72%, 28% 96%); --cx: 48%; --cy: 53%; }
+.guess button:hover { transform: translateY(-2px); }
+.guess button:active { transform: translateY(1px); }
 .guess button:focus-visible { outline: 2px solid var(--used); outline-offset: 2px; }
-.guess button[aria-pressed="true"] { color: #fff; background: var(--used); }
+.guess button[aria-pressed="true"] { color: #fff; }
+.guess button[aria-pressed="true"]::before { filter: brightness(.55) saturate(1.2); }
+@media (prefers-reduced-motion: reduce) { .guess button { transition: none; } .guess button:hover, .guess button:active { transform: none; } }
 .break-text .guess-after { margin-top: .8em; color: var(--ink-2); }
-@media (min-width: 800px) { .guess button { font-size: calc(17 * var(--t)); } }
+@media (min-width: 800px) { .guess button { font-size: calc(17 * var(--t)); min-height: calc(120 * var(--t)); } }
 
 /* Chart marks and labels */
 .chart text { font-family: "Fira Sans", Arial, sans-serif; }
@@ -775,10 +784,10 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     <div class="break-text">
       <p>Before the ring moves, try a guess: to close it by recycling alone, how much of its waste would the EU have to recycle?</p>
       <div class="guess" role="group" aria-label="Your guess">
-        <button type="button" aria-pressed="false" data-guess="25%">25%</button>
-        <button type="button" aria-pressed="false" data-guess="50%">50%</button>
-        <button type="button" aria-pressed="false" data-guess="75%">75%</button>
-        <button type="button" aria-pressed="false" data-guess="almost all of it">Almost all of it</button>
+        <button type="button" aria-pressed="false" data-guess="25%"><span>25%</span></button>
+        <button type="button" aria-pressed="false" data-guess="50%"><span>50%</span></button>
+        <button type="button" aria-pressed="false" data-guess="75%"><span>75%</span></button>
+        <button type="button" aria-pressed="false" data-guess="almost all of it"><span>Almost all of it</span></button>
       </div>
       <p class="guess-after" aria-live="polite"></p>
     </div>
