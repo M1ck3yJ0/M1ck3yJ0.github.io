@@ -139,7 +139,9 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22vh, #000 calc(100% - 22vh), transparent);
           mask-image: linear-gradient(to bottom, transparent, #000 22vh, #000 calc(100% - 22vh), transparent);
 }
-.floor-card { position: relative; max-width: 560px; margin: 0 auto; padding: 20px; background: #fff; font-size: 16px; }
+.floor-card { position: relative; max-width: 560px; margin: 0 auto; padding: 20px; background: #fff; font-size: 18px; }
+.floor-card .note-src { margin-top: .5em; font-size: 16px; }
+.floor-card .note h3 { font-size: 1em; }
 .floor-card .note { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--hairline); }
 .floor-card a { color: var(--ink-2); }
 .floor-card a:focus-visible { outline: 2px solid var(--used); outline-offset: 2px; }
@@ -276,7 +278,7 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .closer-text { max-width: 720px; margin: 0 auto; font-size: 18px; }
 .closer-text p { margin: 0; }
 .closer-text p + p { margin-top: .8em; }
-.closer-text .note-link { margin-top: 1.2em; }
+.closer-text .note-link { margin-top: 1.2em; font-size: inherit; }
 /* Ireland's two small rings in the closer: side by side above its two paragraphs on a phone,
    beside them on wide screens, the first on the left and the second on the right. No motion. */
 .ie { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "a b" "p1 p1" "p2 p2" "p3 p3" "p4 p4"; column-gap: 16px; margin-top: .8em; }
@@ -294,7 +296,7 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
   .ie-ring figcaption { font-size: calc(14 * var(--t)); }
   .closer-text .ie-p2 { margin-top: 1.2em; }
 }
-.credit { margin: 2.4em 0 0; padding-top: 16px; border-top: 1px solid var(--hairline); text-align: center; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.credit { margin: 2.4em 0 0; padding-top: 16px; border-top: 1px solid var(--hairline); text-align: center; font-size: inherit; line-height: 1.5; color: var(--ink-2); }
 .credit p { margin: 0; }
 .credit .by { font-weight: 800; }
 .credit a { color: var(--ink-2); }
@@ -684,9 +686,10 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   .card .subtitle { font-size: calc(24 * var(--t)); }
   .card .byline { font-size: calc(15 * var(--t)); }
   .closer-text, .break-text { max-width: calc(720 * var(--t)); }
-  .credit { font-size: calc(15 * var(--t)); }
   .notes, .floor-card, .explorer > details > summary { max-width: calc(640 * var(--t)); font-size: calc(16 * var(--t)); }
-  .floor-card { max-width: calc(560 * var(--t)); }
+  .floor-card { max-width: calc(560 * var(--t)); font-size: calc(20 * var(--t)); }
+  .floor-card .note-src { font-size: calc(16 * var(--t)); }
+  .floor-card .note h3 { font-size: 1em; }
   .explore-teaser { font-size: calc(25 * var(--t)); }
   .notes h2 { font-size: calc(25 * var(--t)); }
   .note h3 { font-size: calc(18 * var(--t)); }
@@ -1052,8 +1055,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       <p class="floor-intro">The data, code and research register behind every figure are on <a href="https://github.com/M1ck3yJ0/far-from-full-circle" target="_blank" rel="noopener">GitHub</a>.</p>
       <section class="note" id="notes-drawings">
         <h3>About the drawings</h3>
-        <p class="note-src">Sources: Pliny the Elder, Natural History, Book 35; National Terrazzo and Mosaic Association.</p>
         <p>The disc in the ring, the heaps of food and the flecks behind every chart are drawn as terrazzo: chips of stone set in a binder, then ground flat and polished. Builders have long made floors this way from what was left over. Romans beat broken pottery, tile and brick into lime for floors and cisterns. In Venice, as the trade tells it, masons set the marble chips left from their paying work into the terraces of their own homes, which gave terrazzo, Italian for terrace, its name. Craftsmen from Friuli carried it to the United States from the 1870s, and divider strips and electric grinders made it common by the 1920s. Here the disc is new material, drawn as the floor it could one day become if we keep what we already have.</p>
+        <p class="note-src">Sources: Pliny the Elder, Natural History, Book 35; National Terrazzo and Mosaic Association.</p>
       </section>
     </div>
   </section>
