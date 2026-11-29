@@ -380,10 +380,10 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 }
 .guess button span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }   /* the label at the shard's center */   /* the label at the shard's center */
 .guess button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--shard) var(--alpha, 45%), transparent); }   /* translucent, as the page's chips */
-.guess button:nth-child(1) { --shard: #E2BE6A; --deep: #8A6510; --clip: polygon(60% 100%, 8% 50%, 0 44%, 54% 0, 100% 50%); }
+.guess button:nth-child(1) { --shard: #F0CC3A; --deep: #9E7C00; --clip: polygon(60% 100%, 8% 50%, 0 44%, 54% 0, 100% 50%); }
 .guess button:nth-child(2) { --shard: #D98068; --deep: #9A3B28; --clip: polygon(100% 44%, 81% 44%, 48% 100%, 0 19%, 77% 0); }
-.guess button:nth-child(3) { --shard: #9FB27C; --deep: #4E6530; --clip: polygon(81% 100%, 34% 77%, 25% 65%, 0 47%, 100% 0); }
-.guess button:nth-child(4) { --shard: #DE9452; --deep: #9A4E14; --clip: polygon(83% 100%, 14% 73%, 0 47%, 23% 24%, 21% 0, 79% 41%, 100% 30%); }
+.guess button:nth-child(3) { --shard: #3E8E6E; --deep: #2B6650; --alpha: 36%; --clip: polygon(81% 100%, 34% 77%, 25% 65%, 0 47%, 100% 0); }
+.guess button:nth-child(4) { --shard: #EE8030; --deep: #B5531A; --alpha: 32%; --clip: polygon(83% 100%, 14% 73%, 0 47%, 23% 24%, 21% 0, 79% 41%, 100% 30%); }
 .guess button:hover { transform: translateY(-2px); }
 .guess button:active { transform: translateY(1px); }
 .guess button:focus-visible { outline: none; }
