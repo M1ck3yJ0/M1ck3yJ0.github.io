@@ -3915,24 +3915,20 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   function gmEnding(q) {
     const w = Math.round(q.weight * 10) / 10, c = Math.round(q.climate * 10) / 10;
     let t = "The ring is closed. You took " + fmt1(w) + "% of the EU's new material away by weight, " +
-            (c < w ? "but only " : "and ") + fmt1(c) + "% of the climate cost of producing materials. " +
-            "That cost counts only what it takes to make the material itself, and stops at the factory gate. " +
-            "Burning fossil fuels later (which is where most of their emissions occur) isn't counted.";
+            (c < w ? "but only " : "and ") + fmt1(c) + "% of the climate cost of producing materials.";
     if (q.s > GM_S0) t += " Recycling was raised to " + Math.round(q.s) + "%, which means the EU would have to recycle " + gmMult(q.mult) +
                           " times as much as it did in " + YR + ", with each recycled ton replacing half a new one.";
     let u = "";
     if (q.C > 1e-9) {
       const h = gmHeaviest(q), c2 = gmHeaviest(q, true);
       u = "With the same recycling and the same weight taken away, cutting the heaviest materials first would have removed " +
-          fmt1(h) + "% of the climate cost, and cutting the ones that cost the climate most per ton first " + fmt1(c2) +
-          "%. The rate would read 24% either way, since it counts only weight: ";
-      return [t, u + GM_HANDOFF.replace("The rate counts only weight, so a", "a")];
+          fmt1(h) + "% of the climate cost, and cutting the ones that cost the climate most per ton first " + fmt1(c2) + "%. ";
     }
-    return [t, GM_HANDOFF];
+    return [t, u + GM_GATE];
   }
-  // The end of the ending's second paragraph, the same for every route
-  const GM_HANDOFF = "The rate counts only weight, so a ton of gravel counts as much as a ton of metal or of food, " +
-                     "though producing each has very different climate costs.";
+  // The end of the ending, the same for every route
+  const GM_GATE = "That cost counts only what it takes to make the material itself, and stops at the factory gate. " +
+                  "Burning fossil fuels later (which is where most of their emissions occur) isn't counted.";
   function gmText(q) {
     const end = GM_FIG.querySelector(".game-end");
     GM_FIG.classList.toggle("is-closed", q.closed);
