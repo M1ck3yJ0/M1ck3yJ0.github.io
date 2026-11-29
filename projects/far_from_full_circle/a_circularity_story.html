@@ -620,8 +620,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 .game-intro { order: 2; }
 #game-chart { order: 4; width: auto; height: auto; }
 #game-chart svg { height: auto; pointer-events: none; }
-.game-keys, .game-legend, .game-tapnote { order: 6; }
-.game-legend { margin: 10px 0 0; }
+.game-keys, .game-legend { order: 6; }
+.game-legend { margin: 10px 0 0; height: auto; }   /* not .chart's square */
 .game-legend svg { height: auto; overflow: visible; }
 .game-nums { order: 7; }
 .game-caveats { order: 8; }
@@ -668,7 +668,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 .game-nums .t { grid-column: 1 / 3; font-size: 14px; color: var(--ink-2); }
 .game-caveats { margin: 8px 16px 0; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
 .game-caveats span { display: block; }
-.game-tapnote { margin: 8px 16px 0; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
 #game-chart .swell { fill: none; stroke: var(--back); }
 #game-chart .ripple { fill: none; stroke: var(--target); }
 #game-chart .knob-hit { fill: transparent; pointer-events: all; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; outline: none; }
@@ -733,7 +732,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   .mkey .mcut { font-size: calc(15 * var(--t)); }
   .game-nums dt, .game-reset, .game-start { font-size: calc(16 * var(--t)); }
   .game-nums .v { font-size: calc(20 * var(--t)); }
-  .game-nums .t, .game-caveats, .game-tapnote { font-size: calc(14 * var(--t)); }
+  .game-nums .t, .game-caveats { font-size: calc(14 * var(--t)); }
 }
 </style>
 </head>
@@ -986,7 +985,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
           <button type="button" class="mkey" data-m="3"><span class="sw metals"></span><span class="mname">Metal ores</span><span class="mcut">0%</span></button>
         </div>
         <div class="chart game-legend" hidden><svg viewBox="0 0 400 20"><g class="labels"></g></svg></div>
-        <p class="game-tapnote" hidden>Not counted here: burning fossil fuels, where most of their emissions happen.</p>
       </div>
       <div class="game-r">
         <h2 class="sec-title explore-title" id="sec-game">Your turn: bring your <span class="nobr">C-game!</span></h2>
@@ -3911,14 +3909,15 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       const txt = x < 1e-6 ? "0%" : n === 0 ? "−<1%" : "−" + n + "%";
       b.querySelector(".mcut").textContent = txt;
       b.disabled = q.avail[i] - q.gone[i] <= 1e-9;
-      if (i === 2) GM_FIG.querySelector(".game-tapnote").hidden = !(q.gone[i] > 1e-9);
       b.setAttribute("aria-label", "Use less: " + GM_ROW[i].name + ", " + (x < 1e-6 ? "none" : n === 0 ? "under 1%" : n + "%") + " removed");
     });
   }
   function gmEnding(q) {
     const w = Math.round(q.weight * 10) / 10, c = Math.round(q.climate * 10) / 10;
     let t = "The ring is closed. You took " + fmt1(w) + "% of the EU's new material away by weight, " +
-            (c < w ? "but only " : "and ") + fmt1(c) + "% of the climate cost of producing materials (burning fuels is not counted).";
+            (c < w ? "but only " : "and ") + fmt1(c) + "% of the climate cost of producing materials. " +
+            "That cost counts only what it takes to make the material itself, and stops at the factory gate. " +
+            "Burning fossil fuels later (which is where most of their emissions occur) isn't counted.";
     if (q.s > GM_S0) t += " Recycling was raised to " + Math.round(q.s) + "%, which means the EU would have to recycle " + gmMult(q.mult) +
                           " times as much as it did in " + YR + ", with each recycled ton replacing half a new one.";
     let u = "";
