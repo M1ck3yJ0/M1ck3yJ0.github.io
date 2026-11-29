@@ -196,17 +196,11 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .pop { color: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
   text-decoration-color: var(--ink-2); }
 .pop:focus-visible { outline: 2px solid var(--used); outline-offset: 2px; }
-.pop-img::after { content: ""; display: inline-block; width: .78em; height: .65em; margin-left: .24em; vertical-align: -.03em;
-  background: var(--ink-2);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill-rule='evenodd' d='M8 0 6 3H2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4l-2-3zm4 6.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") no-repeat center / contain;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill-rule='evenodd' d='M8 0 6 3H2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4l-2-3zm4 6.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") no-repeat center / contain; }
 .popup { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 72svh; overflow: auto; margin: 0;
   border: 0; border-top: 1px solid var(--hairline); padding: 16px 20px 14px; background: #fff; color: var(--ink);
   font-family: Cambria, "Caladea", Georgia, serif; font-size: 16px; line-height: 1.45; text-align: left; }
 .popup::backdrop { background: transparent; }
 .popup p { margin: 0 0 .6em; }
-.popup .pop-frame { display: block; aspect-ratio: 3 / 2; background: var(--control); margin-bottom: 10px; }
-.popup .pop-cap { display: block; margin-bottom: .6em; color: var(--ink-2); font-size: .9em; }
 .popup table { border-collapse: collapse; margin: 0 0 .6em; font-size: .9em; width: 100%; }
 .popup th, .popup td { padding: 3px 4px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; }
 .popup .pop-foot { display: flex; justify-content: space-between; align-items: baseline; margin: .4em 0 0; font-size: .9em; }
@@ -244,7 +238,6 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .tip-foot { display: block; margin-top: 4px; color: var(--ink-2); font-size: .86em; }
 @media (min-width: 800px) { .tip { font-size: calc(15 * var(--t)); max-width: calc(270 * var(--t)); } }
 @media (prefers-reduced-motion: reduce) { .tip, .tip.on { transition: none; } }
-.ph { color: var(--ink-2); }
 .card .bridge { margin-bottom: 1.1em; font-size: 1.1em; }
 .steps > .card:last-child { margin-bottom: 60vh; }
 /* The break: the paragraphs between the hero and the reveal, unpinned on a white band across the
@@ -924,7 +917,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       <article class="card" data-state="zin">
         <h2 class="sec-title sec-title-d">Progress, using less, and a skewed&nbsp;measure</h2>
         <p>Some are already choosing and designing to use less, in ways that last. To see this in action, a tour!</p>
-        <p>First stop, Brussels, where two World Trade Center towers stood for over 40 years. When it came time to rebuild, instead of tearing them down completely, their cores and basements were kept. About 85% of the structure by weight. And the new towers, named <a class="pop pop-img" href="#notes-zin-kept" role="button" data-note="notes-zin-kept" data-img="img-zin" aria-label="ZIN: before and after, and what was kept">ZIN</a><template id="img-zin"><!-- IMAGE: ZIN before and after, the World Trade Center towers 1 and 2 in Brussels and ZIN today, side by side; to show what was kept; alt text draft: "The two World Trade Center towers in Brussels before the work, and ZIN today, built around their kept cores"; credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">The World Trade Center towers before, and ZIN after. <span class="ph">[Photo credit and license]</span></span></template>, were built around these cores.</p>
+        <p>First stop, Brussels, where two World Trade Center towers stood for over 40 years. When it came time to rebuild, instead of tearing them down completely, their cores and basements were kept. About 85% of the structure by weight. And the new towers, named <a class="pop" href="#notes-zin-kept" role="button" data-note="notes-zin-kept" aria-label="ZIN: what was kept">ZIN</a>, were built around these cores.</p>
         <p>Even an efficient new building would've used twice the structure's upfront carbon. By the engineers' estimate, that's 21,400 tons of CO<sub>2</sub> that were never emitted. And what was torn down was crushed into aggregate, some of it for ZIN's own concrete.</p>
       </article>
       <article class="card" data-state="zin">
@@ -1035,7 +1028,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       </article>
       <article class="card" data-state="minerals">
         <p>Sand, gravel, stone and other minerals are more than half of the EU's material use by weight, at 52.3%. But they make up only 11.4% of the total climate cost of producing materials. So the materials that dominate the circularity rate by weight do the least harm to the climate per ton.</p>
-        <!-- IMAGE (optional): a collapsing riverbank in Vietnam's Mekong Delta, to show what taking too much sand does; alt text draft: "A riverbank in the Mekong Delta where houses stand at the edge of a collapse"; credit and license to fill -->
         <p>At the same time, costing the climate little does not mean costing the earth little. Sand in a riverbed helps hold its banks in place. In Vietnam's <a class="pop" href="#notes-ribbon-sand" role="button" data-note="notes-ribbon-sand" aria-label="Mekong Delta: the figures">Mekong Delta</a>, taking too much of it is bringing down riverbanks that people have built their homes on.</p>
       </article>
       <article class="card" data-state="biomass">
@@ -1080,7 +1072,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
           <figcaption>With 70% recycled and 73% less new material: 24%</figcaption>
         </figure>
         <p class="ie-p2">Recycling 70% of its waste, Ireland would still need almost three quarters less new material to reach 24% circularity. Ireland is short of homes, and asking it to use so much less new material can sound like asking it to build fewer of them. Yet <a class="pop" href="#notes-closer-census" role="button" data-note="notes-closer-census" aria-label="over 20,000 homes: the census counts">over 20,000 homes</a> were empty on the night of each of the last three censuses. Some of what Ireland needs is already standing, though empty homes can't meet the whole need, since many need major repair or are in the wrong places.</p>
-        <p class="ie-p3">The last stop on our tour is <a class="pop pop-img" href="#notes-closer-bordeaux" role="button" data-note="notes-closer-bordeaux" data-img="img-bordeaux" aria-label="Bordeaux: before and after, and who did it">Bordeaux</a><template id="img-bordeaux"><!-- IMAGE: Grand Parc, Bordeaux, before and after, one of the G, H and I blocks with its new winter gardens; to show a home improved without demolition; alt text draft: "A 1960s social housing block in Bordeaux before, and after, with a new outer layer of glazed winter gardens and balconies"; credit and license to fill --><span class="pop-frame" role="img" aria-label="[alt text]"></span><span class="pop-cap">The Grand Parc estate's G, H and I blocks, before and after. <span class="ph">[Photo credit and license]</span></span></template>, where 530 homes were given more light, more space and winter gardens without being torn down. And the people living in them stayed. That, too, is progress, even if the rate cannot see it.</p>
+        <p class="ie-p3">The last stop on our tour is <a class="pop" href="#notes-closer-bordeaux" role="button" data-note="notes-closer-bordeaux" aria-label="Bordeaux: who did it">Bordeaux</a>, where 530 homes were given more light, more space and winter gardens without being torn down. And the people living in them stayed. That, too, is progress, even if the rate cannot see it.</p>
       </div>
       <p class="note-link"><a href="#notes-closer">Notes &#8595;</a></p>
       <footer class="credit">
@@ -4474,7 +4466,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 
   /* Popups: each a.pop (a link to its first note, role="button", so its phrase wraps with the line)
      names its note (data-note, ids separated by spaces; table rows are gathered into one table under
-     their thead) and, for an image peek, a template (data-img). At load each gets a manual popover
+     their thead). At load each gets a manual popover
      holding a copy of its note, so the note stays the one home of the fact. Click, Enter or Space on
      the phrase opens it and again closes it; a tap outside both (not a scroll) or Escape closes it;
      opening one closes any other. Focus moves into it and returns to the phrase. On wide screens with
@@ -4518,8 +4510,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       pop.setAttribute("popover", "manual");
       pop.setAttribute("role", "dialog");
       pop.setAttribute("aria-label", b.getAttribute("aria-label") || b.textContent.trim());
-      const tpl = b.getAttribute("data-img") && document.getElementById(b.getAttribute("data-img"));
-      if (tpl) pop.appendChild(tpl.content.cloneNode(true));
       let table = null;
       ids.forEach(function (id) {
         const src = document.getElementById(id);
