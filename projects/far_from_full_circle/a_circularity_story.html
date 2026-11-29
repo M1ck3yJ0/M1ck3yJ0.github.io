@@ -598,7 +598,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 .game-end { order: 9; }
 .game-reset { order: 10; }
 .game-box .note-link { order: 11; margin: 12px 16px 0; }
-.game-src { order: 12; margin: 6px 16px 0; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
 .game-intro, .game-end { margin: 0; padding: 8px 16px 0; font-size: 18px; }
 .game-end { padding-top: 16px; font-size: 16px; line-height: 1.45; }
 .game-end p { margin: 0 0 8px; }
@@ -667,10 +666,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   .game-nums, .game-caveats { margin-left: 0; margin-right: 0; }
   .game-reset { margin-left: 0; margin-right: 0; }
   .game-box .note-link { margin: 12px 0 0; }
-  .game-src { margin: 6px 0 0; }
   .game.is-fresh .game-start { margin-top: 24px; }
   .game.is-fresh .game-box .note-link { align-self: flex-start; margin-top: calc(-22px - 0.5lh); }   /* level with Start */
-  .game.is-fresh .game-src { margin-top: 20px; }   /* clear of Start */
   .game { margin-top: 12vh; margin-bottom: 0; }
 }
 @container game-l (min-width: 540px) {
@@ -705,7 +702,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   .mkey .mcut { font-size: calc(15 * var(--t)); }
   .game-nums dt, .game-reset, .game-start { font-size: calc(16 * var(--t)); }
   .game-nums .v { font-size: calc(20 * var(--t)); }
-  .game-nums .t, .game-caveats, .game-tapnote, .game-src { font-size: calc(14 * var(--t)); }
+  .game-nums .t, .game-caveats, .game-tapnote { font-size: calc(14 * var(--t)); }
 }
 </style>
 </head>
@@ -976,7 +973,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <p class="game-caveats"><span>Assumed: each recycled ton replacing half a new one</span></p>
         <button type="button" class="game-reset">Start again</button>
         <p class="note-link"><a href="#notes-game">Notes &#8595;</a></p>
-        <p class="game-src">Sources: Eurostat; ETC CE Report 2025/3; EEA. EU, 2022. My calculation</p>
       </div>
       <div class="game-end" aria-live="polite" hidden></div>
     </div>
@@ -3858,7 +3854,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     if (q.rate > TARGET + 1e-6) extra.push([KEY.lap, "Past the target"]);
     if (extra.length) rows.push(extra);
     rows.forEach(function (items, i) { keyRow(L, 324 + 19 * i, items); });
-    GM_FIG.querySelector(".game-src").textContent = "Sources: Eurostat; ETC CE Report 2025/3; EEA. EU, " + YR + ". My calculation";
     d3.select(GM_FIG).select("svg").attr("aria-label", "The EU's circularity drawn as a ring, around a disc of the new material it uses, in shards of four blues for minerals, biomass, fossil fuels and metal ores. With " +
       Math.round(q.s) + "% of its waste recycled and " + fmt1(w) + "% less new material than in " + YR + ", its rate is " + fmt1(r) + "%, " +
       (q.closed ? (q.rate > TARGET + 1e-6 ? "past" : "at") : "short of") + " the 24% target.");
