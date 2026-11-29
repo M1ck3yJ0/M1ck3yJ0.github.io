@@ -648,6 +648,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 }
 .game-reset { align-self: center; }
 .game-start { display: block; margin: 14px auto 0; font-weight: 700; color: #fff; background: var(--control-go); }
+.nobr { white-space: nowrap; }
 @media (min-width: 800px) {
   .game-box {
     width: max-content; max-width: 100%; padding: 16px 16px 16px 0;
@@ -662,6 +663,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   .game-nums, .game-caveats { margin-left: 0; margin-right: 0; }
   .game-reset { margin-left: 0; margin-right: 0; }
   .game-box .note-link { margin: 12px 0 0; }
+  .game.is-fresh .game-start { margin-top: 24px; }
+  .game.is-fresh .game-box .note-link { margin-top: calc(-22px - 0.5lh); }   /* level with Start */
 }
 @container game-l (min-width: 540px) {
   .game-keys { grid-template-columns: repeat(4, 1fr); }
@@ -952,11 +955,11 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <p class="game-tapnote" hidden>Not counted here: burning fossil fuels, where most of their emissions happen.</p>
       </div>
       <div class="game-r">
-        <h2 class="sec-title explore-title" id="sec-game">Your turn: close the EU's&nbsp;ring</h2>
+        <h2 class="sec-title explore-title" id="sec-game">Your turn: bring your <span class="nobr">C-game!</span></h2>
         <div class="game-intro">
-          <p>Now try it yourself. Take the EU's ring from its 11.4% circularity in 2022 to the 24% target, with either lever or both, and past it if you like.</p>
-          <p><strong>Recycle more:</strong> drag the gold knob around the ring, from the 41% of its waste the EU recycled in 2022 up to 100%. As above, each extra recycled ton replaces half a new one.</p>
-          <p><strong>Use less:</strong> tap a material under the ring. Each tap takes away a quarter of what the EU uses of that material in a year.</p>
+          <p>Before we get to the final leg of this journey, let's take a beat and play. Try taking the EU's ring to the 24% target, with either recycling or reducing material use, or both. If you're up for a challenge, you can even go past the target. Let's start from the 2022 circularity rate of 11.4%.</p>
+          <p>To recycle more, drag the gold knob around the ring. Each extra recycled ton replaces half a new one.</p>
+          <p>To use less, tap on a material under the ring. Each tap takes away a quarter of that material's use in the EU per year.</p>
           <button type="button" class="game-start">Start</button>
         </div>
         <dl class="game-nums">
@@ -1305,7 +1308,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       <p class="note-back"><a href="#sec-ikea">Back to the chart &#8593;</a></p>
     </section>
     <section class="note" id="notes-game">
-      <h3>Your turn: close the EU's ring</h3>
+      <h3>Your turn: bring your C-game!</h3>
       <p class="note-src">Sources: Eurostat; climate shares and total, ETC CE Report 2025/3; recycling scenarios, EEA; burning fuels, IEA. EU, 2022. Removals: my calculation.</p>
       <p id="notes-game-1">The game runs on the same model as the story. Waste is held at 2022's 1,971 Mt treated. The knob starts at the 41.1% of it recycled in 2022 by the rate's own count (Eurostat's waste statistics give 40.8%), and each extra recycled ton replaces half a new one, an assumed midpoint (<a href="#notes-method">Method</a>), split across materials by the waste not yet recycled, as in the ring's note. A tap takes a quarter of one material's 2022 use, so the ring closes in 6 to 13 taps at 2022's recycling, whatever the route: fewest by cutting minerals first, the heaviest, and most by cutting the other three first. Recycling replaces first, and taps cut only what it hasn't, so a cut gives way as recycling rises. Its endings match the story: 59.3% less new material at 2022's recycling, 31.0% at 70%, and recycling alone closing the ring between 93% and 94% of waste recycled.</p>
       <p id="notes-game-2">Climate cost removed is each material's share removed of its own consumption, times its share of the climate impact of making the EU's materials (ETC CE Report 2025/3, Figure 3-4), applied to Eurostat's tons. As in the ring's note, the credit for recycling's replaced tons uses average impact per ton, which flatters recycling. The shares are of 2,890 Mt of CO<sub>2</sub>e, the climate impact of the raw materials used in the EU in 2022 (ETC CE Report 2025/3, Table 3-1). That is a footprint of the EU's final demand, measured to the factory gate, so it can't be set beside the EU's own emissions. Built from averages per ton, the share is a rough guide to the climate cost of the material removed, not an estimate of the emissions a cut would save. Burning fuels isn't counted, and for oil and gas that is most of their climate cost: worldwide, producing, moving and refining them caused just under 15% of energy-related greenhouse gas emissions, and using them another 40% (IEA, Emissions from Oil and Gas Operations in Net Zero Transitions, 2023). The report doesn't say Figure 3-4's shares come from the same calculation as the total, though both rest on the same models (FIGARO, 2024 edition, and EXIOBASE 3.8.2).</p>
