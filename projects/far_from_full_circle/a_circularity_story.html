@@ -586,7 +586,26 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
    the ring and its keys, the numbers, then the ending. On wide screens, the ring and keys on the
    left, the text and numbers on the right, with the ending above the numbers. The intro, with its
    arrows on the chart, shows until the reader first plays; the numbers then take its place. */
-.game-box { width: var(--chart); margin: 0 auto; padding-bottom: 16px; background: #fff; display: flex; flex-direction: column; }
+.game { --clear: 8px; --fade: 6vh; padding: calc(var(--fade) + 40px + var(--clear)) 0;
+  background: linear-gradient(to bottom, transparent, #fff var(--fade), #fff calc(100% - var(--fade)), transparent); }
+.game .game-tiles {   /* the floor's chips around the game, cleared evenly around the whole box (gameFrame()) */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent),
+    linear-gradient(to bottom, #000 calc(var(--by0) - var(--clear) - var(--feather)), transparent calc(var(--by0) - var(--clear)),
+      transparent calc(var(--by1) + var(--clear)), #000 calc(var(--by1) + var(--clear) + var(--feather))),
+    linear-gradient(to right, #000 calc(var(--bx0) - var(--clear) - var(--feather)), transparent calc(var(--bx0) - var(--clear)),
+      transparent calc(var(--bx1) + var(--clear)), #000 calc(var(--bx1) + var(--clear) + var(--feather)));
+  -webkit-mask-composite: source-in, source-over;
+          mask-image:
+    linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent),
+    linear-gradient(to bottom, #000 calc(var(--by0) - var(--clear) - var(--feather)), transparent calc(var(--by0) - var(--clear)),
+      transparent calc(var(--by1) + var(--clear)), #000 calc(var(--by1) + var(--clear) + var(--feather))),
+    linear-gradient(to right, #000 calc(var(--bx0) - var(--clear) - var(--feather)), transparent calc(var(--bx0) - var(--clear)),
+      transparent calc(var(--bx1) + var(--clear)), #000 calc(var(--bx1) + var(--clear) + var(--feather)));
+          mask-composite: intersect, add;
+  --feather: 24px;
+}
+.game-box { position: relative; width: var(--chart); margin: 0 auto; padding-bottom: 16px; background: #fff; display: flex; flex-direction: column; }
 .game-l, .game-r { display: contents; }
 .game-box .sec-title { order: 1; }
 .game-intro { order: 2; }
@@ -670,14 +689,15 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   .game-box .note-link { margin: 12px 0 0; }
   .game.is-fresh .game-start { margin-top: 24px; }
   .game.is-fresh .game-box .note-link { align-self: flex-start; margin-top: calc(-22px - 0.5lh); }   /* level with Start */
-  .game { margin-top: 12vh; margin-bottom: 0; }
+  .game { --clear: calc(32 * var(--t)); --fade: 8vh; margin: 0; padding: calc(var(--fade) + 12vh + var(--clear)) 0; }
+  .game .game-tiles { --feather: calc(48 * var(--t)); }
 }
 @container game-l (min-width: 540px) {
   .game-keys { grid-template-columns: repeat(4, 1fr); }
 }
 /* Phone: 48 px from the end of each section to the next, as before the game */
 @media (max-width: 799px) {
-  .game { margin-bottom: 48px; }
+  .game { margin-bottom: 0; }
   .floor { padding-top: 0; }
   .floor-tiles {
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 22vh), transparent);
@@ -923,6 +943,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   </section>
 
   <section class="explorer game is-fresh" id="game">
+    <div class="floor-tiles game-tiles" aria-hidden="true"></div>
     <div class="game-box">
       <div class="game-l">
         <figure class="chart" id="game-chart">
@@ -4041,6 +4062,17 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     gmSet("move");
   });
   gmHints();
+  // The floor's chips around the game: clear evenly around the whole box, whichever column ends lower
+  (function gameFrame() {
+    const tiles = GM_FIG.querySelector(".game-tiles"), box = GM_FIG.querySelector(".game-box");
+    const set = function () {
+      const a = tiles.getBoundingClientRect(), b = box.getBoundingClientRect();
+      tiles.style.setProperty("--bx0", (b.left - a.left) + "px"); tiles.style.setProperty("--bx1", (b.right - a.left) + "px");
+      tiles.style.setProperty("--by0", (b.top - a.top) + "px"); tiles.style.setProperty("--by1", (b.bottom - a.top) + "px");
+    };
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(box); else window.addEventListener("resize", set);
+  })();
   if (document.fonts) document.fonts.ready.then(gmHints);
   gmSet("init");
   if (window.IntersectionObserver) {
