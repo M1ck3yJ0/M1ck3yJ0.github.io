@@ -157,12 +157,12 @@ CHART_JS = r"""(sel) => {
     text: [...t.childNodes].map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim(),
     key: t.getAttribute('x') + '|' + (t.getAttribute('text-anchor') || '') + '|' + (t.parentNode.getAttribute('transform') || '')
   }));
-  const bare = /^[-\u2212]?\d+(\.\d+)?\s?%?$/;
+  const bare = /^[-\u2212]?\d{1,3}(?:,\d{3})*(?:\.\d+)?\s?%?$|^[-\u2212]?\d+(?:\.\d+)?\s?%?$/;
   const groups = {};
   all.filter(a => bare.test(a.text)).forEach(a => (groups[a.key] = groups[a.key] || []).push(a));
   const ticks = new Set();
   Object.values(groups).forEach(g => {
-    const v = g.map(a => parseFloat(a.text.replace('\u2212', '-'))).sort((x, y) => x - y);
+    const v = g.map(a => parseFloat(a.text.replace('\u2212', '-').replace(/,/g, ''))).sort((x, y) => x - y);
     const d = v.slice(1).map((x, i) => +(x - v[i]).toFixed(6));
     if (v.length >= 3 && d.every(x => x === d[0])) g.forEach(a => ticks.add(a));
   });
