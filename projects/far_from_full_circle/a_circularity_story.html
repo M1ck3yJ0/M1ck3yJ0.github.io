@@ -592,7 +592,9 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 .game-intro { order: 2; }
 #game-chart { order: 4; width: auto; height: auto; }
 #game-chart svg { height: auto; pointer-events: none; }
-.game-keys, .game-tapnote { order: 6; }
+.game-keys, .game-legend, .game-tapnote { order: 6; }
+.game-legend { margin: 10px 0 0; }
+.game-legend svg { height: auto; overflow: visible; }
 .game-nums { order: 7; }
 .game-caveats { order: 8; }
 .game-end { order: 9; }
@@ -607,7 +609,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 .game:not(.is-fresh) .game-intro, .game:not(.is-fresh) #game-chart .hints { display: none; }
 #game-chart .hints path { fill: none; stroke: var(--ink-2); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 #game-chart .hints text { fill: var(--ink-2); font-size: calc(13px * var(--cf, 1)); font-style: italic; }
-.game-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px; margin-top: calc(var(--chart) * -15 / 400); position: relative; }   /* just under the hint's arrowhead */
+.game-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px; margin-top: calc(var(--chart) * -41 / 400); position: relative; }   /* just under the hint's arrowhead */
 .mkey {
   display: grid; grid-template-columns: 12px 1fr; column-gap: 8px; align-items: center; align-content: center;
   min-height: 52px; padding: 7px 10px; font: inherit; font-size: 16px; line-height: 1.2; text-align: left;
@@ -954,6 +956,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
           <button type="button" class="mkey" data-m="2"><span class="sw fossil"></span><span class="mname">Fossil fuels</span><span class="mcut">0%</span></button>
           <button type="button" class="mkey" data-m="3"><span class="sw metals"></span><span class="mname">Metal ores</span><span class="mcut">0%</span></button>
         </div>
+        <div class="chart game-legend" hidden><svg viewBox="0 0 400 20"><g class="labels"></g></svg></div>
         <p class="game-tapnote" hidden>Not counted here: burning fossil fuels, where most of their emissions happen.</p>
       </div>
       <div class="game-r">
@@ -3852,7 +3855,10 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     if (q.s > GM_S0) extra.push([KEY.band("hatch-rate"), "Added by recycling more"]);
     if (q.rate > TARGET + 1e-6) extra.push([KEY.lap, "Past the target"]);
     if (extra.length) rows.push(extra);
-    rows.forEach(function (items, i) { keyRow(L, 324 + 19 * i, items); });
+    const LG = GM_FIG.querySelector(".game-legend"), LGL = d3.select(LG).select("g.labels");
+    LGL.selectAll("*").remove();
+    LG.hidden = !rows.length;                        // the keys for marks the reader adds, under the buttons
+    rows.forEach(function (items, i) { keyRow(LGL, 15 + 19 * i, items); });
     d3.select(GM_FIG).select("svg").attr("aria-label", "The EU's circularity drawn as a ring, around a disc of the new material it uses, in shards of four blues for minerals, biomass, fossil fuels and metal ores. With " +
       Math.round(q.s) + "% of its waste recycled and " + fmt1(w) + "% less new material than in " + YR + ", its rate is " + fmt1(r) + "%, " +
       (q.closed ? (q.rate > TARGET + 1e-6 ? "past" : "at") : "short of") + " the 24% target.");
@@ -3930,11 +3936,12 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     label(H, kx + 82, ky - 34, [["Drag the knob", "hint"], ["to recycle more", "hint"]]);
     curl([[kx + 100, ky - 6], [kx + 98, ky + 10, kx + 78, ky + 16, kx + 66, ky + 8], [kx + 54, ky + 1, kx + 62, ky - 10, kx + 70, ky - 3],
           [kx + 78, ky + 4, kx + 52, ky + 14, tx, ty]], tx, ty);
-    label(H, 14, 348, [["Tap a material", "hint"], ["to use less", "hint"]]);
+    const hy = -26;                                  // the hint, raised toward the ring
+    label(H, 14, 348 + hy, [["Tap a material", "hint"], ["to use less", "hint"]]);
     const tb = H.selectAll("text").filter(function () { return this.textContent.indexOf("Tap") === 0; }).node().getBBox();
     const sx = tb.x + tb.width + 6 - 104;          // the curl starts just after its words
-    const sh = function (c) { return c.map(function (v, i) { return i % 2 ? v : v + sx; }); };
-    curl([[104, 343], [124, 335, 138, 347, 130, 356], [122, 364, 110, 353, 121, 348], [134, 343, 142, 360, 140, 379]].map(sh), 140 + sx, 379);
+    const sh = function (c) { return c.map(function (v, i) { return i % 2 ? v + hy : v + sx; }); };
+    curl([[104, 343], [124, 335, 138, 347, 130, 356], [122, 364, 110, 353, 121, 348], [134, 343, 142, 360, 140, 379]].map(sh), 140 + sx, 379 + hy);
   }
   function gmStart() {
     if (!GM_FIG.classList.contains("is-fresh")) return;
