@@ -2372,7 +2372,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
      Upfront carbon of the foundations and load-bearing structure, in tons of CO2, from
      Leroy, Gomez and Nosiglia (IABSE 2025). ZIN's is read by eye from Figure 14; the new
      build's is ZIN's plus the 21,400 tons the paper gives as saved, which matches the figure.
-     Drawn as two of ZIN's towers on one axis from 0 to 45,000, 30 floors each (CTBUH: 111 m,
+     Drawn as two of ZIN's towers on one axis from 0 to 45,000 tons, 30 floors each (CTBUH: 111 m,
      30 floors), both roofs at the new build's value. The new build's glass is brown, at dusk.
      ZIN's tons never emitted are in clear glass, in daylight, with the rest brown. Each part
      is cut exactly at its value. */
@@ -2382,7 +2382,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   const ZMAX = 45000, ZTICKS = [0, 15000, 30000, 45000];
   const zy = d3.scaleLinear().domain([0, ZMAX]).range([ZB, 64]);
   const ZTW = 80, ZFLOORS = 30, ZPANES = 16, ZEDGE = 1.6;
-  const ZX = { could: 80, is: 198 };              // each tower's left edge
+  const ZX = { could: 96, is: 214 };              // each tower's left edge
   const ZSKY = 6;                                 // daylight shades, deepest (day-1) to palest
 
   // A fixed hash, so each pane keeps its shade on every redraw
@@ -2474,10 +2474,10 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     zpart(g.append("g").attr("clip-path", "url(#zin-day-clip)"), ZX.is, could, is, could, "day", 2);
 
     // Axis and ground
-    g.append("line").attr("class", "axis").attr("x1", 56).attr("x2", 56).attr("y1", zy(0)).attr("y2", zy(ZMAX));
-    g.append("line").attr("class", "axis").attr("x1", 56).attr("x2", 396).attr("y1", zy(0)).attr("y2", zy(0));
+    g.append("line").attr("class", "axis").attr("x1", 72).attr("x2", 72).attr("y1", zy(0)).attr("y2", zy(ZMAX));
+    g.append("line").attr("class", "axis").attr("x1", 72).attr("x2", 396).attr("y1", zy(0)).attr("y2", zy(0));
     ZTICKS.forEach(function (v) {
-      g.append("line").attr("class", "axis").attr("x1", 52).attr("x2", 56).attr("y1", zy(v)).attr("y2", zy(v));
+      g.append("line").attr("class", "axis").attr("x1", 68).attr("x2", 72).attr("y1", zy(v)).attr("y2", zy(v));
     });
   }
 
@@ -2489,13 +2489,14 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   function zinLabels(name, dur) {
     const could = ZIN.benchmark_structure_upfront, is = ZIN.fig14_upfront_structure;
     relabel(d3.select("#zin svg"), dur, function (L) {
-      ZTICKS.forEach(function (v) { label(L, 48, zy(v) + 4.5, [[fmtK(v), "lab"]], "end"); });
-      label(L, CX, 40, [["Tons of CO2 upfront, foundations and structure", "lab-title"]], "middle");
+      ZTICKS.forEach(function (v) { label(L, 64, zy(v) + 4.5, [[fmtK(v), "lab"]], "end"); });
+      label(L, 0, 0, [["Tons of CO2", "lab"]], "middle")
+        .attr("transform", "translate(14," + (zy(0) + zy(ZMAX)) / 2 + ") rotate(-90)");
+      label(L, CX, 40, [["Upfront carbon, foundations and structure", "lab-title"]], "middle");
 
       // The new build: its value over the roof
       const cx = ZX.could + ZTW / 2, ix = ZX.is + ZTW / 2;
-      const nb = label(L, cx, zy(could) - 8, [[fmtK(could), "lab-strong"]], "middle");
-      label(L, cx - nb.node().getComputedTextLength() / 2 - 4, zy(could) - 8, [["about", "lab"]], "end");
+      label(L, cx, zy(could) - 8, [["~" + fmtK(could), "lab-strong"]], "middle");
       label(L, cx, ZB + 20, [["Could have been:", "ex-row ex-state"], ["a new build", "ex-row ex-rest"]], "middle");
       label(L, ix, ZB + 20, [["Is:", "ex-row ex-state"], ["ZIN", "ex-row ex-rest"]], "middle");
       label(L, CX, 394, [["Source: Befimmo, in Leroy, Gomez and Nosiglia (Bureau Greisch), IABSE 2025", "lab-src"]], "middle");
@@ -2507,9 +2508,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       [is, could].forEach(function (v) {
         L.append("line").attr("class", "axis").attr("x1", dx - 4).attr("x2", dx + 4).attr("y1", zy(v)).attr("y2", zy(v));
       });
-      label(L, dx + 8, (zy(0) + zy(is)) / 2 - 3, [["about", "lab"], [fmtK(is), "lab-strong"]]);
-      label(L, dx + 8, (zy(is) + zy(could)) / 2 - 3, [[fmtK(ZIN.upfront_saved_total), "lab-strong"],
-        ["saved, once", "lab"]]);
+      label(L, dx + 8, (zy(0) + zy(is)) / 2 + 5, [["~" + fmtK(is), "lab-strong"]]);
+      label(L, dx + 8, (zy(is) + zy(could)) / 2 - 3, [[fmtK(ZIN.upfront_saved_total), "lab-strong"], ["saved", "lab"]]);
     });
   }
 
