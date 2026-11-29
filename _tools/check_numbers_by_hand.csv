@@ -14,11 +14,6 @@ sec-zin,40 years,,,F134,"WTC towers 1 and 2, built 1972 and 1976, dismantling fr
 sec-zin,13%,,,F67,"My calculation: 11.4/88.6 = 12.9%, rounded up, the share of the extra rubble that must be recycled"
 sec-zin,80%,rubble,,F74,"Nearly 80%: 79.7% of W121 recycled, 2022"
 notes-zin,12.9%,,,F67,"My calculation: 11.4/88.6"
-sec-closer,70%,G7,,F28,"IRP: up to 70% less for homes used more intensively, G7, 2050"
-sec-closer,14%,G7,,F28,IRP: 14 to 18% from better recycling of construction materials
-sec-closer,18%,G7,,F28,IRP: 14 to 18% from better recycling of construction materials
-sec-closer,8%,G7,,F28,IRP: 8 to 10% from designs that use less material
-sec-closer,10%,G7,,F28,IRP: 8 to 10% from designs that use less material
 game,90%,,,F46,The EEA's 90% recycled by 2050
 explore-ring,14%,biggest,headline.step_2008_2010_use_change,,"The EU's biggest two-year fall, 2008 to 2010, in every country's card"
 explore-ring,31%,EU's,ceilings.EU.waste_treated_per_consumption_pct,,"The EU's waste treated per tonne consumed, in every country's card"
@@ -82,12 +77,10 @@ notes-explore,9.4%,,ceilings.BG.rate_without_soil_rock_k05_pct,,Bulgaria's rate 
 notes-explore,7.9%,,ceilings.FI.rate_without_soil_rock_k05_pct,,Finland's rate with all but soil and rock recycled
 notes-explore,14.2%,,ceilings.LU.rate_without_soil_rock_k05_pct,,Luxembourg's rate with all but soil and rock recycled
 explore-ring,9%,soil,ceilings.BG.rate_without_soil_rock_k05_pct,,Bulgaria's rate with all but soil and rock recycled
-sec-closer,2026,February,,F106,Ireland's strategy published February 2026
 notes-closer,2026,Strategy,,F106,"The strategy's title years, 2026 to 2028"
 notes-closer,2026,February,,F106,Ireland's strategy published February 2026
 notes-closer,37.7%,,headline.ireland_less_for_own_target_70pct_recycled,,Ireland's cut to reach 12% at 70% recycled
 sec-closer,11%,,headline.ireland_ceiling_k05,,Ireland's rate with every tonne recycled
-sec-closer,12%,,headline.ireland_own_target_2030,,Ireland's own goal for 2030
 notes-closer,12%,,headline.ireland_own_target_2030,,Ireland's own goal for 2030
 sec-hero,2026,Eurostat data,,,"The byline's data date, from the data file's data_as_of"
 sec-waterfall,6 million,,,F107,"EU: 6.2 million fewer people in work, 2008 to 2010 (lfsa_egan2)"
