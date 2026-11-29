@@ -382,14 +382,14 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .guess button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: oklch(var(--l) var(--c) var(--h)); }   /* earth tones, each at the lightness its hue reads true at, all soft as the page's chips */
 .guess button:nth-child(1) { --l: .87; --c: .06; --h: 95; --clip: polygon(60% 100%, 8% 50%, 0 44%, 54% 0, 100% 50%); }
 .guess button:nth-child(2) { --l: .8; --c: .055; --h: 40; --clip: polygon(100% 44%, 81% 44%, 48% 100%, 0 19%, 77% 0); }
-.guess button:nth-child(3) { --l: .84; --c: .04; --h: 150; --clip: polygon(81% 100%, 34% 77%, 25% 65%, 0 47%, 100% 0); }
-.guess button:nth-child(4) { --l: .87; --c: .06; --h: 62; --clip: polygon(83% 100%, 14% 73%, 0 47%, 23% 24%, 21% 0, 79% 41%, 100% 30%); }
+.guess button:nth-child(3) { --l: .82; --c: .035; --h: 258; --dc: .05; --clip: polygon(81% 100%, 34% 77%, 25% 65%, 0 47%, 100% 0); }
+.guess button:nth-child(4) { --l: .84; --c: .04; --h: 150; --clip: polygon(83% 100%, 14% 73%, 0 47%, 23% 24%, 21% 0, 79% 41%, 100% 30%); }
 .guess button:hover { transform: translateY(-2px); }
 .guess button:active { transform: translateY(1px); }
 .guess button:focus-visible { outline: none; }
 .guess button:focus-visible span { text-decoration: underline 2px; text-underline-offset: 3px; }
 .guess button[aria-pressed="true"] { color: #fff; }
-.guess button[aria-pressed="true"]::before { background: oklch(.5 .09 var(--h)); }
+.guess button[aria-pressed="true"]::before { background: oklch(.5 var(--dc, .09) var(--h)); }   /* the grey-blue stays slate, apart from the material blues */
 @media (prefers-reduced-motion: reduce) { .guess button { transition: none; } .guess button:hover, .guess button:active { transform: none; } }
 .break-text .guess-after { margin-top: .8em; color: var(--ink-2); }
 @media (min-width: 800px) { .guess button { font-size: calc(17 * var(--t)); min-height: calc(120 * var(--t)); } }
