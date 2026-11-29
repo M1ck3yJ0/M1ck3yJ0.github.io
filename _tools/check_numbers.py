@@ -85,7 +85,7 @@ COUNTRY_ROWS = ("headline.", "ceilings.", "trend", "weight_mix.", "loop.", "wast
 EXAMPLES = ("examples.",)
 SCOPES = {
     "head": (EU_ROWS + EXAMPLES, COUNTRY_ROWS),
-    "sec-hero": (EU_ROWS, COUNTRY_ROWS), "sec-buried": (EU_ROWS, COUNTRY_ROWS), "sec-less": ((), ()), "sec-choice": ((), ()), "sec-ring": (EU_ROWS, COUNTRY_ROWS), "sec-waterfall": (EU_ROWS, COUNTRY_ROWS), "sec-ribbon": (EU_ROWS, COUNTRY_ROWS),
+    "sec-hero": (EU_ROWS, COUNTRY_ROWS), "sec-buried": (EU_ROWS, COUNTRY_ROWS), "sec-choice": ((), ()), "sec-ring": (EU_ROWS, COUNTRY_ROWS), "sec-waterfall": (EU_ROWS, COUNTRY_ROWS), "sec-ribbon": (EU_ROWS, COUNTRY_ROWS),
     "sec-zin": (EU_ROWS + EXAMPLES, ()), "sec-ikea": (EXAMPLES, ()),
     "explore-ring": (("headline.step_", "headline.target", "headline.eea_", "headline.countries_", "headline.eu_countries",
                       "ceilings.EU.waste_treated_per_consumption"),
@@ -95,7 +95,7 @@ SCOPES = {
     "game": (EU_ROWS, ()), "sec-closer": (EU_ROWS + EXAMPLES, COUNTRY_ROWS),
     "notes-method": (EU_ROWS, COUNTRY_ROWS), "notes-ring": (EU_ROWS, COUNTRY_ROWS),
     "notes-waterfall": (EU_ROWS, COUNTRY_ROWS), "notes-ribbon": (EU_ROWS, COUNTRY_ROWS),
-    "notes-zin": (EU_ROWS + EXAMPLES, ()), "notes-ikea": (EXAMPLES, ()), "notes-less": ((), ()),
+    "notes-zin": (EU_ROWS + EXAMPLES, ()), "notes-ikea": (EXAMPLES, ()),
     "notes-explore": (EU_ROWS, COUNTRY_ROWS), "notes-explore-waterfall": (EU_ROWS, COUNTRY_ROWS), "notes-game": (EU_ROWS, ()),
     "notes-closer": (EU_ROWS + EXAMPLES, COUNTRY_ROWS), "notes-drawings": ((), ()), "notes": (EU_ROWS, COUNTRY_ROWS), "method": (EU_ROWS, COUNTRY_ROWS),
 }
