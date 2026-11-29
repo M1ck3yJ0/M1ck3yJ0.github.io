@@ -142,7 +142,10 @@ body {
 .floor-card { position: relative; max-width: 560px; margin: 0 auto; padding: 20px; background: #fff; font-size: 18px; }
 .floor-card .note-src { margin-top: .5em; font-size: 16px; }
 .floor-card .note h3 { font-size: 1em; }
-.floor-card .note { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--hairline); }
+.floor-card .note h3 { margin-top: 0; }
+.floor-card .credit { margin-top: 16px; }
+.credit .ai { margin-top: .8em; text-align: left; font-size: 16px; }
+.closer-rule { margin: 2.4em 0 0; border-top: 1px solid var(--hairline); }
 .floor-card a { color: var(--ink-2); }
 .floor-card a:focus-visible { outline: 2px solid var(--used); outline-offset: 2px; }
 
@@ -542,7 +545,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
 .notes[open] .notes-toggle::after { content: "Hide them \2191"; }
 .notes-one .notes-toggle::after { content: "Show it \2193"; }
 .notes-one[open] .notes-toggle::after { content: "Hide it \2191"; }
-.floor-intro { margin: 0; }
 .note { scroll-margin-top: 16px; padding-top: 16px; }
 .note + .note { border-top: 1px solid var(--hairline); margin-top: 16px; }
 .note h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.2; font-weight: 700; }
@@ -721,6 +723,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   .notes, .floor-card, .explorer > details > summary { max-width: calc(640 * var(--t)); font-size: calc(16 * var(--t)); }
   .floor-card { max-width: calc(720 * var(--t) + 40px); font-size: calc(20 * var(--t)); }
   .floor-card .note-src { font-size: calc(16 * var(--t)); }
+  .credit .ai { font-size: calc(16 * var(--t)); }
   .floor-card .note h3 { font-size: 1em; }
   .explore-teaser { font-size: calc(25 * var(--t)); }
   .notes h2 { font-size: calc(25 * var(--t)); }
@@ -1072,16 +1075,12 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <p class="ie-p3">The last stop on our tour is <a class="pop" href="#notes-closer-bordeaux" role="button" data-note="notes-closer-bordeaux" aria-label="Bordeaux: who did it">Bordeaux</a>, where 530 homes were given more light, more space and winter gardens without being torn down. And the people living in them stayed. That, too, is progress, even if the rate cannot see it.</p>
       </div>
       <p class="note-link"><a href="#notes-closer">Notes &#8595;</a></p>
-      <footer class="credit">
-        <p class="by">Created by Milcah M.&nbsp;Joseph</p>
-        <p><a href="https://milcahjoseph.com">Portfolio</a> &nbsp;&middot;&nbsp; <a href="https://github.com/M1ck3yJ0" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/milcah-mary-joseph/" target="_blank" rel="noopener">LinkedIn</a></p>
-      </footer>
+      <div class="closer-rule" aria-hidden="true"></div>
     </div>
   </section>
   <section class="floor" aria-label="About the drawings">
     <div class="floor-tiles" aria-hidden="true"></div>
     <div class="floor-card">
-      <p class="floor-intro">The data, code and research register behind every figure are on <a href="https://github.com/M1ck3yJ0/far-from-full-circle" target="_blank" rel="noopener">GitHub</a>.<br>Coded and calculated with Claude (AI).</p>
       <section class="note" id="notes-drawings">
         <h3>About the drawings</h3>
         <p>The disc in the ring, the heaps of food and the flecks behind every chart are drawn as terrazzo, an ancient form of recycling: chips of stone set in a binder, then ground flat and polished. Builders have long made floors this way from what was left over. The Romans beat broken pottery, tile and brick to powder and mixed it with lime for their floors and cisterns.</p>
@@ -1089,6 +1088,12 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
         <p>The disc here is new material, drawn as the floor it could one day become if we learn to keep what we already have.</p>
         <p class="note-src">Sources: Pliny the Elder, Natural History, Book 35; National Terrazzo and Mosaic Association.</p>
       </section>
+      <footer class="credit">
+        <p class="by">Created by Milcah M.&nbsp;Joseph</p>
+        <p><a href="https://milcahjoseph.com">Portfolio</a> &nbsp;&middot;&nbsp; <a href="https://github.com/M1ck3yJ0" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/milcah-mary-joseph/" target="_blank" rel="noopener">LinkedIn</a></p>
+        <p class="ai">The data, code and research register behind every figure are on <a href="https://github.com/M1ck3yJ0/far-from-full-circle" target="_blank" rel="noopener">GitHub</a>.</p>
+        <p class="ai">Made with Claude (AI). The questions, analysis, chart designs and text are mine. Claude coded the page to my instructions, helped brainstorm and work through the mountain of research, and drafted an early version from my notes (AI moodboarding), which I revised, redesigned and rewrote over many rounds of obsession. Every figure comes from my model or a source I checked.</p>
+      </footer>
     </div>
   </section>
   <section class="explorer" id="explore-ring">
