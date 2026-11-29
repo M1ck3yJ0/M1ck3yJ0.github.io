@@ -372,20 +372,18 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 /* The guess: one question, four answers, before the reveal */
 .guess { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 0; }
 .guess { gap: 12px; }
-.guess button {   /* four shards of the page's terrazzo, the same area, shaped like its chips */
+.guess button {   /* four of the page's chips, in its warm colors, about the same area */
   position: relative; isolation: isolate; min-height: 88px; padding: 10px 16px; font: inherit; font-size: 17px; font-weight: 700;
   color: var(--ink); background: none; border: 0; border-radius: 0; cursor: pointer;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform .15s ease-out;
   clip-path: var(--clip);
 }
-.guess button span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap;
-  padding: 0 4px; background: var(--shard); box-shadow: 0 0 6px 5px var(--shard); border-radius: 6px; }   /* the label at the shard's center, the chips faded behind it */   /* the label at the shard's center */
-.guess button::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: var(--chips, none) var(--at) / calc(var(--tile) * .3) repeat, var(--chips, none) var(--at2) / calc(var(--tile) * .22) repeat, var(--shard); }   /* a broken piece of the page's terrazzo */
-.guess button:nth-child(1) { --shard: #D8B6A4; --deep: #A0604A; --at: 0 0; --at2: -23% -41%; --clip: polygon(81% 81%, 57% 93%, 55% 90%, 7% 77%, 14% 15%, 74% 7%, 93% 47%); }
-.guess button:nth-child(2) { --shard: #DCCBA4; --deep: #A67F22; --at: -37% -12%; --at2: -52% -8%; --clip: polygon(96% 71%, 53% 96%, 28% 89%, 4% 34%, 76% 4%, 94% 32%); }
-.guess button:nth-child(3) { --shard: #D2C6B6; --deep: #7E6E5C; --at: -61% -44%; --at2: -9% -66%; --clip: polygon(93% 78%, 17% 93%, 7% 49%, 13% 19%, 14% 9%, 30% 12%, 73% 12%, 77% 7%); }
-.guess button:nth-child(4) { --shard: #E2C9AA; --deep: #8A4013; --at: -18% -70%; --at2: -71% -29%; --clip: polygon(75% 88%, 57% 95%, 13% 81%, 5% 35%, 12% 26%, 35% 5%, 95% 28%); }
+.guess button span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }   /* the label at the shard's center */   /* the label at the shard's center */
+.guess button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shard); }
+.guess button:nth-child(1) { --shard: #C7B47E; --deep: #7D6320; --clip: polygon(60% 100%, 8% 50%, 0 44%, 54% 0, 100% 50%); }
+.guess button:nth-child(2) { --shard: #D2AE9C; --deep: #8A4013; --clip: polygon(100% 44%, 81% 44%, 48% 100%, 0 19%, 77% 0); }
+.guess button:nth-child(3) { --shard: #C0B4A2; --deep: #665845; --clip: polygon(81% 100%, 34% 77%, 25% 65%, 0 47%, 100% 0); }
+.guess button:nth-child(4) { --shard: #D9C7A6; --deep: #7A5A2E; --clip: polygon(83% 100%, 14% 73%, 0 47%, 23% 24%, 21% 0, 79% 41%, 100% 30%); }
 .guess button:hover { transform: translateY(-2px); }
 .guess button:active { transform: translateY(1px); }
 .guess button:focus-visible { outline: none; }
@@ -4401,7 +4399,6 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     const light = url(parts), dark = url(darkParts);
     const tiles = document.querySelector(".terrazzo-tiles"), floors = Array.prototype.slice.call(document.querySelectorAll(".floor-tiles"));
     floors.forEach(function (f) { f.style.backgroundImage = dark; });
-    Array.prototype.forEach.call(document.querySelectorAll(".guess"), function (g) { g.style.setProperty("--chips", dark); });
     // Phone: the lighter chips behind the story; wide screens: the darker ones
     const pick = function () { tiles.style.backgroundImage = wideMQ.matches ? dark : light; };
     pick();
