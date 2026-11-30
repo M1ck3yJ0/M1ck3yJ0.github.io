@@ -93,25 +93,46 @@ Colors live only in the page's CSS, as variables named by role.
 
 ## Review on real devices
 
-Guideline misses and checks left from the build, for step 17. Tick each off here when done.
+Checks left for step 17, by device. Everything here was tested only in Chromium, by script or screenshot. Tick each off here when done.
 
-- Card length: no limit.
-- Type: card heights, line breaks and transition timings were tuned on Newsreader; recheck them on a real phone with the new type. Only Caladea has been rendered so far: check real Cambria on a computer with Office, and the Uncial Antiqua title on a large monitor (it breaks onto two lines, "Far from / Full Circle", at every width). Some chart titles were regular weight before and are now Fira Sans bold: check none crowds a label, on a phone especially.
-- Type on wide screens: the ring explorer's key renders about 11.5 px; chart text is set once at load, so it doesn't adjust when the window is resized. Past 1440 px the type grows at half the layout's rate (cards about 23 px at 1920 x 1080, 28 px at 2560 x 1440): check on a large monitor whether it should grow faster.
-- Waterfall explorer: the axis is the same length for every country, so Romania, which has no highlights, shows an empty label band above its bars.
-- Transitions: tune each beat on a real phone; check fast flings and scrolling back through each burst. On a phone the reveal runs 1.9 s and both levers 1.9 s (about 2.9 s on wide screens): try both at a normal scroll speed, and whether a chart's first card starting at 75% visible is too early. The explorers run 3.4 s and 2.6 s on wide screens; the game's ripple about 1.3 s. The history line draws in 0.9 s and its turn into the waterfall takes about 0.9 s on a phone. Time the game's solves and try its knob on a real phone. Retime after the restructure. Use less's card runs about 2.8 s on a phone (about 4.2 s on wide screens), its shards flying over its card's text on wide screens.
-- Game: its title is an invitation, not a takeaway. Keep or trim.
-- November 24 changes, on a real phone: ZIN's longer title, the 2008 to 2010 card's length, and Ireland's two rings (the closed one is much smaller, by design: check it doesn't read as a mistake). The break's band, tested in Chromium only: the gap before it, the guess's buttons (four in a row on wide screens), and the ring coming back for the reveal.
-- Terrazzo: on a 1280 px laptop the clear side margins are about 135 px, and on windows just over 800 px almost nothing; on a phone the floor's card fills the width, so the floor shows only below it; from 560 to 799 px wide the floor band is a 560 px column. Check its scrolling on a real phone. Keep flecks very faint behind plotted data. Check the darker chips' margins on a large monitor, where they are widest, and that the floor band reads as a floor on a real phone.
-- Notes: tested in Chromium only. On a real iPhone, try a section's notes link, its back link and the browser's back and forward, and a "(Method)" link inside the notes and back, and check the reader lands where they left with each section closed again.
-- Explorers: each plays when opened and resets when closed, tested in Chromium only, its start and length checked by script, not by eye. On a real phone, open each, check the play starts in view, and try each explorer's notes link and back link from inside it opened (the waterfall explorer's checked by script). On wide screens the closed summaries are 640 px wide, narrower than the opened explorer below them: check it reads as one block.
+**A real phone (iPhone Safari first, then Android Chrome)**
+- Type: card heights and line breaks in Caladea; the chart titles in Fira Sans bold don't crowd a label.
+- Timing: tune each beat at a normal scroll speed, then try fast flings and scrolling back through each burst. On a phone: the reveal 1.9 s, use less's card 2.8 s, both levers 1.3 s, the history line 0.9 s and its turn into the waterfall 0.9 s, the explorers 2.2 s and 1.7 s, the game's ripple 1.3 s.
+- The opening: the gap before the cold open's band, the guess's chips and their tap, and the ring coming back for the reveal.
+- Use less's band and card: the ring leaving with the reveal and returning after the band, scrolling down and back; the card's start.
+- The questions screen: the hold's length and the questions' pace at a normal scroll.
+- The white bands: whether they feel bare; the gap after the waterfall and the move into ZIN.
+- Section ends: each chart and its last card scroll away together; the fade on ZIN and IKEA's kitchens reads as deliberate.
+- Lengths: ZIN's title and the 2008 to 2010 card.
+- Ireland's two rings: the closed one, much smaller by design, doesn't read as a mistake.
+- Terrazzo: its scrolling, and the floor band reading as a floor (it shows only below its card).
+- Popups: open several mid-scroll (the bottom sheet over a pinned chart), close by tap and by swipe-back, and check the ring and the cards don't move. On iOS Safari, light dismiss and focus return.
+- Chart tips: tap steps on the pinned waterfall between cards; a tap never starts a scroll jump and a scroll closes it. On iOS Safari, taps reach the buttons through the pinned chart. The ribbon's thin metal ores bar and its ribbon are easy enough to tap; the ring's tip, under the ring, doesn't hide what a reader wants to compare it with.
+- Notes, on an iPhone: a section's notes link, its back link, the browser's back and forward, and a "(Method)" link inside the notes and back; the reader lands where they left, each section closed again.
+- Explorers: open each and check the play starts in view; try each explorer's notes link and back link from inside it.
+- Game: time its solves and try the knob.
 
-- Popups (November 26), tested in Chromium only: on a real phone, open several mid-scroll (the bottom sheet over a pinned chart), close by tap and by swipe-back, and check the ring and the cards don't move; on iOS Safari, check light dismiss and focus return. On desktop Safari and Firefox, check hover opens and closes each popup and a click keeps it open. The popup count is 25, against an aim of 15 to 20.
-- Section ends (November 26): on a real phone, check each chart and last card scroll away together, and that the fade on ZIN and IKEA's kitchens reads as deliberate.
-- The questions screen and the full-screen bands, on a real phone and a large monitor: the hold's length, the questions' pace at a normal scroll, the vignette's weight, and whether the bands feel bare.
-- Use less's band and merged card (November 28), tested in Chromium only: on a real phone, the ring leaving with the reveal and coming back after the band (scrolling down and back), the card's start, and the beat's speed at a normal scroll; on wide screens, whether the shards flying over the card's longer text distract.
-- The band (`#sec-choice`) after the waterfall: check the gap and the move into ZIN on a real phone.
-- Chart tips (November 28; the ring's and the ribbon's the same day), tested in Chromium only, by script: on a real phone, tap steps on the pinned waterfall between cards, check a tap never starts a scroll jump and a scroll closes it; on iOS Safari, check taps reach the buttons through the pinned chart. On desktop Safari and Firefox, hover and keyboard. On a phone, check the ribbon's thin metal ores bar and its ribbon are easy enough to tap, and that the ring's tip, placed under the ring, doesn't hide what a reader wants to compare it with. `check_numbers.py` doesn't open tips yet, so their figures skip the number check.
+**A laptop (about 1280 px), in Safari and Firefox**
+- Popups: hover opens and closes each; a click keeps it open.
+- Chart tips: hover and keyboard.
+- Timing: a chart's first card starting at 75% visible, too early or not. On wide screens: the reveal 2.9 s, use less's card 4.2 s, both levers 2.0 s, the explorers 3.4 s and 2.6 s.
+- Use less's shards flying over its card's text: distracting or not.
+- Terrazzo: the clear side margins, about 135 px at 1280 px and almost none just over 800 px.
+- Explorers: each closed summary (640 px) reads as one block with the opened explorer below it (about 1,040 px).
+
+**A computer with Office**
+- Real Cambria: card heights and line breaks hold as in Caladea.
+
+**A large monitor (1920 px and up)**
+- Type: past 1440 px it grows at half the layout's rate (cards about 23 px at 1920 x 1080, 28 px at 2560 x 1440); should it grow faster? The ring explorer's key is about 11.5 px at 1280 px.
+- Resizing: chart text is set once at load, so it doesn't follow a resized window.
+- The cover's Uncial Antiqua title (one line on wide screens, two on a phone).
+- Terrazzo: the darker chips' margins, widest here; the questions screen's hold and its vignette's weight.
+
+**Decisions, no device needed**
+- The game's title, "Your turn: bring your C-game!", is an invitation, not a takeaway: keep or trim.
+- Popups: 27, against an aim of 15 to 20.
+- Romania, with no highlights, shows an empty label band above its bars in the waterfall explorer, since the axis is the same for every country.
 
 ## Ruled out
 
