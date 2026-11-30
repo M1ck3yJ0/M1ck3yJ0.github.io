@@ -1967,7 +1967,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   document.addEventListener("pointerdown", function (e) {
     if (tipOwner && !tipOwner.box.contains(e.target)) tipHide();
   }, true);
-  const sgn1 = function (v) {                      // a change in points, signed, one decimal
+  const sgn1 = function (v) {                      // a change in the rate, signed, one decimal
     const s = fmt1(Math.abs(v));
     return s === "0.0" ? "0.0" : (v > 0 ? "+" : "−") + s;
   };
@@ -2293,7 +2293,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   }
 
   /* Tips: on the line card, each year's circularity rate (Eurostat's estimates in a foot line), over a slot centered on its point; once
-     the bars come, each step's: the rate in each of its two years, the net change in points, then
+     the bars come, each step's: the rate in each of its two years, the net change in the rate, then
      what each lever did to it, the blue bar's with how much more or less material was used. Shared with the waterfall explorer. */
   function stepTip(d, x0, sw, y, yrs, from, to, lessPct) {
     const used = lessPct == null || isNaN(lessPct) ? (d.c >= 0 ? "Used less" : "Used more")
@@ -2301,9 +2301,10 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     const c = tipCard(yrs[0] + " to " + yrs[1] + (d.est ? ", Eurostat's estimate" : ""), [
       ["", yrs[0], fmt1(from) + "% circularity rate"],
       ["", yrs[1], fmt1(to) + "% circularity rate"],
-      ["", "Net change", sgn1(+fmt1(to) - +fmt1(from)) + " points"],
-      ["used", used, sgn1(d.c) + " points"],
-      ["back", d.r >= 0 ? "Recycled more" : "Recycled less", sgn1(d.r) + " points"]]);
+      ["head", "Change in rate", ""],
+      ["", "Net", sgn1(+fmt1(to) - +fmt1(from))],
+      ["used", used, sgn1(d.c)],
+      ["back", d.r >= 0 ? "Recycled more" : "Recycled less", sgn1(d.r)]]);
     c.x = x0; c.w = sw; c.y = 56; c.h = 286;
     c.ax = x0 + sw / 2;
     c.ay = [y(Math.max(d.start, d.mid, d.end)), y(Math.min(d.start, d.mid, d.end))];

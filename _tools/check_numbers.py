@@ -281,6 +281,10 @@ async def read_page():
                 if t["differs"]:
                     errors.append(f"{where} {k + 1}: the tip shows {t['d'][0]!r}, its label {t['d'][1]!r}")
                 text = t["label"].replace(": ", " ")       # each row's label stays in its value's clause
+                head, rate = text.split(". Change in rate. ", 1) if ". Change in rate. " in text else (text, "")
+                if rate:                                    # the head names the unit of the bare values below it
+                    rate = re.sub(r"([+\-\u2212]\d+(?:\.\d+)?)(?=\.(?: |$))", r"\1 points", rate)
+                    text = head + ". " + rate
                 places.append((sec, f"{where} {k + 1}", text, text, code))
 
         await page.goto(url)
