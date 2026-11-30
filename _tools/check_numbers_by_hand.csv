@@ -1,19 +1,19 @@
 section,figure,near,row,f,reason
 head,24%,,headline.target,,The EU's target
 sec-ring,24%,,headline.target,,The EU's target
-sec-hero,2%,climb,headline.pace_needed_per_year_from_2024,,The pace needed each year to reach 24% by 2030 from 2024's rate
+sec-intro,2 percentage points,climb,headline.pace_needed_per_year_from_2024,,The pace needed each year to reach 24% by 2030 from 2024's rate
 sec-buried,25%,,,,"The guess's options, not figures"
 sec-buried,50%,,,,"The guess's options, not figures"
 sec-buried,75%,,,,"The guess's options, not figures"
-sec-ring,31%,back,headline.waste_back_per_material_consumed,,The waste that comes back as a share of material consumed
+sec-intro,31%,treats,headline.waste_back_per_material_consumed,,The waste that comes back as a share of material consumed
 sec-ring,90%,2050,,F46,The EEA's 90% recycled by 2050
-sec-ring,15%,modeled,,F11,The EEA's scenario: 15% less material
-sec-ring,22%,reached,,F11,The EEA's scenario reaches about 22% by 2030
+sec-ring-less,15%,15% less material,,F11,The EEA's scenario: 15% less material
+sec-ring-less,22%,only take,,F11,The EEA's scenario reaches about 22% by 2030
 sec-zin,"45,000 tons",,,,"The chart's axis, from 0 to 45,000, not a figure"
 sec-zin,40 years,,,F134,"WTC towers 1 and 2, built 1972 and 1976, dismantling from 2019"
 sec-zin,13%,,,F67,"My calculation: 11.4/88.6 = 12.9%, rounded up, the share of the extra rubble that must be recycled"
 sec-zin,80%,rubble,,F74,"Nearly 80%: 79.7% of W121 recycled, 2022"
-notes-zin,12.9%,,,F67,"My calculation: 11.4/88.6"
+notes-zin,12.9%,,,F67,My calculation: 11.4/88.6
 game,90%,,,F46,The EEA's 90% recycled by 2050
 explore-ring,14%,biggest,headline.step_2008_2010_use_change,,"The EU's biggest two-year fall, 2008 to 2010, in every country's card"
 explore-ring,31%,EU's,ceilings.EU.waste_treated_per_consumption_pct,,"The EU's waste treated per tonne consumed, in every country's card"
@@ -64,8 +64,8 @@ notes-ring,15%,,,F11,EEA 2023's combined scenario: 15% less material than in 202
 notes-ring,22%,,,F11,EEA 2023's combined scenario lifts the rate to about 22% by 2030
 notes-ring,23.4%,,,F11,"The EEA's doubling of 2020's rate, the scenario's aim"
 notes-ring,90%,,,F11,EEA 2023: recycling 90% of all waste nearly meets the target by 2050
-notes-ring,37%,plastic,,F62,"JRC: median sorting yields at EU plants, 37% (PS) to 85% (PET, HDPE)"
-notes-ring,85%,plastic,,F62,"JRC: median sorting yields at EU plants, 37% (PS) to 85% (PET, HDPE)"
+notes-ring,37%,sorting,,F62,"JRC: median sorting yields at EU plants, 37% (PS) to 85% (PET, HDPE)"
+notes-ring,85%,sorting,,F62,"JRC: median sorting yields at EU plants, 37% (PS) to 85% (PET, HDPE)"
 notes-ring,66%,reprocessing,,F62,"JRC: median recycling-plant yields, 66% (PP, PS) to 88% (HDPE)"
 notes-ring,88%,reprocessing,,F62,"JRC: median recycling-plant yields, 66% (PP, PS) to 88% (HDPE)"
 notes-ring,3%,concrete,,F73,JRC survey: 0 to 3% of recycled aggregate sold for concrete
@@ -82,7 +82,6 @@ notes-closer,2026,February,,F106,Ireland's strategy published February 2026
 notes-closer,37.7%,,headline.ireland_less_for_own_target_70pct_recycled,,Ireland's cut to reach 12% at 70% recycled
 sec-closer,11%,,headline.ireland_ceiling_k05,,Ireland's rate with every tonne recycled
 notes-closer,12%,,headline.ireland_own_target_2030,,Ireland's own goal for 2030
-sec-hero,2026,Eurostat data,,,"The byline's data date, from the data file's data_as_of"
 sec-waterfall,6 million,,,F107,"EU: 6.2 million fewer people in work, 2008 to 2010 (lfsa_egan2)"
 sec-waterfall,1.7 million,,,F107,"EU: 1.7 million fewer in construction, 2008 to 2010 (lfsa_egan2)"
 notes-waterfall,15,aged,,F107,The ages of the employment count (15 to 64)
@@ -128,19 +127,19 @@ notes-closer,35 Mt,,,F120,Premature disposal's waste a year (SWD(2023) 59)
 notes-closer,"48,000",,,F122,"Ireland's homes vacant in both 2016 and 2022 (Census 2022, final)"
 notes-closer,"23,072",,,F122,"Ireland's homes vacant in 2011, 2016 and 2022"
 notes-closer,530,,,F121,"Grand Parc, Bordeaux: homes transformed"
-sec-hero,2%,Ireland,,F99,"Ireland's rate, 2022 (2.1%, ceilings_2022.csv rate_pct)"
+sec-open,2%,Ireland,,F99,"Ireland's rate, 2022 (2.1%, ceilings_2022.csv rate_pct)"
 notes-zin,0.129 times,,,F67,"My calculation: 11.4/88.6, the bar for extra recycled rubble against extra new material"
 notes-zin,"22,000 tons",,,F67,"My calculation: 0.129 times 171,000 tonnes (examples.zin.structure_kept)"
 sec-closer,"20,000",homes,,F122,"Census: 23,072 homes vacant in all three censuses, 2011, 2016 and 2022"
 notes-closer,92%,biomass,,F132,"Share of biomass the costliest-per-tonne route takes at 70% recycled, half-tonne replacement (two_levers logic)"
 notes-ring,"1,971 million tons",,,F74,"EU waste treated, 2022 (env_wastrt TRT, TOTAL)"
 notes-ring,68.2%,,headline.treated_soil_rubble_rock_share,,"Soil, rock, rubble and dredged spoil in treated waste"
-notes-ring,27.4%,mineral,,F74,"Other mineral waste (W12B) in treated waste (env_wastrt; my calculation)"
+notes-ring,27.4%,mineral,,F74,Other mineral waste (W12B) in treated waste (env_wastrt; my calculation)
 notes-ring,23.5%,soils,,F74,Soils (W126) in treated waste (env_wastrt; my calculation)
 notes-ring,14.3%,demolition,,F74,Construction and demolition mineral waste (W121) in treated waste (env_wastrt; my calculation)
 notes-ring,2.9%,dredged,,F74,Dredging spoils (W127) in treated waste (env_wastrt; my calculation)
-notes-ring,6.9%,ash,,F74,"Combustion wastes (W124) and mineral waste from waste treatment (W128_13) in treated waste"
-notes-ring,8.8%,household,,F74,"Household and similar (W101) and sorting residues (W103) in treated waste"
+notes-ring,6.9%,ash,,F74,Combustion wastes (W124) and mineral waste from waste treatment (W128_13) in treated waste
+notes-ring,8.8%,household,,F74,Household and similar (W101) and sorting residues (W103) in treated waste
 notes-ring,5.1%,wood,,F74,"Wood, paper, glass and plastic (W075, W072, W071, W074) in treated waste"
 notes-ring,3.9%,metal,,F74,"Metal wastes (W061, W062, W063) in treated waste"
 notes-ring,3.6%,food,,F74,"Food, plant waste and manure (W091, W092, W093) in treated waste"
@@ -153,8 +152,26 @@ notes-ring,87.6%,mining,,F74,Mining and quarrying's share of W12B generated (env
 notes-ring,41.1%,,,F57,Share of treated waste recycled (env_wastrt)
 notes-ring,50.4%,landfill,,F74,"Landfilled (D1, D5, D12) over treated less recycled"
 notes-ring,24.4%,backfilled,headline.not_recycled_backfilled_share,,Backfilled over treated less recycled
-notes-ring,13.7%,disposal,,F74,"Other disposal (D2 to D4, D6, D7) over treated less recycled"
+notes-ring,13.7%,underground,,F74,"Other disposal (D2 to D4, D6, D7) over treated less recycled"
 notes-ring,10.8%,energy,,F74,Energy recovery over treated less recycled
 notes-ring,0.7%,burned,,F74,Incineration without energy recovery over treated less recycled
 notes-ring,83.0%,rubble,,F74,"Soil, rock, rubble and dredged spoil's share of landfilled plus backfilled"
-notes-ring,2018,handbook,,F133,"Eurostat's material flow accounts handbook, 2018 edition"
+sec-intro,24%,,headline.target,,The EU's target
+sec-ring-less,24%,,headline.target,,The EU's target
+notes-closer,24%,,headline.target,,The EU's target
+game,24%,,headline.target,,The EU's target
+notes-method,"1,000 kg",metric,,,"A metric ton is 1,000 kg"
+notes-ring,27,EU's 27,headline.eu_countries,,The EU's member states
+notes-ring,70%,other eight,two_levers.k05.70.recycled_share_pct,,The recycling share the countries are tested at
+notes-waterfall,1.6%,net,headline.waterfall_using_less_2004_2024,,"Net change in rate from using less, 2004 to 2024"
+notes-zin,"20,000 tons",ZIN,examples.zin.fig14_upfront_structure,,"ZIN's structure, Figure 14"
+notes-closer,10.5%,no new material,headline.ireland_ceiling_k0,,"Ireland's rate with all treated waste recycled, replacing none"
+notes-closer,10.9%,half a new ton,headline.ireland_ceiling_k05,,"Ireland's rate with all treated waste recycled, replacing half"
+notes-closer,11.5%,a whole new ton,headline.ireland_ceiling_k1,,"Ireland's rate with all treated waste recycled, replacing a whole ton"
+sec-waterfall,14%,used,headline.step_2008_2010_use_change,,The EU's biggest two-year fall in material used
+explore-waterfall DK,7.5%,circularity rate,trend_steps.DK.2018.2020.rate_to_pct,,"Denmark's rate, 2020"
+notes-method,0.13 t,line at,headline.threshold_recycled_per_tonne_today,,"Recycled material per ton of new material, 2022"
+notes-ring,25.8%,no new material,trend.EU.2014.ceiling_k0_pct,,"Highest rate with all treated waste recycled, 2010 to 2022, replacing none"
+notes-ring,30.9%,a whole new ton,trend.EU.2014.ceiling_k1_pct,,"Highest rate with all treated waste recycled, 2010 to 2022, replacing a whole ton"
+notes-zin,13%,rounds up,,,"headline.threshold_recycled_per_tonne_today (0.129 t per t) as a share, rounded up"
+sec-hero,2026,November,,,The byline's launch date
