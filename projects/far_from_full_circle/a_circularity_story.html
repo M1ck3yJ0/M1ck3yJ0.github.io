@@ -412,6 +412,7 @@ main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
 .key { fill: var(--ink-2); font-size: calc(13px * var(--cf, 1)); }
 .lab { fill: var(--ink-2); font-size: calc(13.5px * var(--cf, 1)); }
 .lab-num { fill: var(--ink); font-size: calc(21px * var(--cf, 1)); font-weight: 700; }
+.lab-num-s { fill: var(--ink); font-size: calc(20px * var(--cf, 1)); font-weight: 700; }
 .lab-strong { fill: var(--ink); font-size: calc(15px * var(--cf, 1)); font-weight: 700; }
 .lab-title { fill: var(--ink); font-size: calc(15px * var(--cf, 1)); font-weight: 700; }
 .lab-white { fill: #fff; }
@@ -2841,7 +2842,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     const labs = [L.append("g"), L.append("g")];   // each follows its pan
     label(labs[0], 0, ILAB, [["2017", "lab-strong"]], "middle");
     label(labs[1], 0, ILAB, [["2024", "lab-strong"]], "middle");
-    const less = label(labs[1], 0, ILAB + 25, [[Math.round(IKEA.food_waste_cut_fy24) + "% less", "lab-num"],
+    const less = label(labs[1], 0, ILAB + 25, [[Math.round(IKEA.food_waste_cut_fy24) + "% less waste", "lab-num-s"],
       ["per meal served", "lab", "1.35em"]], "middle");
     label(L, CX, 394, [["Source: Ingka Group, annual reports FY22 and FY24", "lab-src"]], "middle");
     IK = { pans: pans, labs: labs, beam: beam, less: less };
@@ -3976,9 +3977,10 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       H.append("path").attr("d", head(tx, ty, tx - c2[0], ty - c2[1]));
     };
     const tx = kx + 13, ty = ky + 4;               // just short of the knob
-    label(H, kx + 82, ky - 34, [["Drag the knob", "hint"], ["to recycle more", "hint"]]);
-    curl([[kx + 100, ky - 6], [kx + 98, ky + 10, kx + 78, ky + 16, kx + 66, ky + 8], [kx + 54, ky + 1, kx + 62, ky - 10, kx + 70, ky - 3],
-          [kx + 78, ky + 4, kx + 52, ky + 14, tx, ty]], tx, ty);
+    const dy = 22;                                   // the note and its curl, lowered clear of the arc
+    label(H, Math.max(kx + 82, CX + 100), ky - 34 + dy, [["Drag the knob", "hint"], ["to recycle more", "hint"]]);
+    curl([[kx + 100, ky - 6 + dy], [kx + 98, ky + 10 + dy, kx + 78, ky + 16 + dy, kx + 66, ky + 8 + dy], [kx + 54, ky + 1 + dy, kx + 62, ky - 10 + dy, kx + 70, ky - 3 + dy],
+          [kx + 78, ky + 4 + dy, kx + 52, ky + 14, tx, ty]], tx, ty);
     const hy = -26;                                  // the hint, raised toward the ring
     label(H, 14, 348 + hy, [["Tap a material", "hint"], ["to use less", "hint"]]);
     const tb = H.selectAll("text").filter(function () { return this.textContent.indexOf("Tap") === 0; }).node().getBBox();
