@@ -3963,7 +3963,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   /* The first beat: curly arrows on the chart to the knob and the keys, beside the intro. The first
      move hides them and the intro, and shows the numbers, keeping the chart where it was on screen. */
   function gmHints() {
-    const H = d3.select(GM_FIG).select("svg g.hints");
+    let H = d3.select(GM_FIG).select("svg g.hints");
     H.selectAll("*").remove();
     const a = RATE / TARGET * TAU, kx = CX + R0 * Math.sin(a), ky = CY - R0 * Math.cos(a);
     const head = function (x, y, dx, dy) {          // an open arrowhead at (x, y), pointing along (dx, dy)
@@ -3977,10 +3977,12 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
       H.append("path").attr("d", head(tx, ty, tx - c2[0], ty - c2[1]));
     };
     const tx = kx + 13, ty = ky + 4;               // just short of the knob
-    const dy = 22;                                   // the note and its curl, lowered clear of the arc
-    label(H, Math.max(kx + 82, CX + 100), ky - 34 + dy, [["Drag the knob", "hint"], ["to recycle more", "hint"]]);
-    curl([[kx + 100, ky - 6 + dy], [kx + 98, ky + 10 + dy, kx + 78, ky + 16 + dy, kx + 66, ky + 8 + dy], [kx + 54, ky + 1 + dy, kx + 62, ky - 10 + dy, kx + 70, ky - 3 + dy],
-          [kx + 78, ky + 4 + dy, kx + 52, ky + 14, tx, ty]], tx, ty);
+    label(H, Math.max(kx + 82, CX + 100), ky - 12, [["Drag the knob", "hint"], ["to recycle more", "hint"]]);   // clear of the arc
+    const H0 = H;
+    H = H0.append("g").attr("transform", "rotate(6," + tx + "," + ty + ")");   // the curl, tilted down about its tip
+    curl([[kx + 100, ky - 6], [kx + 98, ky + 10, kx + 78, ky + 16, kx + 66, ky + 8], [kx + 54, ky + 1, kx + 62, ky - 10, kx + 70, ky - 3],
+          [kx + 78, ky + 4, kx + 52, ky + 14, tx, ty]], tx, ty);
+    H = H0;
     const hy = -26;                                  // the hint, raised toward the ring
     label(H, 14, 348 + hy, [["Tap a material", "hint"], ["to use less", "hint"]]);
     const tb = H.selectAll("text").filter(function () { return this.textContent.indexOf("Tap") === 0; }).node().getBBox();
