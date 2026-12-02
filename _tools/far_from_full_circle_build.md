@@ -1,6 +1,6 @@
 # Far from Full Circle: build reference
 
-How the built page works, for chats that change a component. The code is the source of truth for sizes, colors, timings, label placement and every word on the page; this file records the intent and rules behind it. What each chart means and what is left to do live in the brief (`posts/far-from-full-circle-brief.md` in the claude.ai project); what is left to review on real devices, and what was ruled out, close this file.
+How the built page works, for chats that change a component. The code is the source of truth for sizes, colors, timings, label placement and every word on the page; this file records the intent and rules behind it. The finding, the figures' homes, the wording rules and what is left to do live in the brief (`posts/far-from-full-circle-brief.md` in the claude.ai project); what was ruled out closes this file.
 
 ## Stack
 
@@ -90,17 +90,6 @@ Colors live only in the page's CSS, as variables named by role.
 - `check_numbers.py` is the final number check, one command against the analysis repo's tables. It renders the page and reads every figure a reader can see, collapsed notes, chart labels and every chart tip (each opened) in every card's state, both explorers for every country and two game routes included, and matches each to one named row by its section, unit and nearby words as well as its value. It prints only problems: figures with no row and no entry, ambiguous matches, rounding that disagrees with the nearest row, a rounded match sharing no word with its paragraph, and by-hand entries no longer used. `check_numbers_by_hand.csv` holds what the tables can't settle, keyed on section and figure (with an optional word in the clause): a row chosen among several, or a figure checked by hand, with its F number and reason. Each section's rows are set in its `SCOPES`, by section id: a new section needs a line there. A tip's "Change in rate" head gives the bare values under it their unit. Keep section ids, cards' `data-state`, the explorers' selects and `FFC.show` and `FFC.game` stable, since the check finds the page's parts by them, not by its words.
 - Only `check_numbers.py` steps through the explorers' countries and plays the game, and only for their words and numbers: render each separately when its charts change (the game through `FFC.game`, the ring's states through `FFC.draw.ring`). Check transitions separately.
 - If the weight shares, the replacement, or the EU's 2022 circular use or consumption change, rerun `make_shards.py` (`--check` re-measures) and check all five discs by eye (full, the reveal's, use less's and both levers' last; its `rec` disc isn't drawn). After any change to `make_heaps.py`, check its printout (42.2% exactly) and `--preview`.
-
-## Review on real devices
-
-Every device check for step 17 passed on November 30: a real phone, a laptop in Safari and Firefox, a computer with Office and a large monitor. Left:
-
-**On a real phone**
-- The questions screen, unpinned on November 30 (tested in Chromium only): the fade starts in view at a normal scroll, and its 350 ms pace.
-
-**Decisions, no device needed**
-- Popups: 27, against an aim of 15 to 20.
-- Romania, with no highlights, shows an empty label band above its bars in the waterfall explorer, since the axis is the same for every country.
 
 ## Ruled out
 
