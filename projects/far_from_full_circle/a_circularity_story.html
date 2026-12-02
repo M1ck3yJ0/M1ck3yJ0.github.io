@@ -723,6 +723,27 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
             mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   }
 }
+/* Phone pacing: text and charts on white, edge to edge, softened 16 px past each edge; the terrazzo
+   shows only in the gaps. A beat gap is five paragraph gaps; a section gap, before a heading, is
+   larger and carries the darker chips. */
+.gap-tiles { display: none; }
+@media (max-width: 799px) {
+  :root { --gap-beat: 76px; --gap-sec: 120px; }
+  .terrazzo { -webkit-mask-image: none; mask-image: none; }
+  .cover, .break:not(.break-q), .closer, .burst {
+    background: #fff;
+    border-image: linear-gradient(transparent, #fff 16px, #fff calc(100% - 16px), transparent) fill 0 / 0 / 16px 100vw;
+  }
+  .cover, .break, .burst, .closer { margin: 0 0 var(--gap-beat); }
+  #sec-zin, #sec-ikea, #sec-closer { margin-top: var(--gap-sec); }
+  .gap-tiles { display: block; position: absolute; top: calc(-1 * var(--gap-sec)); bottom: auto; left: 50%; right: auto;
+    width: 100vw; height: var(--gap-sec); transform: translateX(-50%); opacity: .6;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+  .gap-tiles::after { display: none; }
+  .game .gap-tiles { top: 0; height: calc(var(--fade) + 40px + var(--clear)); }
+  .game .gap-tiles + .gap-tiles { top: auto; bottom: 0; }
+}
 /* Wide screens: sizes scaled by --t, after the rules they override */
 @media (min-width: 800px) {
   .card { padding: calc(18 * var(--t)) calc(20 * var(--t)) calc(20 * var(--t)); }
@@ -918,6 +939,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   </section>
 
   <section class="burst" data-chart="zin" id="sec-zin">
+    <div class="floor-tiles gap-tiles" aria-hidden="true"></div>
     <h2 class="sec-title sec-title-m">Progress, using less, and a skewed&nbsp;measure</h2>
     <div class="pin">
       <figure class="chart" id="zin">
@@ -946,6 +968,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   </section>
 
   <section class="burst" data-chart="ikea" id="sec-ikea">
+    <div class="floor-tiles gap-tiles" aria-hidden="true"></div>
     <h2 class="sec-title sec-title-m">(Not) going&nbsp;without</h2>
     <div class="pin">
       <figure class="chart" id="ikea">
@@ -966,6 +989,8 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   </section>
 
   <section class="explorer game is-fresh" id="game">
+    <div class="floor-tiles gap-tiles" aria-hidden="true"></div>
+    <div class="floor-tiles gap-tiles" aria-hidden="true"></div>
     <div class="floor-tiles game-tiles" aria-hidden="true"></div>
     <div class="game-box">
       <div class="game-l">
@@ -1059,6 +1084,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   </section>
 
   <section class="closer" id="sec-closer">
+    <div class="floor-tiles gap-tiles" aria-hidden="true"></div>
     <div class="closer-text">
       <h2 class="sec-title">A better circularity measure</h2>
       <p>We started this journey with the EU's 24% target reading like a recycling goal. And we've seen that in practice it's a goal to use less new material. Recycling alone gets us there only if the EU recycles almost all waste, and it replaces new material. Short of that, using much less new material is the only way through.</p>
@@ -4285,7 +4311,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     // Wide screens: each card centered on screen STRETCH px after the one before it is almost clear
     // Phone: each pin ends GAP px below its last card in its place, so the chart and that card leave
     // together, uncovered; a last card too tall for that covers the chart, which fades out before it moves (fade)
-    const GAP = 48;
+    const GAP = 0;
     const space = function () {
       const wide = wideMQ.matches, half = view() / 2;
       BURSTS.forEach(function (b) {
