@@ -723,23 +723,28 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
             mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   }
 }
-/* Phone pacing: text and charts on white, edge to edge, softened 16 px past each edge; the terrazzo
-   shows only in the gaps. A beat gap is five paragraph gaps; a section gap, before a heading, is
-   larger and carries the darker chips. */
+/* Phone pacing: text on white, edge to edge, softened 16 px past each edge; behind the chart
+   sections a faint terrazzo, the chart itself on white; the full terrazzo in the gaps between. A
+   section gap, before a heading, is larger and carries the darker chips. */
 .gap-tiles { display: none; }
 @media (max-width: 799px) {
-  :root { --gap-beat: 76px; --gap-sec: 120px; }
+  :root { --gap-beat: clamp(140px, 22svh, 200px); --gap-sec: clamp(220px, 34svh, 300px); }
   .terrazzo { -webkit-mask-image: none; mask-image: none; }
-  .cover, .break:not(.break-q), .closer, .burst {
+  .cover, .break:not(.break-q), .closer, .pin .chart, .sec-title-m {
     background: #fff;
     border-image: linear-gradient(transparent, #fff 16px, #fff calc(100% - 16px), transparent) fill 0 / 0 / 16px 100vw;
   }
+  .burst {
+    border-image: linear-gradient(transparent, rgba(255,255,255,.72) 16px, rgba(255,255,255,.72) calc(100% - 16px), transparent) fill 0 / 0 / 16px 100vw;
+  }
   .cover, .break, .burst, .closer { margin: 0 0 var(--gap-beat); }
   #sec-zin, #sec-ikea, #sec-closer { margin-top: var(--gap-sec); }
+  .game { margin-top: var(--gap-beat); }
+  #sec-ribbon { margin-top: var(--gap-beat); }
   .gap-tiles { display: block; position: absolute; top: calc(-1 * var(--gap-sec)); bottom: auto; left: 50%; right: auto;
     width: 100vw; height: var(--gap-sec); transform: translateX(-50%); opacity: .6;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
   .gap-tiles::after { display: none; }
   .game .gap-tiles { top: 0; height: calc(var(--fade) + 40px + var(--clear)); }
   .game .gap-tiles + .gap-tiles { top: auto; bottom: 0; }
