@@ -1016,7 +1016,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
                 <circle class="swell" display="none"></circle>
                 <circle class="ripple" display="none"></circle>
                 <circle class="dot rate"></circle>
-                <circle class="knob-hit" r="22" tabindex="0" role="slider" aria-label="Waste recycled" aria-valuemin="41" aria-valuemax="100" aria-valuenow="41"></circle>
+                <circle class="knob-hit" r="22" tabindex="0" role="slider" aria-label="Waste recycled" aria-valuemin="42" aria-valuemax="100" aria-valuenow="42"></circle>
               </g>
               <g class="disc"><g class="mats"></g></g>
             </g>
@@ -4057,6 +4057,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   const gmKnob = GM_FIG.querySelector(".knob-hit");
   const GM_CHART = GM_FIG.querySelector("#game-chart");
   const GM_P0 = Math.round(GM_S0);                // the knob's first whole percent
+  gmKnob.setAttribute("aria-valuemin", GM_P0);
   const gmPct = function () { return gm.s <= GM_S0 ? GM_P0 : Math.round(gm.s); };
   const gmToPct = function (v) { v = Math.max(GM_P0, Math.min(100, Math.round(v))); return v <= GM_P0 ? GM_S0 : v; };
   function gmPctFor(total) {                       // the share whose arc ends nearest this point, in laps of the ring
