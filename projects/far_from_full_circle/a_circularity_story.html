@@ -2873,7 +2873,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
     const labs = [L.append("g"), L.append("g")];   // each follows its pan
     label(labs[0], 0, ILAB, [["2017", "lab-strong"]], "middle");
     label(labs[1], 0, ILAB, [["2024", "lab-strong"]], "middle");
-    const less = label(labs[1], 0, ILAB + 25, [[Math.round(IKEA.food_waste_cut_fy24) + "% less waste", "lab-num-s"],
+    const less = label(labs[1], 0, ILAB + 25, [[fmt1(IKEA.food_waste_cut_fy24) + "% less waste", "lab-num-s"],
       ["per meal served", "lab", "1.35em"]], "middle");
     label(L, CX, 394, [["Source: Ingka Group, annual reports FY22 and FY24", "lab-src"]], "middle");
     IK = { pans: pans, labs: labs, beam: beam, less: less };
