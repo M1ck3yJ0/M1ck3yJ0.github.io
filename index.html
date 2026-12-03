@@ -172,11 +172,12 @@
     .hero {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto auto;
+      justify-content: center;
       align-items: center;
+      column-gap: 6rem;
       padding: 8rem 4rem 4rem;
-      gap: 4rem;
-      max-width: 1050px;
+      max-width: 1200px;
       margin: 0 auto;
     }
     .hero-text { animation: fadeUp 0.8s ease both; }
@@ -606,6 +607,15 @@
     }
 
     /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        justify-content: stretch;
+        row-gap: 2.5rem;
+        padding: 7rem 2.5rem 3rem;
+      }
+      .hero-image { order: -1; }
+    }    
     @media (max-width: 768px) {
       nav { padding: 1rem 1.5rem; }
       .nav-links { display: none; }
@@ -616,7 +626,7 @@
         gap: 2.5rem;
       }
       .hero-image { order: -1; }
-      .headshot-frame { width: 220px; height: 270px; }
+      .headshot-frame { width: 180px; height: 220px; }
       section { padding: 3rem 1.5rem; }
       .portfolio-grid { grid-template-columns: 1fr; }
       .skills-2x2 { grid-template-columns: 1fr; }
@@ -657,7 +667,7 @@
   <div class="hero">
     <div class="hero-text">
       <h1 class="hero-name">Milcah<br>Mary<br>Joseph</h1>
-      <p class="hero-title">Data & Operations Analyst &nbsp;·&nbsp; Dublin, Ireland</p>
+      <p class="hero-title">Data, Operations & Sustainability Analyst</p>
       <p class="hero-summary">Turning complex, messy data into clear decisions.<br>Working at the intersection of analytics, operational improvement, and sustainability.</p>
 
       <div class="links-row">
