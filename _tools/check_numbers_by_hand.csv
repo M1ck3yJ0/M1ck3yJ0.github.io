@@ -190,3 +190,5 @@ sec-closer,74%,less,ceilings.IE.less_consumption_for_eu_target_70pct_recycled_pc
 sec-closer,74%,smaller,ceilings.IE.less_consumption_for_eu_target_70pct_recycled_pct,,Ireland's cut for 24% with 70% recycled
 notes-explore,24.2%,,ceilings.AT.rate_70pct_recycled_k05_pct,,Austria's rate at 70% recycled
 notes-method,0.14 t,line at,headline.threshold_recycled_per_tonne_today,,"Recycled material per ton of new material, 2024"
+explore-ring SE,17%,,ceilings.SE.rate_without_soil_rock_at_most_k05_pct,,"Sweden's rate with all its other waste recycled, at most"
+explore-waterfall EE,13.5 million tons,,,F69,"Waste rock in the Mäetaguse motocross hill, 2011 to 2013 (Estonian Environment Agency)"
