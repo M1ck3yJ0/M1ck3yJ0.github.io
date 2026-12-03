@@ -4154,7 +4154,7 @@ details[open] > summary .explore-toggle::after { content: "Close it \2191"; }
   (function methodCurve() {
     const C = DATA.cut_curve, svg = d3.select("#method-curve svg");
     if (!C || svg.empty()) return;
-    const X0 = 40, X1 = 386, Y0 = 272, Y1 = 140;
+    const X0 = 40, X1 = 380, Y0 = 272, Y1 = 140;   // X1 keeps the last tick's "100%" inside the chart
     const x = d3.scaleLinear([40, 100], [X0, X1]), y = d3.scaleLinear([0, 60], [Y0, Y1]);
     const g = svg.select("g.plot"), L = svg.select("g.labels");
     [0, 20, 40, 60].forEach(function (v) {
