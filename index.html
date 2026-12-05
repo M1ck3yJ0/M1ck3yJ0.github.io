@@ -467,7 +467,8 @@
 
     
     .card-thumb {
-      height: 320px;
+      aspect-ratio: 16 / 10;
+      max-height: 320px;
       background: transparent;
       position: relative;
       overflow: hidden;
@@ -628,6 +629,8 @@
       .hero-name span:nth-child(3) { text-align: right; }
       section { padding: 3rem 1.5rem; }
       .portfolio-grid { grid-template-columns: 1fr; }
+      .card-thumb { aspect-ratio: auto; }
+      .card-thumb img.static { position: relative; display: block; height: auto; max-height: 320px; }
       .skills-2x2 { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       footer { flex-direction: column; gap: 0.5rem; padding: 2rem 1.5rem; }
