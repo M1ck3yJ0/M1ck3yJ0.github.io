@@ -702,6 +702,13 @@
     .comic-panels img { display: block; width: 100%; height: auto; }
     .comic-blurb { margin-top: 1rem; font-size: 1rem; line-height: 1.7; max-width: 70ch; }
     .comic-blurb:empty { display: none; }
+    .comic-blurb p + p { margin-top: 0.75rem; }
+    @media (min-width: 601px) and (min-height: 501px) {
+      .comic-dialog:has(.comic-blurb:not(:empty)) {
+        width: min(1100px, calc(100vw - 2rem), calc((100vh - 14rem) * var(--ratio, 1.5) + 3rem));
+        width: min(1100px, calc(100vw - 2rem), calc((100dvh - 14rem) * var(--ratio, 1.5) + 3rem));
+      }
+    }
     @keyframes comicIn {
       from { opacity: 0; transform: translateY(12px) scale(0.98); }
       to   { opacity: 1; transform: none; }
@@ -1051,7 +1058,7 @@
           <img src="assets/planet_party_3.webp" width="1200" height="878" loading="lazy" alt="Pluto and Eris float alone, far from the party. Pluto looks down, dejected.">
           <img src="assets/planet_party_4.webp" width="1200" height="878" loading="lazy" alt="Ceres, holding a name tag that reads planet and asteroid, both crossed out, then dwarf planet, hands Pluto and Eris two blank tags: “Don’t use permanent marker.”">
         </div>
-        <p class="comic-blurb"><!-- Blurb goes here --></p>
+        <div class="comic-blurb"><!-- Blurb goes here --></div>
       </div>
     </dialog>
 
@@ -1062,7 +1069,12 @@
       </div>
       <div class="comic-dialog-body">
         <img class="comic-art" src="assets/cosmic_wedding.webp" width="1670" height="941" loading="lazy" alt="Two neutron stars, dressed as bride and groom, spiral into each other and toss a bouquet of heavy elements (silver, gold, europium, platinum and dysprosium) to a crowd of cheering planets.">
-        <p class="comic-blurb"><!-- Blurb goes here --></p>
+        <div class="comic-blurb">
+          <p>A cosmic wedding!</p>
+          <p>Did you know that many of the heavier elements on Earth, including gold, silver and platinum, are thought to be forged by the collision of neutron stars?</p>
+          <p>The Big Bang produced the three lightest elements (hydrogen, helium and a bit of lithium). Nuclear fusion within stars and their explosive endings produce many of our familiar building blocks (carbon, nitrogen, oxygen... all the way up to iron in massive stars). But many of the heavier elements have even more fascinating origins, from nuclear processes in aging stars and explosive supernovae to merging neutron stars and giant magnetar flares.</p>
+          <p>The theories are still pouring in and the origins of heavy elements remain a subject of scientific debate. We haven't gotten to the core of it yet (pun intended), but it sure makes for a nice celestial marriage.</p>
+        </div>
       </div>
     </dialog>
   </section>
