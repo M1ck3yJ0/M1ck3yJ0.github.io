@@ -643,6 +643,8 @@
       max-height: calc(100dvh - 2rem);
       overflow-y: auto;
       overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
       background: var(--paper);
       color: var(--ink);
       border: 1px solid var(--border);
@@ -694,7 +696,7 @@
     .comic-art { display: block; width: 100%; height: auto; border-radius: 8px; }
     .comic-panels { display: grid; gap: 0.75rem; }
     .comic-panels img { display: block; width: 100%; height: auto; border-radius: 8px; }
-    .comic-blurb { margin-top: 1rem; font-size: 1rem; line-height: 1.7; max-width: 70ch; }
+    .comic-blurb { max-width: 68ch; margin: 1.25rem auto 0.5rem; padding: 0 1rem; font-size: 1rem; line-height: 1.7; }
     .comic-blurb:empty { display: none; }
     .comic-blurb p + p { margin-top: 0.75rem; }
     @media (min-width: 601px) and (min-height: 501px) {
