@@ -692,19 +692,17 @@
     .comic-close svg { width: 18px; height: 18px; }
     .comic-dialog-body { padding: 0 1.5rem 1.5rem; }
     .comic-art { display: block; width: 100%; height: auto; border-radius: 8px; }
-    .comic-panels {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .comic-panels img { display: block; width: 100%; height: auto; }
+    .comic-panels { display: grid; gap: 0.75rem; }
+    .comic-panels img { display: block; width: 100%; height: auto; border-radius: 8px; }
     .comic-blurb { margin-top: 1rem; font-size: 1rem; line-height: 1.7; max-width: 70ch; }
     .comic-blurb:empty { display: none; }
     .comic-blurb p + p { margin-top: 0.75rem; }
     @media (min-width: 601px) and (min-height: 501px) {
-      .comic-dialog:has(.comic-blurb:not(:empty)) {
+      .comic-dialog.comic-strip {
+        width: min(900px, calc(100vw - 2rem), calc((100vh - 12rem) * var(--ratio, 1.5) + 3rem));
+        width: min(900px, calc(100vw - 2rem), calc((100dvh - 12rem) * var(--ratio, 1.5) + 3rem));
+      }
+      .comic-dialog:not(.comic-strip):has(.comic-blurb:not(:empty)) {
         width: min(1100px, calc(100vw - 2rem), calc((100vh - 14rem) * var(--ratio, 1.5) + 3rem));
         width: min(1100px, calc(100vw - 2rem), calc((100dvh - 14rem) * var(--ratio, 1.5) + 3rem));
       }
@@ -715,9 +713,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .comic-dialog[open] { animation: none; }
-    }
-    @media (max-width: 600px), (max-height: 500px) {
-      .comic-panels { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
       .comic-dialog {
@@ -1046,7 +1041,7 @@
 
     </div>
 
-    <dialog class="comic-dialog" id="comic-planet-party" aria-labelledby="comic-planet-party-title" style="--ratio: 1.367;">
+    <dialog class="comic-dialog comic-strip" id="comic-planet-party" aria-labelledby="comic-planet-party-title" style="--ratio: 1.367;">
       <div class="comic-dialog-head">
         <h3 class="comic-dialog-title" id="comic-planet-party-title">Planet Party</h3>
         <button type="button" class="comic-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
