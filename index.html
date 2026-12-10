@@ -575,6 +575,154 @@
       justify-content: space-between;
       margin-top: auto;
     }
+
+    /* COMICS */
+    .comics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+      justify-content: center;
+      gap: 2rem;
+    }
+    .comic-card {
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .comic-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px var(--shadow-color);
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .comic-card:hover { border-color: #7a561a; }
+    .comic-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .comic-thumb {
+      display: block;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .comic-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .comic-card:hover .comic-thumb img { transform: scale(1.04); }
+    .comic-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.75rem 1.25rem 1rem;
+    }
+    .comic-card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+    .comic-card:hover .card-cta::after { transform: translateX(4px); }
+
+    .comic-dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      padding: 0;
+      width: min(1100px, calc(100vw - 2rem), calc((100vh - 8rem) * var(--ratio, 1.5) + 3rem));
+      width: min(1100px, calc(100vw - 2rem), calc((100dvh - 8rem) * var(--ratio, 1.5) + 3rem));
+      max-width: calc(100vw - 2rem);
+      height: fit-content;
+      max-height: calc(100vh - 2rem);
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .comic-dialog[open] { animation: comicIn 0.25s ease both; }
+    .comic-dialog::backdrop {
+      background: rgba(5, 13, 26, 0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    html:has(.comic-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+    .comic-dialog-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+      background: var(--paper);
+    }
+    .comic-dialog-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--accent);
+    }
+    .comic-close {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .comic-close:hover { border-color: var(--accent); color: var(--accent); }
+    .comic-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .comic-close svg { width: 18px; height: 18px; }
+    .comic-dialog-body { padding: 0 1.5rem 1.5rem; }
+    .comic-art { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .comic-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .comic-panels img { display: block; width: 100%; height: auto; }
+    .comic-blurb { margin-top: 1rem; font-size: 1rem; line-height: 1.7; max-width: 70ch; }
+    .comic-blurb:empty { display: none; }
+    @keyframes comicIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to   { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .comic-dialog[open] { animation: none; }
+    }
+    @media (max-width: 600px), (max-height: 500px) {
+      .comic-panels { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .comic-dialog {
+        width: calc(100vw - 1rem);
+        max-width: calc(100vw - 1rem);
+        max-height: calc(100vh - 1rem);
+        max-height: calc(100dvh - 1rem);
+      }
+      .comics-grid { grid-template-columns: 1fr; }
+      .comic-dialog-head { padding: 0.5rem 0.5rem 0.5rem 1rem; }
+      .comic-dialog-body { padding: 0 0.75rem 0.75rem; }
+    }
     
     /* ABOUT */
     .about-grid {
@@ -661,6 +809,7 @@
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#portfolio">Data</a></li>
+        <li><a href="#comics">Comics</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="mailto:milcahjoseph@live.com">Contact</a></li>
       </ul>
@@ -866,6 +1015,58 @@
   </section>
 
   
+  <!-- COMICS -->
+  <section id="comics">
+    <p class="section-label reveal">Anthropographica</p>
+    <p class="section-blurb reveal">Advanced science as comics on the private lives of the naturally strange.</p>
+    <div class="comics-grid">
+
+      <button type="button" class="comic-card reveal reveal-delay-1" data-comic="comic-planet-party" aria-haspopup="dialog">
+        <span class="comic-thumb"><img src="assets/planet_party_thumb.png" alt="" width="800" height="500" loading="lazy"></span>
+        <span class="comic-card-body">
+          <span class="comic-card-title">Planet Party</span>
+          <span class="card-cta">Read the comic</span>
+        </span>
+      </button>
+
+      <button type="button" class="comic-card reveal reveal-delay-2" data-comic="comic-cosmic-wedding" aria-haspopup="dialog">
+        <span class="comic-thumb"><img src="assets/cosmic_wedding_thumb.png" alt="" width="800" height="500" loading="lazy"></span>
+        <span class="comic-card-body">
+          <span class="comic-card-title">Cosmic Wedding</span>
+          <span class="card-cta">Read the comic</span>
+        </span>
+      </button>
+
+    </div>
+
+    <dialog class="comic-dialog" id="comic-planet-party" aria-labelledby="comic-planet-party-title" style="--ratio: 1.367;">
+      <div class="comic-dialog-head">
+        <h3 class="comic-dialog-title" id="comic-planet-party-title">Planet Party</h3>
+        <button type="button" class="comic-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="comic-dialog-body">
+        <div class="comic-panels">
+          <img src="assets/planet_party_1.webp" width="1200" height="878" loading="lazy" alt="The planets party under a disco-ball Sun, with Pluto among the guests.">
+          <img src="assets/planet_party_2.webp" width="1200" height="878" loading="lazy" alt="Eris tells the disco-ball Sun, “But I’m basically the same size as Pluto.” The Sun, hands on hips, gives Eris a sideways look.">
+          <img src="assets/planet_party_3.webp" width="1200" height="878" loading="lazy" alt="Pluto and Eris float alone, far from the party. Pluto looks down, dejected.">
+          <img src="assets/planet_party_4.webp" width="1200" height="878" loading="lazy" alt="Ceres, holding a name tag that reads planet and asteroid, both crossed out, then dwarf planet, hands Pluto and Eris two blank tags: “Don’t use permanent marker.”">
+        </div>
+        <p class="comic-blurb"><!-- Blurb goes here --></p>
+      </div>
+    </dialog>
+
+    <dialog class="comic-dialog" id="comic-cosmic-wedding" aria-labelledby="comic-cosmic-wedding-title" style="--ratio: 1.775;">
+      <div class="comic-dialog-head">
+        <h3 class="comic-dialog-title" id="comic-cosmic-wedding-title">Cosmic Wedding</h3>
+        <button type="button" class="comic-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="comic-dialog-body">
+        <img class="comic-art" src="assets/cosmic_wedding.webp" width="1670" height="941" loading="lazy" alt="Two neutron stars, dressed as bride and groom, spiral into each other and toss a bouquet of heavy elements (silver, gold, europium, platinum and dysprosium) to a crowd of cheering planets.">
+        <p class="comic-blurb"><!-- Blurb goes here --></p>
+      </div>
+    </dialog>
+  </section>
+
   <!-- SKILLS
   <section id="skills">
     <p class="section-label reveal">Skills & Tools</p>
@@ -1311,6 +1512,25 @@
         } else {
           revealObserver.observe(el);
         }
+      });
+    });
+    // COMICS POPUPS
+    document.querySelectorAll('.comic-card').forEach(card => {
+      const dialog = document.getElementById(card.dataset.comic);
+      if (!dialog) return;
+      card.addEventListener('click', () => {
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    });
+    document.querySelectorAll('.comic-dialog').forEach(dialog => {
+      dialog.querySelector('.comic-close').addEventListener('click', () => dialog.close());
+      // close on a click or tap outside the popup
+      dialog.addEventListener('click', e => {
+        if (e.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) dialog.close();
       });
     });
   </script>
