@@ -94,10 +94,12 @@
     /* STARFIELD CANVAS */
     #starfield {
       display: none;
-      position: fixed;
-      inset: 0;
+      position: absolute;
       z-index: 0;
       pointer-events: none;
+      top: 0;
+      left: 0;
+      width: 100%;
     }
     [data-theme="dark"] #starfield { display: block; }
     [data-theme="dark"] body::before { opacity: 0; }
@@ -1262,91 +1264,128 @@
   </footer>
 
   <script>
-    // STARFIELD
+    // STARFIELD (dark mode): drawn on a canvas as tall as the page, so it scrolls with it
     const canvas = document.getElementById('starfield');
     const ctx = canvas.getContext('2d');
+    const sky = document.createElement('canvas'); // deep space and nebula, painted once per size
+    const skyCtx = sky.getContext('2d');
     let stars = [];
     let animFrame;
+    let tileH = window.innerHeight;
+    let sizeW = 0, sizeH = 0;
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    // Natural patchy nebula clouds, laid out per screen height and repeated down the page
+    const clouds = [
+      { x: 0.72, y: 0.18, rx: 0.38, ry: 0.28, color: '56,90,180', a: 0.055 },
+      { x: 0.55, y: 0.08, rx: 0.25, ry: 0.18, color: '80,120,200', a: 0.04 },
+      { x: 0.85, y: 0.35, rx: 0.22, ry: 0.3,  color: '40,70,160', a: 0.05 },
+      { x: 0.15, y: 0.22, rx: 0.28, ry: 0.2,  color: '30,55,140', a: 0.04 },
+      { x: 0.08, y: 0.55, rx: 0.2,  ry: 0.25, color: '50,80,170', a: 0.035 },
+      { x: 0.42, y: 0.65, rx: 0.18, ry: 0.15, color: '60,90,190', a: 0.03 },
+      { x: 0.78, y: 0.72, rx: 0.24, ry: 0.2,  color: '35,60,150', a: 0.04 },
+      { x: 0.3,  y: 0.42, rx: 0.15, ry: 0.18, color: '70,100,180', a: 0.025 },
+      { x: 0.62, y: 0.45, rx: 0.12, ry: 0.14, color: '90,130,210', a: 0.02 },
+      { x: 0.5,  y: 0.85, rx: 0.3,  ry: 0.2,  color: '45,75,165', a: 0.03 },
+      { x: 0.92, y: 0.15, rx: 0.14, ry: 0.18, color: '100,140,220', a: 0.025 },
+      { x: 0.22, y: 0.78, rx: 0.18, ry: 0.14, color: '55,85,175', a: 0.03 },
+    ];
+
+    function seeded(seed) {
+      return function() {
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
     }
 
-    function createStars(count) {
+    function pageHeight() {
+      return Math.max(document.body.offsetHeight, window.innerHeight);
+    }
+
+    function resizeCanvas() {
+      tileH = window.innerHeight;
+      sizeW = window.innerWidth;
+      sizeH = pageHeight();
+      canvas.width = sky.width = sizeW;
+      canvas.height = sky.height = sizeH;
+      canvas.style.height = sizeH + 'px';
+    }
+
+    function createStars(perScreen) {
+      const rnd = seeded(0x5EED);
+      const count = Math.round(perScreen * canvas.height / tileH);
       stars = [];
       for (let i = 0; i < count; i++) {
         stars.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 1.4 + 0.2,
-          alpha: Math.random(),
-          speed: Math.random() * 0.004 + 0.001,
-          phase: Math.random() * Math.PI * 2,
-          color: Math.random() > 0.92
-            ? `hsl(${200 + Math.random() * 40}, 80%, 85%)`
+          x: rnd() * canvas.width,
+          y: rnd() * canvas.height,
+          r: rnd() * 1.4 + 0.2,
+          speed: rnd() * 0.004 + 0.001,
+          phase: rnd() * Math.PI * 2,
+          color: rnd() > 0.92
+            ? `hsl(${200 + rnd() * 40}, 80%, 85%)`
             : '#ffffff'
         });
       }
     }
 
+    // Base deep space, then the clouds for every screen-height tile, mirrored on alternate tiles
+    function paintSky() {
+      const W = sky.width, H = sky.height;
+      skyCtx.fillStyle = '#030a18';
+      skyCtx.fillRect(0, 0, W, H);
+      for (let k = 0; k * tileH < H + tileH; k++) {
+        clouds.forEach(c => {
+          const cx = (k % 2 ? 1 - c.x : c.x) * W;
+          const cy = c.y * tileH;
+          const rx = c.rx * W;
+          const ry = c.ry * tileH;
+          const g = skyCtx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry));
+          g.addColorStop(0,   `rgba(${c.color},${c.a})`);
+          g.addColorStop(0.4, `rgba(${c.color},${c.a * 0.6})`);
+          g.addColorStop(0.75,`rgba(${c.color},${c.a * 0.2})`);
+          g.addColorStop(1,   `rgba(${c.color},0)`);
+          skyCtx.save();
+          skyCtx.translate(0, k * tileH);
+          skyCtx.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry));
+          skyCtx.fillStyle = g;
+          skyCtx.beginPath();
+          skyCtx.arc(cx / (rx / Math.max(rx, ry)), cy / (ry / Math.max(rx, ry)), Math.max(rx, ry), 0, Math.PI * 2);
+          skyCtx.fill();
+          skyCtx.restore();
+        });
+      }
+    }
+
+    function drawStar(s, ts) {
+      const flicker = Math.sin(ts * s.speed + s.phase);
+      const a = 0.4 + 0.6 * ((flicker + 1) / 2);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = a * 0.9;
+      ctx.fill();
+      if (s.r > 1.1 && a > 0.8) {
+        ctx.globalAlpha = a * 0.3;
+        ctx.fillRect(s.x - s.r * 2.5, s.y - 0.5, s.r * 5, 1);
+        ctx.fillRect(s.x - 0.5, s.y - s.r * 2.5, 1, s.r * 5);
+      }
+    }
+
+    // Put the sky back under a star before it is redrawn
+    function patchSky(s) {
+      const x = Math.max(0, Math.floor(s.x) - 6), y = Math.max(0, Math.floor(s.y) - 6);
+      const w = Math.min(13, sky.width - x), h = Math.min(13, sky.height - y);
+      if (w > 0 && h > 0) ctx.drawImage(sky, x, y, w, h, x, y, w, h);
+    }
+
+    // Each frame twinkles only the stars on screen
     function drawStarfield(ts) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Base deep space
-      ctx.fillStyle = '#030a18';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Natural patchy nebula clouds - multiple overlapping blobs at different positions
-      const clouds = [
-        { x: 0.72, y: 0.18, rx: 0.38, ry: 0.28, color: '56,90,180', a: 0.055 },
-        { x: 0.55, y: 0.08, rx: 0.25, ry: 0.18, color: '80,120,200', a: 0.04 },
-        { x: 0.85, y: 0.35, rx: 0.22, ry: 0.3,  color: '40,70,160', a: 0.05 },
-        { x: 0.15, y: 0.22, rx: 0.28, ry: 0.2,  color: '30,55,140', a: 0.04 },
-        { x: 0.08, y: 0.55, rx: 0.2,  ry: 0.25, color: '50,80,170', a: 0.035 },
-        { x: 0.42, y: 0.65, rx: 0.18, ry: 0.15, color: '60,90,190', a: 0.03 },
-        { x: 0.78, y: 0.72, rx: 0.24, ry: 0.2,  color: '35,60,150', a: 0.04 },
-        { x: 0.3,  y: 0.42, rx: 0.15, ry: 0.18, color: '70,100,180', a: 0.025 },
-        { x: 0.62, y: 0.45, rx: 0.12, ry: 0.14, color: '90,130,210', a: 0.02 },
-        { x: 0.5,  y: 0.85, rx: 0.3,  ry: 0.2,  color: '45,75,165', a: 0.03 },
-        { x: 0.92, y: 0.15, rx: 0.14, ry: 0.18, color: '100,140,220', a: 0.025 },
-        { x: 0.22, y: 0.78, rx: 0.18, ry: 0.14, color: '55,85,175', a: 0.03 },
-      ];
-
-      clouds.forEach(c => {
-        const cx = c.x * canvas.width;
-        const cy = c.y * canvas.height;
-        const rx = c.rx * canvas.width;
-        const ry = c.ry * canvas.height;
-        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry));
-        g.addColorStop(0,   `rgba(${c.color},${c.a})`);
-        g.addColorStop(0.4, `rgba(${c.color},${c.a * 0.6})`);
-        g.addColorStop(0.75,`rgba(${c.color},${c.a * 0.2})`);
-        g.addColorStop(1,   `rgba(${c.color},0)`);
-        ctx.save();
-        ctx.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry));
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(cx / (rx / Math.max(rx, ry)), cy / (ry / Math.max(rx, ry)), Math.max(rx, ry), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      // Stars
-      stars.forEach(s => {
-        const flicker = Math.sin(ts * s.speed + s.phase);
-        const a = 0.4 + 0.6 * ((flicker + 1) / 2);
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.color;
-        ctx.globalAlpha = a * 0.9;
-        ctx.fill();
-        if (s.r > 1.1 && a > 0.8) {
-          ctx.globalAlpha = a * 0.3;
-          ctx.fillRect(s.x - s.r * 2.5, s.y - 0.5, s.r * 5, 1);
-          ctx.fillRect(s.x - 0.5, s.y - s.r * 2.5, 1, s.r * 5);
-        }
-      });
+      const y0 = window.scrollY - 100, y1 = window.scrollY + window.innerHeight + 100;
+      const visible = stars.filter(s => s.y > y0 && s.y < y1);
+      visible.forEach(patchSky);
+      visible.forEach(s => drawStar(s, ts));
       ctx.globalAlpha = 1;
       animFrame = requestAnimationFrame(drawStarfield);
     }
@@ -1354,19 +1393,34 @@
     function startStarfield() {
       resizeCanvas();
       createStars(280);
+      paintSky();
+      ctx.drawImage(sky, 0, 0);
+      const now = performance.now();
+      stars.forEach(s => drawStar(s, now));
+      ctx.globalAlpha = 1;
       cancelAnimationFrame(animFrame);
       animFrame = requestAnimationFrame(drawStarfield);
     }
 
     function stopStarfield() {
       cancelAnimationFrame(animFrame);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.width = canvas.height = sky.width = sky.height = 0;
+      canvas.style.height = '0px';
+      sizeW = sizeH = 0;
     }
 
-    window.addEventListener('resize', () => {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      if (isDark) { resizeCanvas(); createStars(280); }
-    });
+    // Redraw for a new width or page height (window resize, images or fonts loading)
+    let starTimer;
+    function scheduleStarRebuild() {
+      clearTimeout(starTimer);
+      starTimer = setTimeout(() => {
+        if (document.documentElement.getAttribute('data-theme') !== 'dark') return;
+        if (window.innerWidth === sizeW && pageHeight() === sizeH) return;
+        startStarfield();
+      }, 150);
+    }
+    window.addEventListener('resize', scheduleStarRebuild);
+    new ResizeObserver(scheduleStarRebuild).observe(document.body);
 
     // DARK MODE TOGGLE
     function toggleDark() {
