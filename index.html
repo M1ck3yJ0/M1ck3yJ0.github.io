@@ -1513,7 +1513,7 @@
     })();
 
     // SCROLL REVEAL
-    window.addEventListener('load', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
