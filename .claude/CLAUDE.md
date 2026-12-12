@@ -17,7 +17,7 @@ This repo is Milcah Joseph's portfolio site. GitHub Pages publishes the `main` b
 
 - `index.html`: the home page, including the portfolio grid of project cards.
 - `projects/<project>/`: one folder per project page.
-- `assets/`: images and videos. Each card uses `<name>_thumb.png` and a hover video, `<name>_hover.mp4` (H.264, no audio, fitting within 1036 x 640), linked through the video tag's `data-src`, not `src`. Link preview images are `<name>_meta_thumb.png`, 1200 x 630.
+- `assets/`: images and videos. Each card uses `<name>_thumb.webp` (lossless WebP, keeping any color profile) and a hover video, `<name>_hover.mp4` (H.264, no audio, fitting within 1036 x 640), linked through the video tag's `data-src`, not `src`. Link preview images are `<name>_meta_thumb.png`, 1200 x 630.
 
 ## Before committing a page
 
