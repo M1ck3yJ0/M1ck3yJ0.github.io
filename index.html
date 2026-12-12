@@ -18,9 +18,14 @@
   <meta name="twitter:title" content="Milcah M. Joseph | Data & Analytics">
   <meta name="twitter:description" content="Data & Operations Analyst based in Dublin, specializing in analytics, operational improvement, and sustainability.">
   <meta name="twitter:image" content="https://milcahjoseph.com/assets/portfolio_thumb.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: 'Source Serif 4'; src: url("assets/fonts/source-serif-4.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Source Serif 4'; src: url("assets/fonts/source-serif-4-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'DM Sans'; src: url("assets/fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'DM Sans'; src: url("assets/fonts/dm-sans-italic.woff2") format("woff2"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+
     :root {
       --ink: #000035;
       --paper: #f5f2ec;
@@ -112,10 +117,11 @@
       transition: background 0.3s, border-color 0.3s;
     }
     .nav-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.1rem;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.125rem;
       color: var(--accent-dark);
       text-decoration: none;
+      font-weight: 700;
     }
     [data-theme="dark"] .nav-logo {
       color: var(--ink);
@@ -190,29 +196,30 @@
       margin-bottom: 1rem;
     }
     .hero-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      font-style: italic;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(2.75rem, 5vw, 4.25rem);
       line-height: 1.05;
       margin-bottom: 1rem;
       color: var(--ink);
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
     .hero-name span { display: block; }
     .hero-title {
-      font-size: 1.1rem;
-      font-weight: 300;
+      font-size: 1.125rem;
+      font-weight: 400;
       color: var(--accent-dark);
       margin-bottom: 1.5rem;
       line-height: 1.5;
       text-wrap: balance;
     }
     .hero-summary {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 1rem;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.125rem;
       color: var(--ink);
       max-width: 480px;
       margin-bottom: 2rem;
-      line-height: 1.75;
+      line-height: 1.6;
     }
 
     /* LINKS ROW */
@@ -229,7 +236,7 @@
       padding: 0.4rem 0.9rem;
       border: 1px solid var(--border);
       border-radius: 100px;
-      font-size: 0.8rem;
+      font-size: 0.875rem;
       font-weight: 500;
       color: var(--ink);
       text-decoration: none;
@@ -249,7 +256,7 @@
       gap: 0.75rem;
     }
     .contact-item {
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       color: var(--accent-dark);
       display: flex;
       align-items: center;
@@ -316,9 +323,9 @@
       padding: 5rem 4rem;
     }
     .section-label {
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 2.5rem;
@@ -333,10 +340,10 @@
       background: var(--border);
     }
     .section-blurb {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-style: italic;
       font-weight: 400;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       line-height: 1.5;
       color: var(--ink);
       max-width: 720px;
@@ -501,7 +508,7 @@
     .portfolio-card.playing .card-thumb img.static { opacity: 0; }
     .portfolio-card.playing .card-thumb video.animated { opacity: 1; }
     .card-thumb-label {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-size: 2rem;
       color: var(--accent);
       opacity: 0.25;
@@ -509,10 +516,8 @@
     .card-tag {
       position: absolute;
       top: 1rem; left: 1rem;
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       background: rgba(155,158,194,0.18);
       color: #ae8625;
       border: 1px solid rgba(161,163,188,0.35);
@@ -547,20 +552,23 @@
       flex: 1;
     }
     .card-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.25rem;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.375rem;
       color: var(--accent);
       margin-bottom: 0.5rem;
+      font-weight: 600;
+      line-height: 1.25;
     }
     .card-desc {
-      font-size: 0.875rem;
+      font-size: 1rem;
       color: var(--ink);
       line-height: 1.6;
       margin-bottom: 1rem;
+      font-family: 'Source Serif 4', Georgia, serif;
     }
     .card-cta {
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.875rem;
+      font-weight: 500;
       color: var(--accent-dark);
       text-decoration: none;
       display: flex;
@@ -626,9 +634,10 @@
       padding: 0.75rem 1.25rem 1rem;
     }
     .comic-card-title {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-size: 1.2rem;
       color: var(--accent);
+      font-weight: 600;
     }
     .comic-card:hover .card-cta::after { transform: translateX(4px); }
 
@@ -672,9 +681,9 @@
       background: var(--paper);
     }
     .comic-dialog-title {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-size: 1.4rem;
-      font-weight: 400;
+      font-weight: 700;
       line-height: 1.2;
       color: var(--accent);
     }
@@ -738,11 +747,13 @@
       align-items: start;
     }
     .about-sidebar h3 {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-size: 2rem;
       line-height: 1.2;
       margin-bottom: 1rem;
+      font-weight: 700;
     }
+    .about-sidebar h3 em { font-style: normal; }
     .about-sidebar .accent-line {
       width: 40px;
       height: 3px;
@@ -750,9 +761,9 @@
       margin-bottom: 1.5rem;
     }
     .about-body p {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 13pt;
-      line-height: 1.85;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.125rem;
+      line-height: 1.7;
       color: var(--ink);
       margin-bottom: 1.25rem;
     }
@@ -768,7 +779,7 @@
       max-width: 1200px;
       margin: 0 auto;
     }
-    footer p { font-size: 0.8rem; color: var(--muted); }
+    footer p { font-size: 0.875rem; color: var(--muted); }
 
     /* ANIMATIONS */
     @keyframes fadeUp {
