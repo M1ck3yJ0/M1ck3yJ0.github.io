@@ -489,7 +489,7 @@
       justify-content: center;
     }
     .card-thumb img.static,
-    .card-thumb img.animated {
+    .card-thumb video.animated {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -497,9 +497,9 @@
       object-fit: contain;
       transition: opacity 0.3s;
     }
-    .card-thumb img.animated { opacity: 0; }
-    .portfolio-card:hover .card-thumb img.static { opacity: 0; }
-    .portfolio-card:hover .card-thumb img.animated { opacity: 1; }
+    .card-thumb video.animated { opacity: 0; }
+    .portfolio-card.playing .card-thumb img.static { opacity: 0; }
+    .portfolio-card.playing .card-thumb video.animated { opacity: 1; }
     .card-thumb-label {
       font-family: 'DM Serif Display', serif;
       font-size: 2rem;
@@ -892,7 +892,7 @@
       <div class="portfolio-card reveal reveal-delay-1">
         <div class="card-thumb">
           <img class="static" src="assets/fffc_thumb.png" alt="Far from Full Circle">
-          <img class="animated" src="assets/fffc_hover.gif" alt="Far from Full Circle preview">
+          <video class="animated" data-src="assets/fffc_hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="card-tag">Python · D3.js · Data Journalism</span>
         </div>
         <div class="card-body">
@@ -907,7 +907,7 @@
       <div class="portfolio-card reveal reveal-delay-2">
         <div class="card-thumb">
           <img class="static" src="assets/cbam_thumb.png" alt="CBAM Analysis Dashboard">
-          <img class="animated" src="assets/cbam_hover.gif" alt="CBAM Analysis Dashboard preview">
+          <video class="animated" data-src="assets/cbam_hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="card-tag">Python · SQL · Sustainability</span>
         </div>
         <div class="card-body">
@@ -923,7 +923,7 @@
       <a class="portfolio-card reveal reveal-delay-3" href="https://milcahjoseph.com/projects/wwf_2024_living_planet/data_story" target="_blank" rel="noopener">
         <div class="card-thumb">
           <img class="static" src="assets/food_system_thumb.png" alt="Living Planet Infographic">
-          <img class="animated" src="assets/food_system_hover.gif" alt="Living Planet Infographic preview">
+          <video class="animated" data-src="assets/food_system_hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="card-tag">HTML · Sustainability</span>
           <span class="card-external">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -940,7 +940,7 @@
       <a class="portfolio-card reveal reveal-delay-4" href="https://milcahjoseph.com/projects/esg_finance_thesis/five_days_of_fame.html" target="_blank" rel="noopener">
         <div class="card-thumb">
           <img class="static" src="assets/thesis_thumb.png" alt="M.Sc. Thesis Results">
-          <img class="animated" src="assets/thesis_hover.gif" alt="M.Sc. Thesis Results preview">
+          <video class="animated" data-src="assets/thesis_hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="card-tag">Python · ML · M.Sc. Thesis</span>
           <span class="card-external">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -956,7 +956,7 @@
       <a class="portfolio-card reveal reveal-delay-5" href="https://github.com/M1ck3yJ0/crypto-data-pipeline" target="_blank" rel="noopener">
         <div class="card-thumb">
           <img class="static" src="assets/crypto_pipeline_architecture.png" alt="Crypto Data Pipeline">
-          <img class="animated" src="assets/crypto_pipeline_architecture.gif" alt="Crypto Data Pipeline architecture">
+          <video class="animated" data-src="assets/crypto_pipeline_architecture.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="card-tag">Python · API Pipeline Automation</span>
           <span class="card-external">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -1005,7 +1005,7 @@
       <a class="portfolio-card reveal reveal-delay-6" href="https://public.tableau.com/app/profile/milcah.joseph2216/viz/PokeStat_17479338530510/PokeDash" target="_blank" rel="noopener">
         <div class="card-thumb">
           <img class="static" src="assets/pokemon_thumb.png" alt="Pokemon Stat Analysis">
-          <img class="animated" src="assets/pokemon_hover.gif" alt="Pokemon Stat Analysis preview">
+          <video class="animated" data-src="assets/pokemon_hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="card-tag">Tableau · Data Viz</span>
           <span class="card-external">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -1552,6 +1552,32 @@
         const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
         if (!inside) dialog.close();
       });
+    });
+    // CARD HOVER VIDEOS: fetched and played only on mouse hover or keyboard focus, on devices that can hover
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+    const keyboardFocus = el => { try { return el.matches(':focus-visible'); } catch (e) { return true; } };
+    document.querySelectorAll('.card-thumb video[data-src]').forEach(video => {
+      const card = video.closest('.portfolio-card');
+      let hovered = false, focused = false, on = false;
+      const update = () => {
+        const want = (hovered || focused) && canHover.matches;
+        if (want === on) return;
+        on = want;
+        if (on) {
+          if (!video.getAttribute('src')) video.src = video.dataset.src;
+          else video.currentTime = 0;
+          video.muted = true;
+          video.play().catch(() => {});
+        } else {
+          card.classList.remove('playing');
+          video.pause();
+        }
+      };
+      video.addEventListener('playing', () => { if (on) card.classList.add('playing'); });
+      card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; update(); } });
+      card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; update(); } });
+      card.addEventListener('focusin', e => { focused = keyboardFocus(e.target); update(); });
+      card.addEventListener('focusout', e => { if (!card.contains(e.relatedTarget)) { focused = false; update(); } });
     });
   </script>
 </body>
